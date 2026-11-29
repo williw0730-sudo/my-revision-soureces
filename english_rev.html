@@ -1537,27 +1537,42 @@ function openModal(html) {
 function openAddVocabModal(prefillWord) {
   openModal(`
     <div class="flex items-center justify-between mb-3">
-      <h3 class="text-base font-bold">新增生詞到生詞本</h3>
+      <h3 class="text-base font-bold">新增生詞（支援自動查詞）</h3>
       <button id="m-close" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <form id="form-add-vocab" class="space-y-3 text-sm">
       <div>
         <label class="block text-xs font-medium mb-1">英文單字 / 片語 *</label>
-        <input id="fv-word" required value="${esc(prefillWord)}" placeholder="e.g. unprecedented" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+        <div class="flex gap-1.5">
+          <input id="fv-word" required value="${esc(prefillWord)}" placeholder="輸入單字，例如 unprecedented" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+          <button type="button" id="btn-auto-lookup" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1 transition">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i> 自動查詞
+          </button>
+        </div>
+        <div class="flex items-center justify-between mt-1.5 gap-2">
+          <span id="fv-lookup-status" class="text-[11px] text-slate-500 dark:text-slate-400">只需輸入英文單字，按「自動查詞」免打釋義</span>
+          <a id="btn-cambridge-link" href="https://dictionary.cambridge.org/dictionary/english-chinese-traditional/" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5">
+            Cambridge 雙解 <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
       </div>
       <div class="grid grid-cols-3 gap-2">
         <div>
           <label class="block text-xs font-medium mb-1">詞性</label>
-          <input id="fv-pos" value="adj." class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+          <input id="fv-pos" value="" placeholder="自動填入" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
         </div>
         <div class="col-span-2">
           <label class="block text-xs font-medium mb-1">繁體中文釋義 *</label>
-          <input id="fv-zh" required placeholder="例如：史無前例的" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+          <input id="fv-zh" required placeholder="自動填入，亦可微調" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
         </div>
       </div>
       <div>
-        <label class="block text-xs font-medium mb-1">英文解釋 / 例句</label>
-        <textarea id="fv-def" rows="2" placeholder="never having happened or existed in the past" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700"></textarea>
+        <label class="block text-xs font-medium mb-1">英文釋義</label>
+        <textarea id="fv-def" rows="2" placeholder="自動從英文詞典帶入釋義..." class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-medium mb-1">例句（選填，查詞自動帶入）</label>
+        <input id="fv-ex" placeholder="e.g. An unprecedented level of cooperation..." class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" id="m-cancel" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-medium">取消</button>
@@ -1567,14 +1582,80 @@ function openAddVocabModal(prefillWord) {
   `);
   document.getElementById('m-close').addEventListener('click', closeModal);
   document.getElementById('m-cancel').addEventListener('click', closeModal);
+
+  const wordInp = document.getElementById('fv-word');
+  const posInp = document.getElementById('fv-pos');
+  const zhInp = document.getElementById('fv-zh');
+  const defInp = document.getElementById('fv-def');
+  const exInp = document.getElementById('fv-ex');
+  const statusEl = document.getElementById('fv-lookup-status');
+  const camLink = document.getElementById('btn-cambridge-link');
+
+  function updateCambridgeHref() {
+    const w = wordInp.value.trim().toLowerCase().replace(/\s+/g, '-');
+    camLink.href = w
+      ? `https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(w)}`
+      : 'https://dictionary.cambridge.org/dictionary/english-chinese-traditional/';
+  }
+  wordInp.addEventListener('input', updateCambridgeHref);
+  updateCambridgeHref();
+
+  async function runAutoLookup() {
+    const rawWord = wordInp.value.trim();
+    if (!rawWord) { showToast('請先輸入英文單字'); return; }
+    updateCambridgeHref();
+    statusEl.textContent = `正在查詢「${rawWord}」的詞典釋義與中文...`;
+    let gotAny = false;
+
+    try {
+      const [dictRes, transRes] = await Promise.allSettled([
+        fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(rawWord)}`),
+        fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(rawWord)}&langpair=en|zh-TW`)
+      ]);
+
+      if (dictRes.status === 'fulfilled' && dictRes.value.ok) {
+        const data = await dictRes.value.json();
+        const entry = Array.isArray(data) ? data[0] : null;
+        const meaning = entry && entry.meanings && entry.meanings[0];
+        if (meaning) {
+          const posMap = { noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.', preposition: 'prep.', conjunction: 'conj.' };
+          posInp.value = posMap[meaning.partOfSpeech] || meaning.partOfSpeech || 'n.';
+          const d0 = meaning.definitions && meaning.definitions[0];
+          if (d0 && d0.definition) { defInp.value = d0.definition; gotAny = true; }
+          const exObj = (meaning.definitions || []).find(d => d.example);
+          if (exObj && exObj.example) exInp.value = exObj.example;
+        }
+      }
+
+      if (transRes.status === 'fulfilled' && transRes.value.ok) {
+        const tData = await transRes.value.json();
+        const translated = tData && tData.responseData && tData.responseData.translatedText;
+        if (translated && translated.toLowerCase() !== rawWord.toLowerCase()) {
+          zhInp.value = translated;
+          gotAny = true;
+        }
+      }
+
+      statusEl.textContent = gotAny
+        ? '已自動填入詞性、中文與英文釋義！亦可點右側對照 Cambridge 雙解。'
+        : '公開詞典暫未查到此片語，可點右側「Cambridge 雙解」直接查看。';
+    } catch (err) {
+      statusEl.textContent = '自動查詞連線失敗，可點右側「Cambridge 雙解」查看或手動輸入。';
+    }
+  }
+
+  document.getElementById('btn-auto-lookup').addEventListener('click', runAutoLookup);
+  if (prefillWord && prefillWord.trim()) runAutoLookup();
+
   document.getElementById('form-add-vocab').addEventListener('submit', e => {
     e.preventDefault();
-    const w = document.getElementById('fv-word').value.trim();
-    const pos = document.getElementById('fv-pos').value.trim() || 'n.';
-    const zh = document.getElementById('fv-zh').value.trim();
-    const def = document.getElementById('fv-def').value.trim() || zh;
+    const w = wordInp.value.trim();
+    const pos = posInp.value.trim() || 'n.';
+    const zh = zhInp.value.trim();
+    const def = defInp.value.trim() || zh;
+    const ex = exInp.value.trim();
     if (!w || !zh) return;
-    const res = upsertVocabEntry({ word: w, pos, zh, def, note: '自訂／Reading 收錄' });
+    const res = upsertVocabEntry({ word: w, pos, zh, def, ex, note: '自動查詞／自訂收錄' });
     saveState();
     closeModal();
     if (res.duplicate) {
@@ -1590,7 +1671,7 @@ function normalizeWordKey(w) {
   return String(w || '').trim().toLowerCase().replace(/[^a-z\s-]/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function upsertVocabEntry({ word, pos, zh, def, note }) {
+function upsertVocabEntry({ word, pos, zh, def, ex, note }) {
   const key = normalizeWordKey(word);
   const existing = getAllVocab().find(v => normalizeWordKey(v.word) === key);
   if (existing) {
@@ -1605,7 +1686,7 @@ function upsertVocabEntry({ word, pos, zh, def, note }) {
     zh: (zh || '拍照收錄（可點擊補充中文）').trim(),
     def: (def || zh || 'Captured from vocab notebook photo').trim(),
     note: note || '拍照辨識收錄',
-    ex: ''
+    ex: (ex || '').trim()
   });
   return { duplicate: false };
 }
