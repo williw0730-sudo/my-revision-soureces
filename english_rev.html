@@ -179,6 +179,8 @@ const defaultState = {
   vQuizQ: null,
   vQuizSelected: null,
   vQuizStats: { right: 0, total: 0 },
+  vQuizCounts: {},
+  vQuizLastId: null,
   readingId: 'r1',
   readingFont: 'base', // 'sm' | 'base' | 'lg'
   readingMobilePane: 'passage', // 'passage' | 'questions'
@@ -954,7 +956,28 @@ function getFilteredVocab() {
 
 function generateVocabQuiz() {
   const all = getAllVocab();
-  const target = all[Math.floor(Math.random() * all.length)];
+  if (!all.length) return;
+  if (!state.vQuizCounts) state.vQuizCounts = {};
+
+  let eligible = all.filter(v => (state.vQuizCounts[v.id] || 0) < 2);
+  if (!eligible.length) {
+    state.vQuizCounts = {};
+    eligible = [...all];
+    showToast('本輪所有單字已測完（每詞最多 2 次），已自動開啟新一輪！');
+  }
+
+  // Prioritize words with the fewest appearances so every word gets covered evenly
+  const minCount = Math.min(...eligible.map(v => state.vQuizCounts[v.id] || 0));
+  let pool = eligible.filter(v => (state.vQuizCounts[v.id] || 0) === minCount);
+  if (pool.length > 1 && state.vQuizLastId) {
+    const noRepeat = pool.filter(v => v.id !== state.vQuizLastId);
+    if (noRepeat.length) pool = noRepeat;
+  }
+
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  state.vQuizCounts[target.id] = (state.vQuizCounts[target.id] || 0) + 1;
+  state.vQuizLastId = target.id;
+
   const distractors = all.filter(v => v.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
   const options = [target, ...distractors].sort(() => Math.random() - 0.5);
   state.vQuizQ = { target, options };
@@ -1177,9 +1200,12 @@ function renderVocab(container) {
     const { target, options } = state.vQuizQ;
     body.innerHTML = `
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 p-5 max-w-xl mx-auto">
-        <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
-          <span>生詞 4 選 1 快速自測</span>
-          <span>答對率：${state.vQuizStats.right} / ${state.vQuizStats.total}</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3">
+          <span>每詞最多出現 2 次（此詞第 ${state.vQuizCounts[target.id] || 1}/2 次 · 本輪已覆蓋 ${Object.keys(state.vQuizCounts || {}).length}/${all.length} 詞）</span>
+          <div class="flex items-center gap-2">
+            <span>答對：${state.vQuizStats.right} / ${state.vQuizStats.total}</span>
+            <button id="btn-vq-reset" class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-slate-800 text-[11px] hover:text-indigo-600">重開本輪</button>
+          </div>
         </div>
         <div class="text-center py-4 mb-4 bg-stone-50 dark:bg-slate-800/50 rounded-2xl">
           <div class="text-xs text-indigo-600 dark:text-indigo-400 font-medium">${esc(target.pos)}</div>
@@ -1207,6 +1233,14 @@ function renderVocab(container) {
       </div>
     `;
     body.querySelector('#btn-vq-speak').addEventListener('click', () => speakText(target.word));
+    body.querySelector('#btn-vq-reset').addEventListener('click', () => {
+      state.vQuizCounts = {};
+      state.vQuizLastId = null;
+      state.vQuizStats = { right: 0, total: 0 };
+      generateVocabQuiz();
+      renderVocab(container);
+      showToast('已重開新一輪詞義自測');
+    });
     body.querySelectorAll('button[data-vqopt]').forEach(b => {
       b.addEventListener('click', () => {
         state.vQuizSelected = b.dataset.vqopt;
