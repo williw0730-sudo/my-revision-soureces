@@ -169,6 +169,7 @@ const defaultState = {
   vocabSearch: '',
   vocabMastered: {},
   vocabStars: {},
+  vocabOverrides: {},
   customVocab: [],
   customEssays: [],
   customMistakes: [],
@@ -217,6 +218,7 @@ function saveState() {
       checklistDone: state.checklistDone,
       vocabMastered: state.vocabMastered,
       vocabStars: state.vocabStars,
+      vocabOverrides: state.vocabOverrides,
       customVocab: state.customVocab,
     customEssays: state.customEssays,
     customMistakes: state.customMistakes,
@@ -290,7 +292,9 @@ function fallbackCopy(text) {
 }
 
 function getAllVocab() {
-  return [...BASE_VOCAB, ...state.customVocab];
+  const ov = state.vocabOverrides || {};
+  const mergedBase = BASE_VOCAB.map(v => ov[v.id] ? { ...v, ...ov[v.id], id: v.id, page: v.page } : v);
+  return [...mergedBase, ...state.customVocab];
 }
 function getAllEssays() {
   return [...ESSAYS, ...(state.customEssays || [])];
@@ -1082,7 +1086,12 @@ function renderVocab(container) {
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2">
                   <div class="text-lg font-bold text-indigo-600 dark:text-indigo-400">${esc(item.word)} <span class="text-xs font-normal text-slate-400">${esc(item.pos)}</span></div>
-                  <span class="text-sm font-bold text-slate-800 dark:text-slate-100">${esc(item.zh)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-bold text-slate-800 dark:text-slate-100">${esc(item.zh)}</span>
+                    <button id="btn-card-edit" title="編輯單字與釋義" class="p-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 text-slate-500 hover:text-indigo-600">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-2.5"><b>English Def: </b>${esc(item.def)}</p>
                 ${item.ex ? `<p class="text-xs sm:text-sm italic text-slate-600 dark:text-slate-400 bg-stone-50 dark:bg-slate-800/60 p-2.5 rounded-xl mb-2.5">“${esc(item.ex)}”</p>` : ''}
@@ -1108,9 +1117,13 @@ function renderVocab(container) {
     `;
 
     body.querySelector('#flashcard-click').addEventListener('click', e => {
-      if (e.target.closest('#btn-card-speak')) return;
+      if (e.target.closest('#btn-card-speak') || e.target.closest('#btn-card-edit')) return;
       state.cardFlipped = !state.cardFlipped;
       renderVocab(container);
+    });
+    body.querySelector('#btn-card-edit').addEventListener('click', e => {
+      e.stopPropagation();
+      openEditVocabModal(item.id);
     });
     body.querySelector('#btn-card-speak').addEventListener('click', e => {
       e.stopPropagation();
@@ -1150,6 +1163,9 @@ function renderVocab(container) {
                     ${(state.vocabStars[v.id] || 0) > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 text-[10px] font-bold">★${state.vocabStars[v.id] > 1 ? '×' + state.vocabStars[v.id] : ''}</span>` : ''}
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
+                    <button data-vedit="${v.id}" title="編輯單字與釋義" class="p-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:text-indigo-600">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
                     <button data-vstar="${v.id}" title="加星星標記重點" class="p-1.5 rounded-lg ${(state.vocabStars[v.id] || 0) > 0 ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-600' : 'bg-stone-100 dark:bg-slate-800 text-slate-400 hover:text-amber-500'}">
                       <i data-lucide="star" class="w-3.5 h-3.5"></i>
                     </button>
@@ -1180,6 +1196,7 @@ function renderVocab(container) {
       if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
     body.querySelectorAll('button[data-vspeak]').forEach(b => b.addEventListener('click', () => speakText(b.dataset.vspeak)));
+    body.querySelectorAll('button[data-vedit]').forEach(b => b.addEventListener('click', () => openEditVocabModal(b.dataset.vedit)));
     body.querySelectorAll('button[data-vstar]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.vstar;
       state.vocabStars[id] = (state.vocabStars[id] || 0) + 1;
@@ -1701,6 +1718,167 @@ function openAddVocabModal(prefillWord) {
   });
 }
 
+function openEditVocabModal(vocabId) {
+  const item = getAllVocab().find(v => v.id === vocabId);
+  if (!item) return;
+  const isCustom = item.page === 'custom';
+
+  openModal(`
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-base font-bold flex items-center gap-1.5"><i data-lucide="pencil" class="w-4 h-4 text-indigo-600"></i> 編輯單字與釋義</h3>
+      <button id="m-close" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form id="form-edit-vocab" class="space-y-3 text-sm">
+      <div>
+        <label class="block text-xs font-medium mb-1">英文單字 / 片語 *</label>
+        <div class="flex gap-1.5">
+          <input id="ev-word" required value="${esc(item.word)}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+          <button type="button" id="btn-edit-lookup" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1 transition">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i> 重查詞典
+          </button>
+        </div>
+        <div class="flex items-center justify-between mt-1.5 gap-2">
+          <span id="ev-status" class="text-[11px] text-slate-500 dark:text-slate-400">修改拼寫後可點「重查詞典」自動更新釋義</span>
+          <a id="btn-edit-cambridge" href="https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(item.word.toLowerCase().replace(/\s+/g, '-'))}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5">
+            Cambridge 雙解 <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="block text-xs font-medium mb-1">詞性</label>
+          <input id="ev-pos" value="${esc(item.pos)}" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+        </div>
+        <div class="col-span-2">
+          <label class="block text-xs font-medium mb-1">繁體中文釋義 *</label>
+          <input id="ev-zh" required value="${esc(item.zh)}" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium mb-1">英文釋義</label>
+        <textarea id="ev-def" rows="2" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700">${esc(item.def)}</textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-medium mb-1">例句</label>
+        <input id="ev-ex" value="${esc(item.ex || '')}" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+      </div>
+      <div>
+        <label class="block text-xs font-medium mb-1">個人筆記 / 寫作提醒</label>
+        <input id="ev-note" value="${esc(item.note || '')}" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700" />
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100 dark:border-slate-800">
+        ${isCustom
+          ? `<button type="button" id="btn-ev-delete" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-semibold">刪除此詞</button>`
+          : `<button type="button" id="btn-ev-reset" class="px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-slate-500 text-xs font-medium">恢復原始筆記</button>`
+        }
+        <div class="flex gap-2">
+          <button type="button" id="m-cancel" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-medium">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">儲存修改</button>
+        </div>
+      </div>
+    </form>
+  `);
+
+  document.getElementById('m-close').addEventListener('click', closeModal);
+  document.getElementById('m-cancel').addEventListener('click', closeModal);
+
+  const wordInp = document.getElementById('ev-word');
+  const posInp = document.getElementById('ev-pos');
+  const zhInp = document.getElementById('ev-zh');
+  const defInp = document.getElementById('ev-def');
+  const exInp = document.getElementById('ev-ex');
+  const noteInp = document.getElementById('ev-note');
+  const statusEl = document.getElementById('ev-status');
+  const camLink = document.getElementById('btn-edit-cambridge');
+
+  wordInp.addEventListener('input', () => {
+    const w = wordInp.value.trim().toLowerCase().replace(/\s+/g, '-');
+    camLink.href = w
+      ? `https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(w)}`
+      : 'https://dictionary.cambridge.org/dictionary/english-chinese-traditional/';
+  });
+
+  document.getElementById('btn-edit-lookup').addEventListener('click', async () => {
+    const rawWord = wordInp.value.trim();
+    if (!rawWord) { showToast('請先輸入英文單字'); return; }
+    statusEl.textContent = `正在重查「${rawWord}」...`;
+    try {
+      const [dictRes, transRes] = await Promise.allSettled([
+        fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(rawWord)}`),
+        fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(rawWord)}&langpair=en|zh-TW`)
+      ]);
+      let got = false;
+      if (dictRes.status === 'fulfilled' && dictRes.value.ok) {
+        const data = await dictRes.value.json();
+        const entry = Array.isArray(data) ? data[0] : null;
+        const meaning = entry && entry.meanings && entry.meanings[0];
+        if (meaning) {
+          const posMap = { noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.', preposition: 'prep.', conjunction: 'conj.' };
+          posInp.value = posMap[meaning.partOfSpeech] || meaning.partOfSpeech || posInp.value;
+          const d0 = meaning.definitions && meaning.definitions[0];
+          if (d0 && d0.definition) { defInp.value = d0.definition; got = true; }
+          const exObj = (meaning.definitions || []).find(d => d.example);
+          if (exObj && exObj.example) exInp.value = exObj.example;
+        }
+      }
+      if (transRes.status === 'fulfilled' && transRes.value.ok) {
+        const tData = await transRes.value.json();
+        const translated = tData && tData.responseData && tData.responseData.translatedText;
+        if (translated && translated.toLowerCase() !== rawWord.toLowerCase()) {
+          zhInp.value = translated;
+          got = true;
+        }
+      }
+      statusEl.textContent = got ? '已自動更新釋義！確認後點「儲存修改」。' : '詞典暫未找到此字，請檢查拼寫或點右側 Cambridge 雙解。';
+    } catch (err) {
+      statusEl.textContent = '查詢失敗，請手動編輯後儲存。';
+    }
+  });
+
+  const delBtn = document.getElementById('btn-ev-delete');
+  if (delBtn) delBtn.addEventListener('click', () => {
+    state.customVocab = (state.customVocab || []).filter(v => v.id !== vocabId);
+    delete state.vocabMastered[vocabId];
+    delete state.vocabStars[vocabId];
+    saveState();
+    closeModal();
+    renderAll();
+    showToast(`已刪除「${item.word}」`);
+  });
+
+  const rstBtn = document.getElementById('btn-ev-reset');
+  if (rstBtn) rstBtn.addEventListener('click', () => {
+    if (state.vocabOverrides) delete state.vocabOverrides[vocabId];
+    saveState();
+    closeModal();
+    renderAll();
+    showToast(`已恢復「${item.word}」的原始筆記`);
+  });
+
+  document.getElementById('form-edit-vocab').addEventListener('submit', e => {
+    e.preventDefault();
+    const updated = {
+      word: wordInp.value.trim(),
+      pos: posInp.value.trim() || 'n.',
+      zh: zhInp.value.trim(),
+      def: defInp.value.trim() || zhInp.value.trim(),
+      ex: exInp.value.trim(),
+      note: noteInp.value.trim()
+    };
+    if (!updated.word || !updated.zh) return;
+    if (isCustom) {
+      state.customVocab = (state.customVocab || []).map(v => v.id === vocabId ? { ...v, ...updated } : v);
+    } else {
+      if (!state.vocabOverrides) state.vocabOverrides = {};
+      state.vocabOverrides[vocabId] = updated;
+    }
+    saveState();
+    closeModal();
+    renderAll();
+    showToast(`已儲存「${updated.word}」的修改！`);
+  });
+}
+
 function normalizeWordKey(w) {
   return String(w || '').trim().toLowerCase().replace(/[^a-z\s-]/g, '').replace(/\s+/g, ' ').trim();
 }
@@ -1985,6 +2163,7 @@ function openBackupModal() {
     checklistDone: state.checklistDone,
     vocabMastered: state.vocabMastered,
     vocabStars: state.vocabStars,
+    vocabOverrides: state.vocabOverrides,
     customVocab: state.customVocab,
     readingAnswers: state.readingAnswers,
     readingSubmitted: state.readingSubmitted,
