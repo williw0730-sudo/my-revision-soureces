@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理世界互動學習站 · Interactive Physics</title>
+<style>
+:root{--ink:#17202e;--mut:#5b6678;--bg:#f6f7fb;--card:#fff;--line:#e3e7ef;--ac:#2563eb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px 14px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:10px;align-self:center;font-size:15px}
+nav a{padding:5px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-size:14px}
+nav a:hover{background:#eef1f8}
+.hero{background:linear-gradient(135deg,#0f172a,#1e3a8a 60%,#0e8a7d);color:#fff;padding:56px 20px 48px;text-align:center;position:relative;overflow:hidden}
+.hero h1{margin:0 0 6px;font-size:clamp(28px,5vw,46px);letter-spacing:1px}
+.hero p{margin:4px auto;max-width:640px;opacity:.9}
+.hero canvas{width:min(360px,80%);display:block;margin:10px auto 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.chips a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;padding:8px 16px;border-radius:12px;font-size:14px;border:1px solid rgba(255,255,255,.25)}
+.chips a:hover{background:rgba(255,255,255,.28)}
+main{max-width:980px;margin:0 auto;padding:0 16px 60px}
+section.ch{margin-top:56px}
+.chh{border-left:8px solid var(--ac);padding:4px 0 4px 16px;margin-bottom:18px}
+.chh small{color:var(--ac);font-weight:700;letter-spacing:2px}
+.chh h2{margin:0;font-size:30px}
+.chh p{margin:2px 0 0;color:var(--mut)}
+h3{margin:30px 0 8px;font-size:21px;color:var(--ac)}
+.kc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.k{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:12px;padding:12px 16px}
+.k h5{margin:0 0 4px;font-size:16px}
+.k p{margin:0;font-size:14.5px;color:#364055}
+.f{display:inline-block;background:#eef2ff;border-radius:6px;padding:1px 8px;font-family:"Cambria Math",Georgia,serif;font-size:1.05em;color:#1e293b}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+.demo h4{margin:0;font-size:18px}
+.dd{margin:2px 0 10px;color:var(--mut);font-size:14px}
+.demo canvas{width:100%;display:block;border-radius:10px;background:#fbfcff;border:1px solid var(--line);touch-action:none}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 18px;margin-top:12px;align-items:end}
+.ctl label{font-size:13px;color:var(--mut);display:block}
+.ctl label span{float:right;color:var(--ink);font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:var(--ac)}
+.ctl select{width:100%;padding:5px;border-radius:8px;border:1px solid var(--line)}
+.ctl button{padding:8px 14px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:14px;cursor:pointer}
+.ctl button.alt{background:#e8ecf5;color:var(--ink)}
+.ro{margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.ro b{color:var(--ac)}
+.tip{margin-top:10px;background:#fff8dc;border-left:4px solid #f5b800;padding:8px 12px;border-radius:8px;font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 10px 50px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;background:#fff;border-radius:10px;overflow:hidden}
+table.t th{background:var(--ac);color:#fff;text-align:left;padding:6px 10px}
+table.t td{border-bottom:1px solid var(--line);padding:6px 10px}
+.tp{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:10px;margin:8px 0;padding:0 14px}
+.tp summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:16px}
+.tp summary small{color:var(--mut);font-weight:400;margin-left:6px}
+.tp ul{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#2c3547}
+.tp li{margin:3px 0}
+.tp .his{background:#f1f5f9;border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-size:13.5px;color:#475569}
+.dbadge{float:right;background:var(--ac);color:#fff;border-radius:99px;font-size:12px;font-weight:600;padding:1px 10px;margin-left:8px}
+.tp .demo{margin:10px 0 14px}
+.tbar{display:flex;gap:8px;margin:6px 0}.tbar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+.c1{--ac:#2563eb}.c2{--ac:#d9480f}.c3{--ac:#7c3aed}.c4{--ac:#0e8a7d}.c5{--ac:#b8267d}.c6{--ac:#2f8f3a}
+</style>
+</head>
+<body>
+<nav><b>⚛ 物理互動站</b>
+<a href="#c1">1 力與運動</a><a href="#c2">2 熱學</a><a href="#c3">3 電與磁</a><a href="#c4">4 波與光學</a><a href="#c5">5 量子物理</a><a href="#c6">6 原子核與粒子</a><a href="#qz">測驗</a></nav>
+<header class="hero">
+<h1>物理世界互動學習站</h1>
+<p>Interactive Physics · 把講義變成可以拖曳、調整、觀察的模擬實驗</p>
+<canvas id="heroAtom"></canvas>
+<div class="chips"><a href="#c1">力與運動</a><a href="#c2">熱學</a><a href="#c3">電與磁</a><a href="#c4">波與光學</a><a href="#c5">量子物理</a><a href="#c6">原子核與粒子</a></div>
+</header>
+<main>
+<script>
+/* ---------- shared helpers ---------- */
+const TAU=Math.PI*2, rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+function cv(c,W,H){const r=Math.min(2,window.devicePixelRatio||1);c.width=W*r;c.height=H*r;c.style.aspectRatio=W+'/'+H;const x=c.getContext('2d');x.scale(r,r);return {c,x,W,H}}
+function run(c,fn){let on=false,vis=false,last=0;
+  const tick=t=>{if(!vis){on=false;return}const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt,t/1000);requestAnimationFrame(tick)};
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!on){on=true;last=performance.now();requestAnimationFrame(tick)}},{threshold:.05}).observe(c)}
+function card(id,o){
+  const el=document.getElementById(id);el.className='demo';
+  el.innerHTML=`<h4>${o.title}</h4><p class="dd">${o.desc||''}</p><canvas></canvas><div class="ctl"></div><div class="ro"></div>${o.note?`<div class="tip">💡 ${o.note}</div>`:''}`;
+  const g=cv(el.querySelector('canvas'),o.W||720,o.H||360),V={},ctl=el.querySelector('.ctl');
+  (o.sliders||[]).forEach(s=>{const l=document.createElement('label');
+    if(s.opts){l.innerHTML=`${s.label}<select>${s.opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+      const sel=l.querySelector('select');V[s.k]=sel.value;sel.value=s.val??sel.value;V[s.k]=sel.value;
+      sel.onchange=()=>{V[s.k]=sel.value;o.onchange&&o.onchange(V,s.k)}}
+    else{l.innerHTML=`${s.label}<span></span><input type="range" min="${s.min}" max="${s.max}" step="${s.step||1}" value="${s.val}">`;
+      const i=l.querySelector('input'),sp=l.querySelector('span');V[s.k]=+s.val;sp.textContent=(s.fmt?s.fmt(+s.val):s.val);
+      i.oninput=()=>{V[s.k]=+i.value;sp.textContent=s.fmt?s.fmt(+i.value):i.value;o.onchange&&o.onchange(V,s.k)}}
+    ctl.appendChild(l)});
+  (o.buttons||[]).forEach(b=>{const e=document.createElement('button');e.textContent=b[0];if(b[2])e.className='alt';e.onclick=b[1];ctl.appendChild(e)});
+  return {g,V,el,ro:el.querySelector('.ro'),canvas:el.querySelector('canvas')};
+}
+function ptr(c,g,h){const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*g.W/r.width,(e.clientY-r.top)*g.H/r.height]};
+  c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);h.down&&h.down(...pos(e))});
+  c.addEventListener('pointermove',e=>h.move&&h.move(...pos(e)));
+  c.addEventListener('pointerup',e=>h.up&&h.up(...pos(e)))}
+function arrow(x,a,b,c,d,col,w=2.5){const dx=c-a,dy=d-b,L=Math.hypot(dx,dy);if(L<2)return;const u=dx/L,v=dy/L;
+  x.strokeStyle=x.fillStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c-u*8,d-v*8);x.stroke();
+  x.beginPath();x.moveTo(c,d);x.lineTo(c-u*10-v*5,d-v*10+u*5);x.lineTo(c-u*10+v*5,d-v*10-u*5);x.closePath();x.fill()}
+function txt(x,s,a,b,col='#17202e',f='13px sans-serif',al='left'){x.fillStyle=col;x.font=f;x.textAlign=al;x.fillText(s,a,b)}
+function setRO(d,arr){d.ro.innerHTML=arr.map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')}
+function clear(g,bg='#fbfcff'){g.x.fillStyle=bg;g.x.fillRect(0,0,g.W,g.H)}
+function wlRGB(nm){let r=0,gg=0,b=0;if(nm>=380&&nm<440){r=-(nm-440)/60;b=1}else if(nm<490){gg=(nm-440)/50;b=1}else if(nm<510){gg=1;b=-(nm-510)/20}else if(nm<580){r=(nm-510)/70;gg=1}else if(nm<645){r=1;gg=-(nm-645)/65}else if(nm<=780){r=1}
+  let f=nm<420?.3+.7*(nm-380)/40:nm>700?.3+.7*(780-nm)/80:1;return `rgb(${Math.round(255*Math.pow(r*f,.8))},${Math.round(255*Math.pow(gg*f,.8))},${Math.round(255*Math.pow(b*f,.8))})`}
+function topics(id,arr,demos={},extra={},ins=[]){const el=document.getElementById(id);
+  ins.forEach(([k,it])=>{const i=arr.findIndex(a=>a[0].includes(k));arr.splice(i+1,0,it)});
+  const has=(m,t)=>Object.keys(m).filter(k=>t.includes(k));
+  el.innerHTML='<div class="tbar"><button>全部展開</button><button>全部收合</button></div>'+arr.map(([t,e,items,his])=>{
+    const ex=has(extra,t).flatMap(k=>extra[k]),dm=has(demos,t).flatMap(k=>demos[k]);
+    return `<details class="tp"><summary>${t}<small>${e||''}</small>${dm.length?'<span class="dbadge">🎮 互動演示 ×'+dm.length+'</span>':''}</summary><ul>${items.concat(ex).map(i=>'<li>'+i+'</li>').join('')}</ul>${his?'<div class="his">📜 '+his+'</div>':''}${dm.map(d=>'<div id="'+d+'"></div>').join('')}</details>`}).join('');
+  const b=el.querySelectorAll('.tbar button');b[0].onclick=()=>el.querySelectorAll('details').forEach(d=>d.open=true);b[1].onclick=()=>el.querySelectorAll('details').forEach(d=>d.open=false)}
+/* hero atom */
+(function(){const g=cv(document.getElementById('heroAtom'),360,220),x=g.x;
+ run(g.c,(dt,t)=>{x.clearRect(0,0,360,220);x.translate(180,110);
+  [[0,60,36,1],[60,60,36,1.4],[120,60,36,.8]].forEach(([a,rx,ry,s],i)=>{x.save();x.rotate(rad(a));x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1.2;x.beginPath();x.ellipse(0,0,rx*1.5,ry*1.5,0,0,TAU);x.stroke();
+   const th=t*s*2+i*2;x.fillStyle='#7dd3fc';x.beginPath();x.arc(Math.cos(th)*rx*1.5,Math.sin(th)*ry*1.5,5,0,TAU);x.fill();x.restore()});
+  const gr=x.createRadialGradient(0,0,0,0,0,16);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#f59e0b');x.fillStyle=gr;x.beginPath();x.arc(0,0,13,0,TAU);x.fill();x.setTransform(1,0,0,1,0,0);
+  const r=Math.min(2,window.devicePixelRatio||1);x.scale(r,r)})})();
+</script>
+<section class="ch c1" id="c1">
+<div class="chh"><small>CHAPTER 1</small><h2>力與運動 <span style="font-weight:400;font-size:18px">Force and Motion</span></h2><p>牛頓三大定律、功與能、摩擦、圓周運動、萬有引力、波</p></div>
+<div class="kc">
+<div class="k"><h5>位移、速度、加速度</h5><p>速度 v = Δx/Δt，加速度 a = Δv/Δt。等加速：<span class="f">v = v₀ + at</span>，<span class="f">x = v₀t + ½at²</span>。</p></div>
+<div class="k"><h5>牛頓第一定律 慣性</h5><p>合力為零時，物體保持靜止或等速直線運動。質量越大，慣性越大。</p></div>
+<div class="k"><h5>牛頓第二定律</h5><p><span class="f">F = ma</span>。合力決定加速度；同樣的力，質量越大加速度越小。單位 1 N = 1 kg·m/s²。</p></div>
+<div class="k"><h5>牛頓第三定律</h5><p>作用力與反作用力大小相等、方向相反，但作用在<b>不同物體</b>上，所以不會互相抵消。</p></div>
+<div class="k"><h5>功與能</h5><p>功 <span class="f">W = Fd cosθ</span>；動能 <span class="f">K = ½mv²</span>；重力位能 <span class="f">U = mgh</span>；功率 <span class="f">P = W/t</span>。能量守恆。</p></div>
+<div class="k"><h5>摩擦力</h5><p>動摩擦力 <span class="f">f = μN</span>，方向與運動相反。水平面上 N = mg。</p></div>
+<div class="k"><h5>圓周運動</h5><p>向心加速度 <span class="f">a = v²/r = ω²r</span>，指向圓心；向心力 <span class="f">F = mv²/r</span>。</p></div>
+<div class="k"><h5>萬有引力</h5><p><span class="f">F = Gm₁m₂/r²</span>，距離加倍，引力變為 ¼（平方反比）。</p></div>
+<div class="k"><h5>波的基本量</h5><p><span class="f">v = fλ</span>。橫波的振動方向垂直於傳播方向，縱波（聲波）則平行。</p></div>
+</div>
+<h3>講義知識點整理（點開條目，內含互動演示）</h3><div id="t1"></div>
+<script>
+topics('t1',[
+['什麼是物理','What is physics?',['物理研究自然現象「<b>怎麼樣</b>」發生，而不是哲學上的「為什麼」：我們用 F = ma，只是因為它和實驗吻合。','物理是<b>實驗科學</b>：觀察 → 建立理論、模型、定律 → 用實驗檢驗。','<b>物理現象</b>＝某個量隨另一個量（尤其是時間）而改變；<b>物理定律</b>＝物理量之間的關係，例如牛頓定律、歐姆定律 I = V/R、熱力學定律。','物理研究物理現象；化學、生物現象不在其內，但生物物理、物理化學處於交界。'],'古希臘：物理屬於哲學（蘇格拉底、柏拉圖、亞里士多德、阿基米德）→ 17 世紀伽利略、克卜勒、牛頓使數學成為物理的工具 → 1800s 法拉第、馬克士威（電磁）、克耳文、波茲曼（熱）→ 1895–1913：X 射線、放射性、普朗克量子、愛因斯坦相對論、玻爾原子模型（近代物理）。'],
+['牛頓第一定律：慣性','Newton 1 · Inertia',['沒有合外力時，物體保持<b>靜止</b>或<b>等速直線運動</b>。物體「不想改變運動狀態」的性質叫<b>慣性</b>，質量越大慣性越大。','安全帶例子：汽車撞牆突然停下，乘客因慣性繼續前衝，需要安全帶提供停止的力。','亞里士多德認為物體必須被推才會動；伽利略指出：不受力時物體會一直等速運動，日常物體會停下是因為<b>摩擦力</b>。'],'亞里士多德的「自然狀態是靜止」被伽利略的慣性概念取代。'],
+['運動：位置、速度、加速度','Motion',['速度＝位置變化的快慢（x–t 圖斜率）；加速度＝速度變化的快慢（v–t 圖斜率）。','位置不變、速度不變：運動狀態沒有改變，<b>不需要力</b>；只要加速度不為零（速度大小<b>或方向</b>改變都算），就需要力。','為什麼只關心加速度，不關心「加速度的加速度」？物理不回答「為什麼」，牛頓定律是因為實驗顯示力與<b>加速度</b>有關。']],
+['牛頓第二定律 F = ma','Newton 2',['要改變速度必須有合力；同樣的力，質量越大加速度越小（a = F/m）。從靜止開始也是加速，也需要力。單位：1 N = 1 kg·m/s²。','<b>安全帶與安全氣囊</b>：氣囊讓人「慢一點」停下，減速度小，受力就小。','例：70 kg 乘客由 20 m/s 在 0.10 s 內停下：a = 200 m/s²，F = 14,000 N；有氣囊用 0.50 s：a = 40 m/s²，F = 2,800 N。同樣的速度變化，時間 5 倍，力變為 1/5。']],
+['牛頓第三定律','Newton 3',['A 推 B，B 也以<b>大小相等、方向相反</b>的力推 A；兩個力作用在<b>不同物體</b>上，所以<b>不會抵消</b>。孤立的單一力不存在。','游泳：推牆，牆推你。走路：腳向後推地，地向前推你。','噴射引擎／火箭：氣體向後噴出，氣體反推引擎；火箭自帶氧化劑，所以能在太空運作。槍的後座力：子彈向前，槍向後。']],
+['功與能量','Work & energy',['力使物體移動就做了<b>功</b>：W = F·Δr·cosθ，單位焦耳 J；功是力轉移的能量量。動能 K = ½mv²。','夾角 &lt; 90°：正功（物體得能量）；&gt; 90°：負功（失去能量）；= 90° 或沒有位移：不做功。','拿著重物不動物理上不做功，但肌肉要持續出力，消耗化學能並變成熱，所以會累。','能量轉換：汽油車 化學能 → 動能（大量變成熱）；電動車 電能 → 動能。']],
+['摩擦力','Friction',['<b>正向力 N</b>：接觸面垂直於表面的力，阻止物體陷入表面；<b>摩擦力</b>平行於表面、阻礙滑動，來源是兩表面的粗糙度。','<b>靜摩擦力</b>：物體沒動時等於施加的力，最大值 f_s,max = μ_s N；<b>動摩擦力</b> f_k = μ_k N，通常 μ_k &lt; μ_s，所以推動後較容易繼續動。','走路靠靜摩擦力（腳不滑動）；冰上摩擦係數小所以很滑。輪胎用橡膠、球鞋有釘，是為了增加摩擦。','例：20 kg 箱子 N = 196 N，μ_s = 0.5 → f_s,max = 98 N。推 80 N 不動；推 120 N 滑動，f_k = 0.4×196 ≈ 78 N。']],
+['轉動與圓周運動','Rotation & circular motion',['轉動用角度 θ 描述，角速度 ω = Δθ/Δt（分針 ω = 6°/分鐘）。月球自轉與公轉同步（<b>潮汐鎖定</b>），所以我們只看到同一面。','圓周運動即使速率不變，方向在變，所以有加速度，必須有<b>向心力</b>（指向圓心）：繩張力、輪胎摩擦力、衛星的重力。','「離心力」並不存在，那是慣性——你的身體想沿直線前進。','轉彎需要的向心力超過最大靜摩擦力時，車會<b>打滑</b>。例：15 m/s、r = 50 m 需 a = 4.5 m/s²；乾路 μ_s = 0.7 可提供約 6.9 m/s² → 安全；結冰 μ_s = 0.1 只有約 1.0 m/s² → 打滑。']],
+['引力與相對論','Gravity & relativity',['重力是四種基本力之一，而且極弱：相距 10 cm 的兩個 1 kg 物體只相吸 6.67×10⁻⁹ N，地球卻拉每個 9.8 N。','引力常數 G 是<b>測得最不精確</b>的基本常數（相對不確定度約 2.2×10⁻⁵，多數常數約 10⁻¹⁰）。','衛星、月球、行星由重力提供向心力而保持軌道運動。','<b>廣義相對論</b>：質量使時空彎曲，物體沿彎曲時空的最短路徑運動，光也被彎曲；低速、弱場時回到牛頓引力（史瓦西半徑 r_s = 2GM/c²）。','<b>黑洞</b>：引力強到連光都逃不出；黑洞合併產生引力波，LIGO 探測到（GW150914）。']],
+['機械波','Mechanical waves',['波傳遞的是振動的<b>形式與能量</b>，介質粒子只在平衡位置附近振動。','<b>橫波</b>：振動方向垂直於傳播方向（繩波、光）；<b>縱波</b>：平行（聲波）；地震波兩種都有。','訊息可放在振幅（AM，調幅）或頻率（FM，調頻）中。光是電磁波；紅光波長比紫光長（第 4 章詳述）。']]
+],{"運動：位置": ["d1a"], "摩擦力": ["d1b"], "轉動與圓周": ["d1c"]},{"什麼是物理": ["例子：球與火箭、水沸騰與金屬熔化、微波爐與 Wi-Fi、眼鏡／透鏡／望遠鏡、核融合發電與核彈。年份：倫琴 1895、貝克勒 1896、普朗克 1900、愛因斯坦 1905、玻爾 1913。物理、化學、生物之間的界線並非絕對。"], "牛頓第一定律": ["汽車被牆施加強力而停下，乘客沒有受到這種力，所以繼續前進；<b>安全帶</b>把力分散到整個身體，避免單點承受過大的力。", "區分「物理概念」（慣性）與「物理定律」（牛頓第一定律），並用兩者一起解釋現象。"], "牛頓第三定律": ["走路靠靜摩擦力（腳不滑）：地面向前推你，所以你向前加速（牛三＋牛二）；在冰上腳會滑動（動摩擦），推不動地面。"], "功與能量": ["能量是龐大的產業，是「文明的驅動力」；丟出去的球有動能，可以打破玻璃。「功」的概念源自要量化用力移動物體時所「花費」的東西。"], "摩擦力": ["摩擦係數是經驗（唯象）量，＝摩擦力 ÷ 正壓力，取決於兩種材料。跑鞋、足球釘鞋、田徑釘鞋的設計都是為了增加摩擦力。"], "轉動與圓周": ["<b>剛體</b>：有限大小、各部分結構固定；風力發電機、引擎葉片、吊扇、摩天輪都是轉動的剛體。", "若月球只公轉、不自轉，就是沿圓軌道的純平移，我們會看到月球的所有面。", "繩子拉著石頭轉圈：繩的張力提供向心力。"], "引力與相對論": ["任何兩個質量都互相吸引；人與人之間質量小，所以力極微弱。地球對你的吸引力就是你的<b>重量</b>。G 的經典測量方法是<b>卡文迪西實驗</b>。", "<b>CODATA 常數與相對不確定度</b>：k_B = 1.380649×10⁻²³ J/K（精確，由克耳文的定義固定）；c = 299,792,458 m/s（精確，由公尺的定義固定）；里德伯常數 R∞ = 10,973,731.56815 m⁻¹（1.9×10⁻¹²）；精細結構常數 α = 7.2973525643×10⁻³（1.6×10⁻¹⁰）；電子質量 9.1093837139×10⁻³¹ kg、質子質量 1.67262192595×10⁻²⁷ kg（3.1×10⁻¹⁰）；<b>G = 6.67430×10⁻¹¹ m³kg⁻¹s⁻²（2.2×10⁻⁵，最差）</b>。", "牛頓理論中光沒有質量、不受重力；愛因斯坦理論中光沿彎曲的時空前進，星光偏折的觀測證實了這點。太陽的重力提供行星繞行所需的向心力。", "廣義相對論回到牛頓重力的三個條件：v ≪ c、r ≫ r_s、場為靜態或準靜態（度規對時間的變化遠小於對空間的變化）。相對論修正後的有效力：F_eff(r) = −GMm/r² + L²/(mr³) − 3GML²/(mc²r⁴) + …", "任何足夠緻密的質量都會形成黑洞。第一張黑洞模擬影像：Luminet 1979；2017 年事件視界望遠鏡（8 座電波望遠鏡）拍到 M87 超大質量黑洞。LIGO（Hanford 與 Livingston）訊號與理論吻合，末段旋進、併合、環繞振盪的模擬約 0.33 s。"], "機械波": ["波會反射。電磁波來自振盪的電場與磁場；可見光是電磁波譜中某個波長範圍的光（稜鏡可把白光分成各色）。"]},[]);
+/* 1a projectile */
+(()=>{const D=card('d1a',{title:'🎯 拋體運動',desc:'調整初速、角度與重力，按「發射」。虛線是理論軌跡。',W:720,H:340,
+ sliders:[{k:'v',label:'初速 v₀ (m/s)',min:5,max:40,val:25},{k:'a',label:'發射角 θ (°)',min:5,max:85,val:45},{k:'g',label:'重力 g (m/s²)',min:1.6,max:25,step:.1,val:9.8}],
+ buttons:[['🚀 發射',()=>{S.t=0;S.run=true;S.trail=[]}],['清除軌跡',()=>{S.trail=[];S.t=0;S.run=false},1]],note:'相同速率下，45° 時射程最遠；θ 與 90°−θ 的射程相同。水平與垂直方向獨立運動。'});
+ const S={t:0,run:false,trail:[]},{x}=D.g,V=D.V,X0=40,Y0=300;
+ function sc(){const R=V.v*V.v*Math.sin(2*rad(V.a))/V.g,H=Math.pow(V.v*Math.sin(rad(V.a)),2)/(2*V.g);return Math.min(640/Math.max(R,1),230/Math.max(H,1),20)}
+ run(D.g.c,dt=>{clear(D.g);const k=sc(),vx=V.v*Math.cos(rad(V.a)),vy=V.v*Math.sin(rad(V.a));
+  x.fillStyle='#e6f4ea';x.fillRect(0,Y0,720,40);x.strokeStyle='#9aa7bd';x.beginPath();x.moveTo(0,Y0);x.lineTo(720,Y0);x.stroke();
+  const T=2*vy/V.g;x.setLineDash([5,5]);x.strokeStyle='#94a3b8';x.beginPath();for(let i=0;i<=60;i++){const t=T*i/60;const px=X0+vx*t*k,py=Y0-(vy*t-.5*V.g*t*t)*k;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+  if(S.run){S.t+=dt*Math.max(.6,1);if(S.t>=T){S.t=T;S.run=false}}
+  const t=S.t,px=X0+vx*t*k,py=Y0-(vy*t-.5*V.g*t*t)*k;if(S.run||t>0)S.trail.push([px,py]);if(S.trail.length>400)S.trail.shift();
+  x.fillStyle='rgba(37,99,235,.35)';S.trail.forEach(p=>{x.beginPath();x.arc(p[0],p[1],2.5,0,TAU);x.fill()});
+  x.fillStyle='#2563eb';x.beginPath();x.arc(px,py,8,0,TAU);x.fill();
+  arrow(x,px,py,px+vx*3,py,'#16a34a',2);arrow(x,px,py,px,py-(vy-V.g*t)*3,'#dc2626',2);
+  txt(x,'→ vₓ（不變）',px+vx*3+4,py-4,'#16a34a');txt(x,'↑ v_y（逐漸改變）',px+6,py-(vy-V.g*t)*3-6,'#dc2626');
+  const R=V.v*V.v*Math.sin(2*rad(V.a))/V.g,Hm=vy*vy/(2*V.g);
+  setRO(D,[['射程',R.toFixed(1)+' m'],['最大高度',Hm.toFixed(1)+' m'],['飛行時間',T.toFixed(2)+' s'],['現在 t',t.toFixed(2)+' s']])})})();
+/* 1b F=ma with friction */
+(()=>{const D=card('d1b',{title:'📦 推箱子：F = ma 與摩擦力',desc:'推力 F 要大於摩擦力 μmg 才會加速。觀察合力、加速度與速度。',W:720,H:260,
+ sliders:[{k:'F',label:'推力 F (N)',min:0,max:100,val:50},{k:'m',label:'質量 m (kg)',min:1,max:20,val:10},{k:'u',label:'摩擦係數 μ',min:0,max:.8,step:.01,val:.2}],
+ buttons:[['重置',()=>{S.x=60;S.v=0},1]],note:'合力 = F − μmg。當 F ≤ μmg，箱子不會被推動；放開（F=0）後，摩擦力讓它減速停下。'});
+ const S={x:60,v:0},x=D.g.x,V=D.V;
+ run(D.g.c,dt=>{clear(D.g);const N=V.m*9.8,f=V.u*N;let net=V.F-(S.v>0.01?f:Math.min(f,V.F));if(S.v<=0.01&&V.F<=f)net=0;
+  const a=net/V.m;S.v=Math.max(0,S.v+a*dt);S.x+=S.v*dt*20;if(S.x>640){S.x=60}
+  x.fillStyle='#e5e7eb';x.fillRect(0,170,720,50);x.strokeStyle='#9aa7bd';x.beginPath();x.moveTo(0,170);x.lineTo(720,170);x.stroke();
+  for(let i=0;i<30;i++){const gx=((i*40-S.x*1)%720+720)%720;x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(gx,170);x.lineTo(gx-8,182);x.stroke()}
+  const w=40+V.m*2.2;x.fillStyle='#2563eb';x.fillRect(S.x,170-w,w,w);txt(x,V.m+' kg',S.x+w/2,170-w/2+4,'#fff','13px sans-serif','center');
+  arrow(x,S.x-V.F*1.2-5,150-w/2,S.x-5,150-w/2,'#16a34a');
+  arrow(x,S.x+w/2,170,S.x+w/2-f*1.2,170,'#dc2626',2.5);
+  txt(x,'推力 F',S.x-V.F*1.2-5,142-w/2,'#16a34a');txt(x,'摩擦力 f',S.x+w/2-f*1.2-50,190,'#dc2626');
+  setRO(D,[['摩擦力 μmg',f.toFixed(1)+' N'],['合力',net.toFixed(1)+' N'],['加速度 a',a.toFixed(2)+' m/s²'],['速度',S.v.toFixed(1)+' m/s']])})})();
+/* 1c circular */
+(()=>{const D=card('d1c',{title:'🌀 圓周運動與向心加速度',desc:'綠色箭頭是速度（切線方向），紅色是向心加速度（指向圓心）。',W:720,H:340,
+ sliders:[{k:'r',label:'半徑 r (m)',min:1,max:6,step:.1,val:3},{k:'w',label:'角速度 ω (rad/s)',min:.3,max:4,step:.1,val:1.5}],note:'a = ω²r：半徑固定時，角速度加倍，向心加速度變成 4 倍。速率大小不變，但方向一直在變，所以有加速度。'});
+ const x=D.g.x,V=D.V;let th=0;
+ run(D.g.c,dt=>{clear(D.g);th+=V.w*dt;const cx=250,cy=170,R=V.r*26;x.strokeStyle='#cbd5e1';x.beginPath();x.arc(cx,cy,R,0,TAU);x.stroke();
+  x.fillStyle='#94a3b8';x.beginPath();x.arc(cx,cy,4,0,TAU);x.fill();const px=cx+R*Math.cos(th),py=cy-R*Math.sin(th);
+  x.strokeStyle='#e2e8f0';x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.stroke();
+  const v=V.w*V.r,a=V.w*V.w*V.r;arrow(x,px,py,px-Math.sin(th)*v*14,py-Math.cos(th)*v*14,'#16a34a');
+  arrow(x,px,py,px-Math.cos(th)*a*14,py+Math.sin(th)*a*14,'#dc2626');
+  x.fillStyle='#2563eb';x.beginPath();x.arc(px,py,9,0,TAU);x.fill();
+  txt(x,'v（切線）',520,120,'#16a34a','15px sans-serif');txt(x,'a（向心）',520,150,'#dc2626','15px sans-serif');
+  txt(x,'v = ωr = '+v.toFixed(2)+' m/s',520,200,'#17202e','15px sans-serif');txt(x,'a = ω²r = '+a.toFixed(2)+' m/s²',520,226,'#17202e','15px sans-serif');txt(x,'週期 T = 2π/ω = '+(TAU/V.w).toFixed(2)+' s',520,252,'#17202e','15px sans-serif');
+  setRO(D,[['速率',v.toFixed(2)+' m/s'],['向心加速度',a.toFixed(2)+' m/s²']])})})();
+
+
+</script>
+</section>
+<section class="ch c2" id="c2">
+<div class="chh"><small>CHAPTER 2</small><h2>熱學 <span style="font-weight:400;font-size:18px">Thermal Physics</span></h2><p>溫度、熱膨脹、比熱、熱傳遞、理想氣體、熱力學定律與熱機</p></div>
+<div class="kc">
+<div class="k"><h5>溫度與溫標</h5><p>溫度反映粒子平均動能。<span class="f">K = °C + 273.15</span>；<span class="f">°F = 9/5·°C + 32</span>。絕對零度 = 0 K。</p></div>
+<div class="k"><h5>熱膨脹</h5><p>大多數物質受熱變長：<span class="f">ΔL = αLΔT</span>。水在 4 °C 時密度最大，是特例。</p></div>
+<div class="k"><h5>比熱與潛熱</h5><p>升溫吸熱 <span class="f">Q = mcΔT</span>（水 c ≈ 4186 J/kg·K，常取 4200）；相變 <span class="f">Q = mL</span>，此時溫度不變。</p></div>
+<div class="k"><h5>三種熱傳遞</h5><p><b>傳導</b>（粒子碰撞）、<b>對流</b>（流體流動）、<b>輻射</b>（電磁波，真空也行）。</p></div>
+<div class="k"><h5>理想氣體</h5><p><span class="f">pV = NkT = nRT</span>。固定 T：p∝1/V（波以耳）；固定 p：V∝T（查理）。</p></div>
+<div class="k"><h5>氣體動力論</h5><p>每個分子平均動能 <span class="f">½mv² = (3/2)kT</span>。溫度越高，分子越快，撞牆越用力，壓力越大。</p></div>
+<div class="k"><h5>熱力學第一定律</h5><p><span class="f">ΔU = Q − W</span>：吸收的熱量，一部分增加內能，一部分對外做功（能量守恆）。</p></div>
+<div class="k"><h5>熱力學第二定律</h5><p>熱自發地由熱流向冷；孤立系統的<b>熵</b>不會減少。沒有熱機效率能到 100%。</p></div>
+<div class="k"><h5>熱機與卡諾效率</h5><p>效率 <span class="f">η = W/Q_h</span>。卡諾極限 <span class="f">η = 1 − T_c/T_h</span>（溫度用 K）。</p></div>
+</div>
+<h3>講義知識點整理（點開條目，內含互動演示）</h3><div id="t2"></div>
+<script>
+topics('t2',[
+['為什麼學熱物理？三大定律','Three laws',['溫度控制關乎生活與機器：體溫、冷氣、冰箱、天氣、烹飪、引擎；能源效率也與科技與環境有關。','<b>第零定律</b>：A 與 C 熱平衡、B 與 C 熱平衡，則 A 與 B 也熱平衡（→ 可以定義溫度，溫度計的原理）。','<b>第一定律</b>：內能變化 = 吸收的熱量 + 對系統做的功（能量守恆）。','<b>第二定律</b>：（一種說法）不可能在循環中只從單一熱源取熱並完全轉成功 → 效率、熵。'],'卡諾（Sadi Carnot）最早分析熱機效率；克耳文、波茲曼把熱與功、微觀粒子運動聯繫起來。'],
+['溫度與熱平衡','Temperature & 0th law',['溫度是分子<b>平均動能</b>的量度。兩個不同溫度的物體接觸，能量會流動直到<b>熱平衡</b>（溫度相同）。','溫度計（C）與物體達到熱平衡，就能告訴我們物體的溫度。']],
+['溫標','Temperature scales',['K = °C + 273.15；°F = 9/5·°C + 32；溫度「差」1 K = 1 °C。0 K 是絕對零度，不存在更低的溫度。','水 0 °C 結冰、100 °C 沸騰；人體約 37 °C；太陽表面約 5800 K。','例：70 °F = 21.1 °C ≈ 294 K；37 °C = 98.6 °F。']],
+['熱膨脹','Thermal expansion',['原子在平衡位置附近振動，原子間位能<b>不對稱</b>（近處陡、遠處緩），能量越高，<b>平均</b>間距越大，因此受熱膨脹：ΔL = αL₀ΔT。','線膨脹係數（×10⁻⁶/K）：鋁 23、銅 17、鋼 12、普通玻璃 9、Pyrex 3.3、殷鋼 Invar ≈ 1.2。面積膨脹約 2α，體積約 3α。','應用：橋樑、鐵軌要留伸縮縫；雙金屬片、溫度計利用 α 的差異。部分材料有<b>負熱膨脹</b>。','<b>水很特別</b>：0–4 °C 加熱反而收縮，4 °C 時密度最大，所以冰會浮在水上。','例：100 m 鋼橋升溫 30 K：ΔL = 12×10⁻⁶×100×30 = 3.6 cm。']],
+['熱量、比熱、潛熱','Heat, specific & latent heat',['熱是因溫度差而轉移的能量，與功一樣是改變系統能量的方式，單位 J。可由摩擦、電流、化學／核反應、吸收輻射產生。','單位：1 cal = 4.184 J；1 kcal（食物大卡）= 4184 J，成人每天約 2000 kcal ≈ 100 W；1 BTU ≈ 1055 J；100 kJ/mol ≈ 1 eV／原子。','<b>無相變升溫</b>：Q = cmΔT（水 c ≈ 4186 J/kg·K，很大，所以水升溫慢）。','<b>相變</b>：Q = Lm，此時<b>溫度不變</b>，熱量用來拆開分子間的鍵結。','例：0.5 kg 水由 20 °C 加熱到 100 °C 需 167 kJ；全部變成水蒸氣需 1130 kJ，約 7 倍。']],
+['三種熱傳遞','Conduction · convection · radiation',['<b>傳導</b>：固體內原子碰撞／振動傳熱，P = kAΔT/L（銅 k ≈ 400、木 ≈ 0.15、空氣 ≈ 0.026 W/m·K）。','<b>對流</b>：流體流動帶熱，熱流體密度小而上升、冷的下沉（暖氣、燒水、天氣）。','<b>輻射</b>：電磁波傳熱，真空也可（太陽→地球）；物體越熱輻射越強（功率 ∝ T⁴）。']],
+['功與 P–V 圖','Work & the P–V diagram',['氣體對抗壓力膨脹（如蒸氣頂起鍋蓋）對外做功 W = PΔV；在 P–V 圖上，功 = 曲線下的面積。','一個完整循環的淨功 = 循環所圍成的面積（順時針 = 熱機）。']],
+['熱力學第一定律','First law',['就是能量守恆：ΔE = Q − W。','<b>等溫</b>（理想氣體 T 不變）：ΔE = 0，Q = W，吸的熱全變成功。','<b>絕熱</b>（無熱交換）：Q = 0，ΔE = −W；氣體膨脹做功就會<b>降溫</b>。','<b>完整循環</b>：ΔE = 0，淨功 W = Q_H − Q_C。','例：吸熱 500 J、對外做功 200 J → ΔE = +300 J（溫度上升）。']],
+['第二定律、卡諾循環、熵','Second law, Carnot, entropy',['熱機必須循環工作。訣竅：<b>用兩個溫度</b>——高溫時膨脹（輸出功多）、低溫時壓縮（輸入功少），淨功為正。','<b>卡諾循環</b>：A→B 等溫膨脹吸熱 Q_H；B→C 絕熱膨脹降溫；C→D 等溫壓縮放熱 Q_C；D→A 絕熱壓縮升溫。','卡諾效率 η = 1 − T_C/T_H（用 K），是兩個溫度之間任何熱機的<b>最大效率</b>；要提高效率就提高 T_H。','<b>熵</b> ΔS = Q/T：可逆循環淨熵變為零；熵代表無序、隨機或「用不上的能量」，真實（不可逆）過程中總熵<b>只增不減</b>。','例：蒸氣 600 K、冷卻水 300 K → η_max = 50%；吸熱 1000 MJ，最多輸出 500 MJ，其餘 500 MJ 成為廢熱。熱由熱流向冷，熵增加 −Q/T_H + Q/T_C &gt; 0，所以這是自發方向。'],'卡諾（Sadi Carnot）：熱機效率只取決於兩個熱源的溫度。'],
+['冰箱：反向卡諾循環','Refrigerators',['壓縮機（輸入功）壓縮冷媒 → 冷凝器（背後的熱管）放熱 Q_H 到空氣 → 膨脹閥使冷媒變冷 → 蒸發器在冰箱內吸熱 Q_C。','沒有輸入功，熱量不會自己由冷處流向熱處（第二定律）。沒有任何循環能比卡諾循環更有效率。','性能係數 COP_max = T_C/(T_H − T_C)；例：冰箱內 275 K、廚房 295 K → COP ≈ 13.8，每 1 J 電功最多可搬走 13.8 J 熱。']]
+],{"熱量、比熱": ["d2c"], "理想氣體": ["d2a"], "第二定律": ["d2b"]},{"熱膨脹": ["面積 ΔA = 2αAΔT、體積 ΔV = 3αVΔT（β = 3α）。講義展示某些材料在特定溫度範圍（圖為 0.3–1050 K）有<b>負熱膨脹</b>。"], "熱量、比熱": ["7000 BTU/h 的冷氣足以冷卻一間臥室。"], "功與 P–V": ["W = PΔV 只適用於壓力固定；壓力變動時 W = ∫P dV，也就是 P–V 曲線下的面積。"], "第一定律": ["符號約定：講義兩種寫法都出現——ΔE = Q + W_on（對系統做功為正）或 ΔE = Q − W（W 為系統對外做功）。本站採後者。", "<b>等溫</b>（溫度不變）與<b>絕熱</b>（ΔQ = 0）是兩個基本過程，也是組成卡諾循環的兩種過程。"], "第二定律": ["對可逆熱機：Q_H/T_H = Q_C/T_C，高溫吸收與低溫放出的 Q/T「相等」；因此把 Q/T 定義為<b>熵</b>，可逆循環沒有淨熵變，並推出 η = 1 − T_C/T_H。", "<b>T–S 圖</b>：卡諾循環在 T–S 圖上是矩形（兩條水平等溫線、兩條垂直絕熱線）；Q_H = T_H·ΔS，W = (T_H − T_C)·ΔS，所以 η = W/Q_H = 1 − T_C/T_H（另一種求效率的方法）。"]},[["功與 P–V", ["理想氣體與氣體動力論（補充）", "Ideal gas & kinetic theory", ["<b>理想氣體</b> pV = NkT = nRT：T 固定時 p ∝ 1/V（波以耳）；p 固定時 V ∝ T（查理）。", "每個分子的平均平移動能 ½mv² = (3/2)kT：溫度越高，分子越快、撞壁越用力，壓力越大；體積越小，撞壁越頻繁，壓力也越大。", "等溫過程 pV = 定值；絕熱過程 pV^γ = 定值，氣體膨脹做功就會降溫。", "（講義的 P–V 圖、等溫與絕熱過程、卡諾循環都以理想氣體為例；本條為補充說明，並放入分子模擬。）"]]]]);
+/* 2a ideal gas */
+(()=>{const D=card('d2a',{title:'🧪 理想氣體分子模型（氣體動力論）',desc:'每個圓點是一個分子。調整溫度與體積（拉動右側活塞），觀察壓力變化。',W:720,H:340,
+ sliders:[{k:'T',label:'溫度 T (K)',min:100,max:900,step:10,val:300},{k:'L',label:'體積（容器長度）',min:150,max:620,val:450}],
+ note:'體積變小、分子更常撞牆 → 壓力變大（p∝1/V）；溫度變高、分子更快 → 壓力變大（p∝T）。下方 pV/T 應該維持常數（= Nk）。'});
+ const N=70,P=[],x=D.g.x,V=D.V,Y0=30,Y1=310;let imp=0,pm=0,ema=0;ema=undefined;
+ for(let i=0;i<N;i++){const a=Math.random()*TAU;P.push({x:50+Math.random()*380,y:Y0+Math.random()*(Y1-Y0),a})}
+ run(D.g.c,dt=>{clear(D.g);const sp=Math.sqrt(V.T)*7,L=40+V.L,h=Y1-Y0;
+  x.fillStyle='#fff3e8';x.fillRect(40,Y0,V.L,h);x.strokeStyle='#d9480f';x.lineWidth=3;x.strokeRect(40,Y0,V.L,h);
+  x.fillStyle='#64748b';x.fillRect(L,Y0-4,10,h+8);arrow(x,L+30,170,L+70,170,'#64748b');txt(x,'活塞',L+34,160,'#64748b');
+  let I=0;const col='hsl('+(220-(V.T-100)/800*220)+',80%,50%)';
+  P.forEach(p=>{p.vx=p.vx??Math.cos(p.a)*sp;p.vy=p.vy??Math.sin(p.a)*sp;const m=Math.hypot(p.vx,p.vy)||1;const f=sp/m;p.vx+= (p.vx*f-p.vx)*Math.min(1,dt*4);p.vy+=(p.vy*f-p.vy)*Math.min(1,dt*4);
+   p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<46){p.x=46;p.vx=Math.abs(p.vx)}if(p.x>L-6){if(p.vx>0)I+=2*p.vx;p.x=L-6;p.vx=-Math.abs(p.vx)}if(p.y<Y0+6){p.y=Y0+6;p.vy=Math.abs(p.vy)}if(p.y>Y1-6){p.y=Y1-6;p.vy=-Math.abs(p.vy)}
+   x.fillStyle=col;x.beginPath();x.arc(p.x,p.y,5,0,TAU);x.fill()});
+  const inst=I/dt/h;if(ema===undefined)ema=inst;ema+=(inst-ema)*Math.min(1,dt*1.2);const pres=ema,Vv=V.L*h;
+  txt(x,'壓力計',20,18,'#475569');x.fillStyle='#e2e8f0';x.fillRect(90,8,200,12);x.fillStyle='#d9480f';x.fillRect(90,8,Math.min(200,pres*20),12);
+  setRO(D,[['溫度',V.T+' K'],['體積',(Vv/1000).toFixed(0)+' (任意單位)'],['壓力（測得）',pres.toFixed(0)],['pV/T',(pres*Vv/V.T/1e3).toFixed(1)+'（理想氣體應近似不變）']])})})();
+/* 2b Carnot */
+(()=>{const D=card('d2b',{title:'⚙️ 卡諾循環 p–V 圖',desc:'兩條等溫線（高溫 T_h、低溫 T_c）與兩條絕熱線圍成的面積就是一個循環所做的功。',W:720,H:380,
+ sliders:[{k:'Th',label:'高溫熱源 T_h (K)',min:350,max:900,step:10,val:600},{k:'Tc',label:'低溫熱源 T_c (K)',min:200,max:340,step:10,val:300},{k:'r',label:'等溫膨脹倍率 V_B/V_A',min:1.3,max:3,step:.05,val:2}],
+ note:'卡諾效率只與兩個溫度有關：η = 1 − T_c/T_h。想提高效率，就要提高 T_h 或降低 T_c；但 T_c 不可能是 0 K，所以效率不可能 100%。'});
+ const x=D.g.x,V=D.V,g=5/3;let ph=0;
+ run(D.g.c,dt=>{clear(D.g);ph=(ph+dt*.12)%1;const Th=V.Th,Tc=V.Tc,V1=1,V2=V.r,k=Math.pow(Th/Tc,1/(g-1)),V3=V2*k,V4=V1*k;
+  const ox=70,oy=340,sx=620/(V3*1.08),sy=300/(Th/V1*1.08);const X=v=>ox+v*sx,Y=p=>oy-p*sy;
+  x.strokeStyle='#94a3b8';x.lineWidth=1.5;x.beginPath();x.moveTo(ox,20);x.lineTo(ox,oy);x.lineTo(700,oy);x.stroke();txt(x,'p',ox-16,28,'#475569','14px sans-serif');txt(x,'V',690,oy+18,'#475569','14px sans-serif');
+  const seg=[];const iso=(T,a,b,n=40)=>{const r=[];for(let i=0;i<=n;i++){const v=a+(b-a)*i/n;r.push([v,T/v])}return r};
+  const adi=(Ta,a,b,n=40)=>{const r=[];const C=Ta*Math.pow(a,g-1);for(let i=0;i<=n;i++){const v=a+(b-a)*i/n;const T=C/Math.pow(v,g-1);r.push([v,T/v])}return r};
+  const s1=iso(Th,V1,V2),s2=adi(Th,V2,V3),s3=iso(Tc,V3,V4),s4=adi(Tc,V4,V1);
+  const all=[s1,s2,s3,s4];x.beginPath();all.forEach((s,i)=>s.forEach(([v,p],j)=>{(i+j)?x.lineTo(X(v),Y(p)):x.moveTo(X(v),Y(p))}));x.closePath();x.fillStyle='rgba(217,72,15,.12)';x.fill();
+  const cols=['#dc2626','#f59e0b','#2563eb','#0ea5e9'];all.forEach((s,i)=>{x.strokeStyle=cols[i];x.lineWidth=3;x.beginPath();s.forEach(([v,p],j)=>j?x.lineTo(X(v),Y(p)):x.moveTo(X(v),Y(p)));x.stroke()});
+  const P=[[V1,Th/V1,'A'],[V2,Th/V2,'B'],[V3,Tc/V3,'C'],[V4,Tc/V4,'D']];P.forEach(([v,p,n])=>{x.fillStyle='#17202e';x.beginPath();x.arc(X(v),Y(p),4,0,TAU);x.fill();txt(x,n,X(v)+6,Y(p)-6,'#17202e','bold 14px sans-serif')});
+  const tot=all.map(s=>s.length-1),idx=Math.floor(ph*4),f=ph*4-idx,s=all[idx],q=s[Math.min(s.length-1,Math.floor(f*(s.length-1)))];
+  x.fillStyle='#17202e';x.beginPath();x.arc(X(q[0]),Y(q[1]),8,0,TAU);x.fill();
+  const lab=['A→B 等溫膨脹：吸熱 Q_h','B→C 絕熱膨脹：降溫','C→D 等溫壓縮：放熱 Q_c','D→A 絕熱壓縮：升溫'];txt(x,lab[idx],400,40,cols[idx],'bold 15px sans-serif');
+  const ln=Math.log(V2/V1),Qh=Th*ln,Qc=Tc*ln;setRO(D,[['Q_h',Qh.toFixed(0)],['Q_c',Qc.toFixed(0)],['輸出功 W = Q_h − Q_c',(Qh-Qc).toFixed(0)],['效率 η',((1-Tc/Th)*100).toFixed(1)+' %']])})})();
+/* 2c thermal equilibrium */
+(()=>{const D=card('d2c',{title:'🌡️ 熱平衡：兩個物體接觸',desc:'熱由高溫物體流向低溫物體，直到溫度相同。調整初始溫度與質量比。',W:720,H:300,
+ sliders:[{k:'T1',label:'物體 A 溫度 (°C)',min:0,max:100,val:90},{k:'T2',label:'物體 B 溫度 (°C)',min:0,max:100,val:10},{k:'m',label:'A 質量 ÷ B 質量',min:.2,max:5,step:.1,val:1}],
+ buttons:[['▶ 重新開始',()=>{S.t=0;S.h=[]}]],note:'若 c 相同，最終溫度 T_f = (m_A·T_A + m_B·T_B)/(m_A+m_B)：質量大的一方「說了算」。熱量損失 = 熱量獲得（能量守恆）。'});
+ const x=D.g.x,V=D.V,S={t:0,h:[]};
+ const heat=T=>`hsl(${240-T*2.4},85%,55%)`;
+ run(D.g.c,dt=>{clear(D.g);S.t+=dt;const Tf=(V.m*V.T1+V.T2)/(V.m+1),k=.5;const e=Math.exp(-k*S.t);const TA=Tf+(V.T1-Tf)*e,TB=Tf+(V.T2-Tf)*e;
+  if(!S.h.length||S.t-S.h[S.h.length-1][0]>.05)S.h.push([S.t,TA,TB]);if(S.t>10){S.t=0;S.h=[]}
+  const wa=60+V.m*18,wb=60+(1/V.m)*18;x.fillStyle=heat(TA);x.fillRect(40,60,Math.min(wa,140),120);x.fillStyle=heat(TB);x.fillRect(190,60,Math.min(wb,140),120);
+  txt(x,'A  '+TA.toFixed(1)+'°C',40,50,'#17202e','bold 14px sans-serif');txt(x,'B  '+TB.toFixed(1)+'°C',190,50,'#17202e','bold 14px sans-serif');
+  arrow(x,100,210,230,210,'#d9480f');txt(x,'熱流',140,235,'#d9480f','13px sans-serif');
+  const ox=400,oy=250,w=290,h=190;x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(ox,oy-h);x.lineTo(ox,oy);x.lineTo(ox+w,oy);x.stroke();txt(x,'T (°C)',ox-40,oy-h+10,'#475569');txt(x,'時間',ox+w-26,oy+16,'#475569');
+  [['#dc2626',1],['#2563eb',2]].forEach(([c,j])=>{x.strokeStyle=c;x.lineWidth=2.5;x.beginPath();S.h.forEach((p,i)=>{const px=ox+p[0]/10*w,py=oy-p[j]/100*h;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()});
+  x.setLineDash([4,4]);x.strokeStyle='#64748b';x.beginPath();x.moveTo(ox,oy-Tf/100*h);x.lineTo(ox+w,oy-Tf/100*h);x.stroke();x.setLineDash([]);txt(x,'T_f = '+Tf.toFixed(1),ox+w-70,oy-Tf/100*h-6,'#475569');
+  setRO(D,[['最終溫度 T_f',Tf.toFixed(1)+' °C']])})})();
+
+
+</script>
+</section>
+<section class="ch c3" id="c3">
+<div class="chh"><small>CHAPTER 3</small><h2>電與磁 <span style="font-weight:400;font-size:18px">Electricity and Magnetism</span></h2><p>庫侖定律、電場、電路、磁場、勞倫茲力、電磁感應、磁性材料</p></div>
+<div class="kc">
+<div class="k"><h5>庫侖定律</h5><p><span class="f">F = k q₁q₂ / r²</span>。同號相斥、異號相吸；距離加倍，力變 ¼。</p></div>
+<div class="k"><h5>電場與電場線</h5><p><span class="f">E = F/q</span>。電場線從正電荷出發、終止於負電荷；線越密，電場越強；線不相交。</p></div>
+<div class="k"><h5>電壓、電流、電阻</h5><p>歐姆定律 <span class="f">V = IR</span>；功率 <span class="f">P = IV = I²R</span>。串聯 R = R₁+R₂；並聯 1/R = 1/R₁+1/R₂。</p></div>
+<div class="k"><h5>電容器</h5><p><span class="f">Q = CV</span>，儲能 <span class="f">U = ½CV²</span>。與電阻串聯時，充放電時間常數 <span class="f">τ = RC</span>。</p></div>
+<div class="k"><h5>磁場</h5><p>電流與運動電荷產生磁場。直導線的磁場是環繞導線的同心圓（右手定則）；螺線管內部像條形磁鐵。</p></div>
+<div class="k"><h5>磁力（勞倫茲力）</h5><p><span class="f">F = qvB sinθ</span>，方向垂直於速度，所以<b>不做功</b>，只讓粒子轉彎。圓周半徑 <span class="f">r = mv/qB</span>。</p></div>
+<div class="k"><h5>電磁感應（法拉第定律）</h5><p><span class="f">ε = −N ΔΦ/Δt</span>：磁通量變化就產生電動勢（發電機、變壓器的原理）；負號是楞次定律。</p></div>
+<div class="k"><h5>磁性材料</h5><p>鐵磁性材料有磁滯現象：磁化後移除外場仍保留磁性，可做永久磁鐵；順磁、抗磁很弱。</p></div>
+<div class="k"><h5>地球磁場</h5><p>像一根巨大條形磁鐵，保護地球免受太陽風粒子衝擊，也是極光的成因。</p></div>
+</div>
+<h3>講義知識點整理（點開條目，內含互動演示）</h3><div id="t3"></div>
+<script>
+topics('t3',[
+['電荷與庫侖定律','Charge & Coulomb\'s law',['物質由原子組成：原子核（質子＋中子）與電子。電子帶負電，q = −1.6×10⁻¹⁹ C。電學解釋閃電、電腦運算、無線電與電話訊號、能量輸送，以及神經細胞的訊號。','<b>庫侖定律</b> F = q₁q₂/(4πε₀r²)：同號相斥、異號相吸。電力遠大於重力（相距 1 cm 的兩個電子，F_e/F_g ≈ 4.17×10⁴²）。','例：兩個 +1 μC 相距 10 cm：F = 9.0×10⁹×(10⁻⁶)²/0.1² = 0.90 N（排斥）。','<b>極化</b>：中性紙屑靠近帶電梳子，內部正負電荷稍微分開，所以被吸引；中性銅棒被任一種電荷吸引也是同理。','<b>接觸／摩擦轉移電荷</b>、<b>感應起電</b>；<b>手指火花</b>：鞋摩擦地板累積多餘電子，碰金屬可有 4 萬–10 萬 V，但電流極小、極短，所以無害。']],
+['電場與電場線','Electric field',['q₁ 如何「知道」q₂ 存在？q₁ 在周圍空間建立<b>電場</b> E = F/q₀（對放在該處的小正試探電荷），是有大小與方向的向量場。','電場線：<b>從正電荷出發、終止於負電荷</b>；切線方向＝E 的方向；線越密電場越強；電場線只是輔助圖像，真實的是場。']],
+['電位能與電位（電勢）','Potential energy & potential',['<b>電位能 U</b>：把兩電荷從無窮遠帶到距離 r 所需的能量；異號電荷 U 為<b>負</b>（吸引，要供給能量才能拉開）。','<b>電位 V = U/q</b>：每單位電荷的位能，只由場決定，單位伏特（1 V = 1 J/C）。V = 0 不代表 E = 0。','<b>等位面</b>：V 為定值的面，永遠<b>垂直於電場線</b>（否則電場沿面做功，V 就不是定值）；均勻電場的等位面是平面。','應用：噴墨印表機替墨滴充電，再用電腦控制的電場把墨滴偏轉到紙上正確位置。','例：氫原子電子–質子距離 0.53×10⁻¹⁰ m：U = −4.35×10⁻¹⁸ J = −27 eV（第 5 章會再出現）。']],
+['導體、屏蔽、避雷針','Conductors & shielding',['導體中自由電子移動，直到<b>內部淨電場為零</b>，表面電場垂直於表面；靜電平衡時整個導體是<b>等位體</b>。','<b>法拉第籠</b>：金屬殼（如汽車車身）把內部與外電場隔開；雷擊汽車時電流沿金屬外殼流過，車內的人安全。','<b>避雷針</b>：尖端電場最強，空氣最先被擊穿（尖端放電），變成導體，電荷經導線安全導入大地。']],
+['電容器','Capacitors',['電容器由兩個互相絕緣的導體（極板）組成，帶等量異號電荷 ±q，用來儲存電能。q = CV；平行板 C = ε₀A/d，只取決於形狀，與 q、V 無關。','應用：相機閃光燈、收音機／電視電路、電腦記憶體，以及相機中的 <b>CCD</b> 感光元件（光電二極體＋電容收集光產生的電荷）。','例：極板 10 cm×10 cm、d = 1 mm：C = 88.5 pF；100 V 時儲存 q = 8.9 nC。']],
+['電流、歐姆定律與功率','Current, Ohm\'s law, power',['電池造成電位差 → 導線中有電場 → 電荷移動形成<b>電流</b> i = dq/dt（單位 A）。電流通常走封閉迴路（所以燈線有兩條線；同軸電纜是一條線＋金屬管作回路）。','<b>歐姆定律</b> V = iR（單位 Ω）；電功率 P = Vi（單位 W）。','<b>導體</b>（金屬）、<b>絕緣體</b>（塑膠、木頭、岩石）、<b>半導體</b>（矽，介於兩者，是微電子與太陽能電池的基礎）。','<b>保險絲／斷路器</b>：電流過大會使導線發熱起火；保險絲是高電阻的短線，超過安全電流（常見 15 A）就熔斷。','例：220 V 燈泡 1 A → 220 W，用 1 小時 = 0.22 kWh；12 V 電池接 6 Ω → i = 2 A，P = 24 W。']],
+['磁鐵與磁場','Magnets & B field',['磁鐵有 N、S 兩極：同極相斥、異極相吸。羅盤針是小磁鐵，地球是巨大磁鐵。','磁極<b>成對出現</b>：從未發現單獨的磁極（<b>磁單極</b>）；切開磁鐵得到兩個較小的磁鐵（磁偶極）。','磁場 B 是向量場：磁力線從 N 極出、入 S 極，形成閉合曲線；線越密 B 越強，單位特斯拉 T。']],
+['磁力與電動機','Magnetic force & motors',['因為沒有磁單極，不能像 E = F/q 那樣定義 B，而是透過對<b>運動電荷</b>的力定義：F = qv×B，垂直於 v 與 B（右手定則；負電荷反向）。','靜止的電荷或沿 B 運動的電荷不受力；磁力<b>不做功</b>，只改變方向不改變速率。v ⊥ B 時作圓周運動，R = mv/(qB)；v 有平行 B 的分量則為螺旋運動。','例：質子 v = 10⁶ m/s ⊥ B = 0.1 T：F = 1.6×10⁻¹⁴ N，R = 0.10 m。','通電導線受力 F = iL×B；<b>電動機</b>：磁場中的電流線圈受力矩而轉動，<b>換向器</b>每半圈反轉電流方向，使力矩方向保持不變。']],
+['電流產生的磁場；磁性材料','Fields from currents · magnetic materials',['長直導線 B = μ₀i/(2πr)，磁力線是同心圓（右手定則）。<b>平行同向電流相吸、反向相斥</b>：F/L = μ₀i_a i_b/(2πd)。','<b>螺線管</b>：長螺旋線圈內部沿軸向磁場強而均勻、外部很弱，就是電磁鐵（類似電容器內有均勻 E）。','例：10 A 導線 5 cm 處 B = 4×10⁻⁵ T（與地磁相近）；兩條相距 10 cm、各 10 A：F/L = 2×10⁻⁴ N/m。','磁性來自電子的<b>自旋</b>與<b>軌道運動</b>：<b>抗磁性</b>（被兩極排斥，最弱，所有物質都有）、<b>順磁性</b>（被吸引，較強）、<b>鐵磁性</b>（鐵、鎳、鈷；很強，可保持磁化，用於永久磁鐵、硬碟、磁帶）。','鐵磁體內有許多<b>磁疇</b>，各自排列整齊但方向隨機；外加磁場使更多磁疇對齊直到<b>飽和</b>；撤去外場後部分磁疇仍對齊 → 永久磁鐵（磁滯迴線）。']],
+['地磁場與極光','Earth\'s field & aurora',['約 <b>90%</b> 地磁來自液態金屬外核的運動，最多約 <b>10%</b> 來自大氣中的離子與電子。磁軸與自轉軸相差 11.5°；內部磁鐵的「南極」在北半球（所以羅盤 N 指北）。','古代紀錄：紅色顏料中的氧化鐵（赤鐵礦）顆粒隨地磁排列並在顏料乾時固定（1740 年梵蒂岡壁畫）；大西洋中洋脊兩側的海底岩石記錄了地磁反轉（約每百萬年一次，不規則）。','帶電粒子被地磁場困住，沿磁力線在兩極間螺旋運動，形成<b>范艾倫輻射帶</b>；受擾動時離子進入大氣層，使其像日光燈般發光 → <b>極光</b>。']],
+['電磁感應與發電機','Induction & generators',['電流產生磁場，反過來磁鐵靠近線圈（或線圈靠近磁鐵）會在線圈中感應出電流，原因是穿過線圈的<b>磁通量</b> Φ = BA cosθ 改變；變化越快，電流越大（法拉第）。','<b>楞次定律</b>：感應電流產生的磁場<b>阻礙磁通量的「變化」</b>（磁通量減少時，感應 B 與原來同向）。','<b>發電機</b>：線圈在磁場中旋轉，θ 改變 → 磁通量變化 → 產生交流電（水力、火力、風力發電）；電動機與發電機互為逆過程。','例：100 匝、面積 0.01 m² 的線圈，沿軸向 B 在 0.1 s 內由 0 升到 0.5 T：|ε| = NAΔB/Δt = 5 V。']]
+],{"電場與電場線": ["d3a"], "電容器": ["d3c"], "磁力與電動機": ["d3b"], "電磁感應": ["d3d"]},{"電荷與庫侖": ["<b>ε₀ = 8.85×10⁻¹² C²/(N·m²)</b>（真空電容率），k = 1/(4πε₀) ≈ 9.0×10⁹ N·m²/C²。", "感應起電例：站在接地平台上、頭頂有帶電雲層的人，電子被驅向身體下方，頭髮因此帶正電。"], "電位能": ["電位能公式 <b>U(r) = q₁q₂/(4πε₀ r)</b>，無窮遠處 U = 0；異號電荷 U 為負。", "噴墨印表機：墨滴產生器 G 射出墨滴，充電單元 C 給墨滴充電，電腦的輸入訊號決定每滴所帶電量；約 100 滴組成一個字。"], "電容器": ["平行板中央區域電場均勻，板邊緣則不均勻（邊緣效應）；極板位於相對的表面。電容 C 衡量達到某個電位差所需的電荷：C 越大，需要的電荷越多。", "<b>CCD</b>：感光區產生電子，儲存區收集電荷；讀取的是累積的電荷而非電流，所以靈敏度較高；還可冷卻到低溫以降低雜訊。"], "電流、歐姆": ["導體：金屬；絕緣體：塑膠、岩石、木頭。家用電線是銅線；15 A 的上限大約能供應 15 個燈泡。"], "磁力與電動機": ["<b>特斯拉的定義</b>：B = F_B/(qv sinφ)，1 T = 1 N/(C·m/s) = 1 N/(A·m)；以 Nikola Tesla（1856–1943，塞爾維亞裔美籍，交流電技術、馬達與交流輸電的先驅）命名。"], "電流產生的磁場": ["<b>μ₀ = 1.25663706×10⁻⁶ N/A²</b>（≈ 4π×10⁻⁷，真空磁導率）。"], "電磁感應": ["感應電流產生的磁場會阻礙磁鐵或線圈的「運動」。問：感應 B 是否總與原來的 B 反向？<b>不是</b>，它阻礙的是磁通量的<b>變化</b>。"]},[]);
+/* 3a field lines */
+(()=>{const D=card('d3a',{title:'⚡ 電場線與庫侖力（可拖曳電荷）',desc:'用滑鼠或手指拖動兩個電荷；調整電量與正負號，觀察電場線形狀與兩者之間的力。',W:720,H:380,
+ sliders:[{k:'q1',label:'電荷 1 (μC)',min:-4,max:4,step:1,val:3},{k:'q2',label:'電荷 2 (μC)',min:-4,max:4,step:1,val:-3}],
+ note:'試試：+3 與 −3（電偶極）、+3 與 +3（互相排斥，中間有電場為零的點）。電場線永遠從 + 出發、到 − 結束。'});
+ const x=D.g.x,V=D.V,C=[{x:240,y:190},{x:480,y:190}];let drag=-1;
+ ptr(D.canvas,D.g,{down(px,py){drag=C.findIndex(c=>Math.hypot(c.x-px,c.y-py)<24)},move(px,py){if(drag>=0){C[drag].x=Math.max(20,Math.min(700,px));C[drag].y=Math.max(20,Math.min(360,py))}},up(){drag=-1}});
+ const E=(px,py)=>{let ex=0,ey=0;[V.q1,V.q2].forEach((q,i)=>{const dx=px-C[i].x,dy=py-C[i].y,r2=dx*dx+dy*dy+1,r=Math.sqrt(r2);ex+=q*dx/(r2*r);ey+=q*dy/(r2*r)});return [ex,ey]};
+ function line(sx,sy,dir){x.beginPath();x.moveTo(sx,sy);let px=sx,py=sy;for(let i=0;i<900;i++){const [ex,ey]=E(px,py),m=Math.hypot(ex,ey);if(m<1e-12)break;px+=dir*ex/m*4;py+=dir*ey/m*4;x.lineTo(px,py);
+   if(px<0||px>720||py<0||py>380)break;if(C.some((c,j)=>Math.hypot(px-c.x,py-c.y)<10&&((dir>0&&[V.q1,V.q2][j]<0)||(dir<0&&[V.q1,V.q2][j]>0))))break}x.stroke()}
+ run(D.g.c,()=>{clear(D.g);x.lineWidth=1.4;x.strokeStyle='#7c3aed';const qs=[V.q1,V.q2];const anyPos=qs.some(q=>q>0);
+  qs.forEach((q,i)=>{if((anyPos&&q>0)||(!anyPos&&q<0)){const n=Math.round(Math.abs(q)*5)+4;for(let k=0;k<n;k++){const a=TAU*k/n+.1;line(C[i].x+Math.cos(a)*12,C[i].y+Math.sin(a)*12,q>0?1:-1)}}});
+  C.forEach((c,i)=>{const q=qs[i];x.fillStyle=q>0?'#dc2626':q<0?'#2563eb':'#94a3b8';x.beginPath();x.arc(c.x,c.y,13,0,TAU);x.fill();txt(x,q>0?'+':q<0?'−':'0',c.x,c.y+5,'#fff','bold 16px sans-serif','center')});
+  const dx=C[1].x-C[0].x,dy=C[1].y-C[0].y,r=Math.hypot(dx,dy),F=r>1?8.99e9*Math.abs(V.q1*V.q2)*1e-12/Math.pow(r/100,2):0;
+  const rep=V.q1*V.q2>0,s=Math.min(60,F/20+10);if(V.q1*V.q2!==0){[0,1].forEach(i=>{const sg=i?1:-1,dirx=dx/r*sg*(rep?1:-1),diry=dy/r*sg*(rep?1:-1);arrow(x,C[i].x+dirx*18,C[i].y+diry*18,C[i].x+dirx*(18+s),C[i].y+diry*(18+s),'#f59e0b',3)})}
+  setRO(D,[['距離（1 格=1 cm）',(r/100).toFixed(2)+' m（示意）'],['庫侖力 F',F.toFixed(2)+' N'],['性質',V.q1*V.q2===0?'—':rep?'互相排斥':'互相吸引']])})})();
+/* 3b charge in B */
+(()=>{const D=card('d3b',{title:'🧲 帶電粒子在磁場中（B 垂直紙面向內 ⊗）',desc:'磁力垂直於速度，所以粒子做圓周運動。改變速度、磁場、電荷正負與質量。',W:720,H:380,
+ sliders:[{k:'v',label:'速率 v',min:1,max:10,step:.5,val:5},{k:'B',label:'磁場 B',min:.5,max:5,step:.1,val:2},{k:'q',label:'電荷符號',min:-1,max:1,step:2,val:1,fmt:v=>v>0?'+':'−'},{k:'m',label:'質量 m',min:.5,max:5,step:.5,val:1}],
+ buttons:[['重新發射',()=>{S.a=0;S.tr=[]}]],note:'r = mv/(qB)：速度越快或越重，圈越大；磁場越強，圈越小。正負電荷轉向相反。粒子速率不變，因為磁力不做功。'});
+ const x=D.g.x,V=D.V,S={a:0,tr:[]};
+ run(D.g.c,dt=>{clear(D.g);const r=V.m*V.v/(V.B)*30,w=V.v/(V.m*V.v/V.B)*V.q*-1;S.a+=w*dt*.9*1;
+  for(let i=0;i<36;i++)for(let j=0;j<20;j++){txt(x,'⊗',20+i*20,20+j*20,'#c4b5fd','13px sans-serif','center')}
+  const cx=360,cy=190-0,ang=S.a;let R=Math.min(r,170);const px=cx+R*Math.sin(ang)*-1+0,py=cy+R*Math.cos(ang)*0;
+  const X=cx-R*Math.cos(ang*1)+R,Y=cy+R*Math.sin(ang);
+  const ccx=cx,ccy=cy-0;const pxx=ccx+R*Math.cos(ang+Math.PI),pyy=ccy+R*Math.sin(ang+Math.PI);
+  S.tr.push([pxx,pyy]);if(S.tr.length>300)S.tr.shift();x.strokeStyle='rgba(124,58,237,.25)';x.setLineDash([4,4]);x.beginPath();x.arc(ccx,ccy,R,0,TAU);x.stroke();x.setLineDash([]);
+  x.strokeStyle='#7c3aed';x.lineWidth=2.5;x.beginPath();S.tr.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+  x.fillStyle=V.q>0?'#dc2626':'#2563eb';x.beginPath();x.arc(pxx,pyy,10,0,TAU);x.fill();txt(x,V.q>0?'+':'−',pxx,pyy+4,'#fff','bold 13px sans-serif','center');
+  const sg=-Math.sign(w);const tx=-Math.sin(ang+Math.PI)*sg*-1*-1,ty=Math.cos(ang+Math.PI)*sg*-1*-1;
+  const vx=-(pyy-ccy)*Math.sign(w),vy=(pxx-ccx)*Math.sign(w);const L=Math.hypot(vx,vy)||1;arrow(x,pxx,pyy,pxx+vx/L*45,pyy+vy/L*45,'#16a34a',3);
+  arrow(x,pxx,pyy,pxx+(ccx-pxx)/R*40,pyy+(ccy-pyy)/R*40,'#f59e0b',3);
+  txt(x,'綠：速度 v',20,372,'#16a34a','bold 14px sans-serif');txt(x,'橘：磁力 F（指向圓心）',130,372,'#d97706','bold 14px sans-serif');
+  setRO(D,[['半徑 r = mv/qB',(V.m*V.v/V.B).toFixed(2)],['週期 T = 2πm/qB',(TAU*V.m/V.B).toFixed(2)+'（與速度無關！）']])})})();
+/* 3c RC */
+(()=>{const D=card('d3c',{title:'🔌 RC 電路：電容器充放電',desc:'按「充電」電容電壓以指數上升，按「放電」則指數下降；時間常數 τ = RC。',W:720,H:330,
+ sliders:[{k:'R',label:'電阻 R (kΩ)',min:1,max:20,step:1,val:5},{k:'C',label:'電容 C (μF)',min:1,max:20,step:1,val:10},{k:'V',label:'電源電壓 (V)',min:1,max:12,step:1,val:9}],
+ buttons:[['⚡ 充電',()=>{S.mode=1;S.t=0;S.v0=S.vc;S.h=[]}],['🔻 放電',()=>{S.mode=0;S.t=0;S.v0=S.vc;S.h=[]},1]],note:'經過 τ = RC 後，電容充到電源電壓的 63%；約 5τ 後視為充滿。R 或 C 越大，充放電越慢。'});
+ const x=D.g.x,V=D.V,S={mode:1,t:0,v0:0,vc:0,h:[]};
+ run(D.g.c,dt=>{clear(D.g);const tau=V.R*V.C/1000;S.t+=dt;const tgt=S.mode?V.V:0;S.vc=tgt+(S.v0-tgt)*Math.exp(-S.t/tau);if(S.h.length===0||S.t-S.h[S.h.length-1][0]>.01)S.h.push([S.t,S.vc]);if(S.t>5*tau+1){S.t=5*tau+1;}
+  /* circuit */
+  x.strokeStyle='#334155';x.lineWidth=2.5;x.beginPath();x.moveTo(60,60);x.lineTo(60,260);x.lineTo(240,260);x.lineTo(240,210);x.moveTo(240,150);x.lineTo(240,60);x.lineTo(60,60);x.stroke();
+  x.fillStyle='#fff';x.fillRect(45,130,30,40);txt(x,'電源',48,120,'#334155');txt(x,V.V+' V',82,155,'#7c3aed','bold 13px sans-serif');x.strokeRect(45,130,30,40);
+  x.fillStyle='#fff';x.fillRect(120,45,60,30);x.strokeRect(120,45,60,30);txt(x,'R',150,65,'#334155','bold 14px sans-serif','center');
+  x.beginPath();x.moveTo(215,150);x.lineTo(265,150);x.moveTo(215,170);x.lineTo(265,170);x.stroke();txt(x,'C',275,165,'#334155','bold 14px sans-serif');
+  x.fillStyle='rgba(124,58,237,.7)';x.fillRect(222,170,36,Math.max(0,Math.min(40,S.vc/V.V*40)));
+  const I=((S.mode?V.V:0)-S.vc)/(V.R);const gx=330,gy=300,gw=360,gh=240;x.strokeStyle='#94a3b8';x.lineWidth=1.5;x.beginPath();x.moveTo(gx,gy-gh);x.lineTo(gx,gy);x.lineTo(gx+gw,gy);x.stroke();txt(x,'V_C',gx-26,gy-gh+8,'#475569');txt(x,'t',gx+gw-8,gy+16,'#475569');
+  const ts=5*tau+1;x.strokeStyle='#7c3aed';x.lineWidth=3;x.beginPath();S.h.forEach((p,i)=>{const px=gx+p[0]/ts*gw,py=gy-p[1]/12*gh;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  x.setLineDash([4,4]);x.strokeStyle='#64748b';x.lineWidth=1;x.beginPath();x.moveTo(gx,gy-V.V/12*gh);x.lineTo(gx+gw,gy-V.V/12*gh);x.moveTo(gx+tau/ts*gw,gy);x.lineTo(gx+tau/ts*gw,gy-gh);x.stroke();x.setLineDash([]);txt(x,'τ',gx+tau/ts*gw+3,gy-gh+12,'#64748b');
+  setRO(D,[['τ = RC',tau.toFixed(3)+' s'],['電容電壓 V_C',S.vc.toFixed(2)+' V'],['電流 I',(I).toFixed(2)+' mA']])})})();
+/* 3d induction */
+(()=>{const D=card('d3d',{title:'🌀 電磁感應：磁鐵穿過線圈',desc:'磁鐵來回運動時，穿過線圈的磁通量改變，線圈產生感應電動勢（紅線）。',W:720,H:360,
+ sliders:[{k:'f',label:'磁鐵擺動快慢',min:.3,max:2.5,step:.1,val:1},{k:'N',label:'線圈匝數 N',min:1,max:10,step:1,val:4}],note:'電動勢 ε = −N·ΔΦ/Δt：磁鐵靠近與遠離時電動勢方向相反；運動越快、匝數越多，電壓越大；磁鐵停住時為零。'});
+ const x=D.g.x,V=D.V,H=[];let t=0,last=0;
+ const Phi=d=>Math.exp(-d*d/(2*60*60));
+ run(D.g.c,dt=>{clear(D.g);t+=dt*V.f;const mx=360+150*Math.sin(t*2),prev=360+150*Math.sin((t-dt*V.f)*2);const e=-V.N*(Phi(mx-360)-Phi(prev-360))/Math.max(dt,1e-3)*10;
+  H.push(e);if(H.length>340)H.shift();
+  x.strokeStyle='#7c3aed';x.lineWidth=4;for(let i=0;i<V.N;i++){x.beginPath();x.ellipse(360+i*5-V.N*2.5,110,12,40,0,0,TAU);x.stroke()}
+  x.fillStyle='#dc2626';x.fillRect(mx-45,98,45,24);x.fillStyle='#2563eb';x.fillRect(mx,98,45,24);txt(x,'N',mx-22,115,'#fff','bold 14px sans-serif','center');txt(x,'S',mx+22,115,'#fff','bold 14px sans-serif','center');
+  const mag=Math.min(1,Math.abs(e)/40);x.fillStyle='#fff';x.beginPath();x.arc(620,60,34,0,TAU);x.fill();x.strokeStyle='#334155';x.lineWidth=2;x.stroke();txt(x,'G',620,92,'#334155','12px sans-serif','center');
+  const na=-Math.max(-1,Math.min(1,e/40))*Math.PI/2.4;x.strokeStyle='#dc2626';x.lineWidth=3;x.beginPath();x.moveTo(620,78);x.lineTo(620+Math.sin(na)*28,78-Math.cos(na)*28);x.stroke();
+  const gx=40,gy=290,gw=640,gh=55;x.strokeStyle='#cbd5e1';x.lineWidth=1;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+gw,gy);x.stroke();txt(x,'感應電動勢 ε（隨時間）',gx,gy-gh-30,'#475569');
+  x.strokeStyle='#dc2626';x.lineWidth=2.5;x.beginPath();H.forEach((v,i)=>{const px=gx+i/340*gw,py=gy-Math.max(-1.3,Math.min(1.3,v/130))*gh;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  setRO(D,[['現在 ε',(e/10).toFixed(2)+' (相對單位)'],['磁鐵位置',Math.abs(mx-360)<20?'在線圈中央（Φ最大、ε≈0）':mx>360?'偏右':'偏左']])})})();
+
+
+</script>
+</section>
+<section class="ch c4" id="c4">
+<div class="chh"><small>CHAPTER 4</small><h2>波與光學 <span style="font-weight:400;font-size:18px">Waves and Optics</span></h2><p>振動與波、聲波、多普勒效應、光與顏色、反射折射、透鏡、輻射、電磁波譜</p></div>
+<div class="kc">
+<div class="k"><h5>波的基本量</h5><p><span class="f">v = λf</span>，<span class="f">f = 1/T</span>。波傳遞能量與資訊，不傳遞物質；聲波需要介質，光不需要。</p></div>
+<div class="k"><h5>疊加與干涉</h5><p>同相 → 相長干涉；反相（180°）→ 相消干涉。降噪耳機就是播放反相噪音。</p></div>
+<div class="k"><h5>駐波與拍</h5><p>兩端固定的弦：<span class="f">f<sub>n</sub> = n·v/2L</span>。拍頻 <span class="f">|f₁ − f₂|</span>。</p></div>
+<div class="k"><h5>多普勒效應</h5><p>靠近時頻率升高 <span class="f">f′ = f·v/(v − v<sub>s</sub>)</span>，遠離時降低。超過聲速 → 衝擊波（音爆）。</p></div>
+<div class="k"><h5>聲音強度</h5><p><span class="f">L = 10 log(I/I₀)</span> dB；每 +10 dB，強度 ×10。人耳 20–20000 Hz。</p></div>
+<div class="k"><h5>反射與折射</h5><p>反射 <span class="f">θ<sub>i</sub> = θ<sub>r</sub></span>；折射 <span class="f">n₁sinθ₁ = n₂sinθ₂</span>，<span class="f">v = c/n</span>；全反射臨界角 <span class="f">sinθ<sub>c</sub> = n₂/n₁</span>。</p></div>
+<div class="k"><h5>透鏡</h5><p><span class="f">1/p + 1/i = 1/f</span>，放大率 <span class="f">m = −i/p</span>。凸透鏡會聚、凹透鏡發散。</p></div>
+<div class="k"><h5>色散與天空</h5><p>折射率隨頻率變 → 彩虹。瑞利散射 ∝ 1/λ⁴ → 天空藍、日落紅。</p></div>
+<div class="k"><h5>黑體輻射與電磁波譜</h5><p>溫度越高輻射越強、波長越短。無線電 → 微波 → 紅外 → 可見光 → 紫外 → X → γ。</p></div>
+</div>
+<h3>講義知識點整理（點開條目，內含互動演示）</h3><div id="t4"></div>
+<script>
+topics('t4',[
+['振動與波','Oscillations & waves',['<b>振動</b>是隨時間的週期運動（彈簧、單擺）；<b>波</b>在空間與時間上都是週期的，是物理場（空氣、水、電場磁場）的振動，能傳遞<b>能量與資訊</b>但不傳遞物質。','<b>橫波</b>（波峰波谷，振動 ⊥ 傳播）：光、水波、弦；<b>縱波</b>（疏密，振動 ∥ 傳播）：空氣中的聲音。','聲音是<b>機械波</b>，需要介質、真空不能傳播；光可以在真空傳播。','v = λf，f = 1/T。']],
+['聲波：疊加、駐波、拍','Sound',['<b>音調 ↔ 頻率；響度 ↔ 振幅；音色 ↔ 波形</b>。人耳 20–20,000 Hz，更低是次聲波、更高是超聲波；空氣中聲速約 343 m/s。','<b>疊加</b>：位移相加。同相＝相長干涉（變大），反相 180°＝相消干涉。<b>降噪耳機</b>錄下噪音、反相後與音樂一起播放，只抵消噪音。','<b>駐波</b>：兩列方向相反的相同波疊加，出現固定的<b>節點</b>。兩端固定長 L 的弦：λ = 2L/n，f_n = n·v/2L，v = √(τ/ρ)。吉他：弦越粗音越低、手指縮短 L 音變高、拉緊 τ 音變高。','管風琴／笛：空氣柱駐波，管越短頻率越高；吹氣力度可得不同泛音；駐波甚至能把小顆粒困在壓力腹點。例：L = 0.65 m、v = 400 m/s → f₁ = 308 Hz、f₂ = 615 Hz。','<b>拍</b>：兩個頻率接近的波疊加，響度週期變化，f_beat = |f₁ − f₂|。調鋼琴：256 Hz 音叉每秒 2 拍 → 琴弦 254 或 258 Hz，調到拍消失為止。']],
+['多普勒效應與衝擊波','Doppler & shock waves',['聲源與觀察者相對運動時，聽到的頻率改變：靠近變高、遠離變低（救護車）。例：700 Hz 警笛、20 m/s、v = 343：靠近 743 Hz，遠離 661 Hz。','聲源速度<b>超過波速</b>時超越自己的波前，波前堆成錐形（<b>馬赫錐</b>／船首波），相長干涉使振幅極大；超音速飛機產生三維<b>衝擊波</b>：機頭高壓錐、機尾低壓錐 → 音爆。']],
+['聲強、反射、超聲、傅立葉','Intensity & Fourier',['強度級 L = 10 log₁₀(I/I₀)，I₀ = 10⁻¹² W/m²；I = 10⁻⁶ W/m² → 60 dB；每 +10 dB 強度 ×10。','聲音遇界面會反射與折射；在多孔材料中振動變成熱＝<b>吸收</b>。音樂廳用反射板，安靜房間用海綿牆。','<b>回聲定位</b>：海豚、超聲雷達、醫學超聲用回聲延遲測距、兩耳到達時間差判斷方向。','噪音是不規則的混合；白噪音含許多頻率；樂音是週期性的。','<b>傅立葉分析</b>：任何週期波都是不同振幅、頻率正弦波之和，音色就是正弦波的組合。']],
+['光與顏色','Light & colour',['光是<b>電磁波</b>（振盪的 E 與 B，由加速電荷產生），不需介質，真空中 c = 3×10⁸ m/s。可見光 380–750 nm（約 400–790 THz），f = c/λ；<b>顏色是我們對頻率的感知</b>，白光是各色混合。例：550 nm 綠光 f = 5.5×10¹⁴ Hz。','眼睛：視桿細胞用於暗光；視錐細胞負責顏色與細節，分紅(L)、綠(M)、藍(S)三種，對黃綠色最敏感。螢幕白色＝RGB 像素相加；點描畫也是同一原理。','印刷用墨水吸收光（減色 CMYK）：青吸紅、洋紅吸綠、黃吸藍、黑吸全部。','攝影：針孔相機（孔越小越清晰但越暗）→ 透鏡 → 達蓋爾銀版（1837）→ 柯達膠卷（1884/1889）→ CCD／CMOS 感光元件（拜耳濾色陣列）。']],
+['反射與折射','Reflection & refraction',['兩種描述：<b>光線（幾何）光學</b>＝反射、折射、成像；<b>波動光學</b>＝繞射、干涉、偏振。','<b>反射</b>：入射角＝反射角；粗糙面散射無鏡像；球面、拋物面鏡會聚光（球面有球差）；<b>隱形戰機</b>的外形把雷達波反射離開來源。','<b>折射</b>：光在介質中 v = c/n（空氣≈1、水 1.33、玻璃≈1.5），所以拐彎；水中物體看起來較淺。','<b>海市蜃樓</b>：冷空氣折射率比熱空氣大，光線彎曲 → 下蜃景（熱路面上的「水」）、上蜃景（「飛船」）。','例：空氣→水 30°：sinθ₂ = 0.5/1.33 → θ₂ = 22.1°；臨界角：水→空氣 48.8°、玻璃 41.8°。<b>全反射</b>：入射角大於臨界角，光全留在密介質內；<b>光纖</b>（高錕，1966）用它導光，用於通訊與成像。']],
+['色散與天空顏色','Dispersion & sky',['<b>色散</b>：折射率隨頻率而異，不同顏色折射不同 → 稜鏡、雨滴產生<b>彩虹</b>。','<b>天空藍</b>：空氣分子散射陽光（<b>瑞利散射</b> ∝ 1/λ⁴），藍紫光散射最強。<b>日落紅</b>：光穿過很長的大氣，藍光被散射掉，剩下紅橙黃。例：(700/450)⁴ ≈ 5.9，藍光比紅光散射強約 6 倍。']],
+['透鏡、眼睛、望遠鏡、顯微鏡、3D','Lenses & instruments',['<b>凸透鏡</b>把平行光會聚到焦點；<b>凹透鏡</b>使光發散。三條簡易光線：平行軸→過後焦點；過前焦點→平行出射；過透鏡中心→不偏折。1/p + 1/i = 1/f，m = −i/p。','例：p = 30、f = 10 → i = 15 cm、m = −0.5（實像、倒立、縮小）；p = 5、f = 10 → i = −10 cm、m = +2（虛像、正立、放大＝放大鏡）。','<b>增透膜</b>：厚度 λ/4（λ 為膜內波長），上下表面反射光相消。n = 1.38、550 nm → d ≈ 100 nm。','<b>眼睛像相機</b>：角膜與可變焦的晶狀體＝鏡頭、虹膜＝光圈、視網膜＝感光元件。','<b>複合透鏡</b>：單透鏡有像差；<b>望遠鏡</b>看遠物、物鏡要大以收集光；<b>顯微鏡</b>看很近的物體、高倍率；解析度都受<b>繞射</b>限制。','<b>3D 電影</b>：兩眼看不同影像；早期用紅／青濾色片，現在用<b>偏振片</b>。Rochester 隱身斗篷：用透鏡系統使光繞過一個區域。']],
+['黑體輻射與紅外線','Black-body & infrared',['任何高於絕對零度的物體都發出電磁輻射；越熱，輻射功率越大、波長越短：體溫 37 °C → 紅外；約 3000 K → 偏紅（紅熱）；約 6000 K → 白光。太陽光譜像約 5800 K 的黑體（紫外＋可見＋紅外）。','白熾燈（鎢絲 2500–3000 K）只有不到 5% 變成可見光；螢光燈與 <b>LED</b>（半導體）效率高得多（LED 約為白熾燈的 7.5 倍）。','<b>紅外線</b>：用於紅外體溫計、<b>熱成像</b>（發燒、發炎、腫瘤）、夜視、近紅外桑拿。自然界：響尾蛇（頰窩約 1 m 內感知紅外）、蚊子（偏好約 36 °C 體溫）、熱追蹤飛彈。']],
+['紫外線、無線電、微波、X 射線','UV · radio · microwave · X-ray',['<b>紫外線</b>（黑光燈）：UVA 400–315 nm（約 95%，曬黑、老化）、UVB 315–280 nm（曬傷、皮膚癌、合成維生素 D）、UVC 280–100 nm（殺菌，被大氣擋住）。危害：DNA 損傷、白內障、使塑膠染料老化；應用：消毒、鑑識、驗鈔、晶片光刻、TiO₂ 自潔玻璃。','<b>無線電波</b>（3 kHz–300 GHz）：AM（約 100 kHz–30 MHz）傳得遠（&lt; 300 km）但資訊少；FM（88–106 MHz）約 60 km、音質好；電視約 500–800 MHz。','<b>微波</b>（300 MHz–300 GHz，λ 1 m–1 mm）：雷達（發射脈衝、聽回波得位置與速度）、微波爐（2.45 GHz，λ = 0.122 m）、4G（約 2.6 GHz）；電波天文發現脈衝星、類星體與宇宙微波背景；中國 FAST 口徑 500 m。','<b>X 射線與 γ 射線</b>：波長極短、能量極高。X 射線由高速電子撞擊金屬靶產生，γ 射線來自放射性原子核；X 射線穿過軟組織但被重元素（骨）吸收。劑量：牙科 0.005 mSv、胸部 X 光 0.1 mSv、胸部 CT 6 mSv；天然背景約 2.4 mSv／年。CT 把多方向 X 光合成 3D。']]
+],{"聲波": ["d4a", "d4e", "d4f"], "多普勒": ["d4c"], "反射與折射": ["d4b"], "透鏡": ["d4d"]},{"振動與波": ["<b>簡諧振動</b> y = A sin ωt，ω = 2π/T，T = 2π/ω，f = 1/T = ω/2π，v = λ/T = λf。例：彈簧上的質量（筆在移動的紙上描出正弦曲線）、單擺。縱波常被畫成橫波來顯示，因為疏密很難畫。"], "多普勒": ["<b>一般式</b>（v 為聲速）：兩者靠近 f′ = f·(v + v_觀察者)/(v − v_聲源)；兩者遠離 f′ = f·(v − v_觀察者)/(v + v_聲源)。f 通常指聲源在介質中靜止時、在介質參考系測得的頻率。"], "聲強": ["強度正比於聲壓振幅的平方，單位 W/m²。人耳可聽範圍從 10⁻¹² W/m²（聽覺閾值）到超過 1 W/m²（痛覺閾值，約 120 dB）。"], "光與顏色": ["黃綠光同時、等量地刺激兩種最常見的視錐（M 與 L），所以眼睛對它最敏感；「RGB 合理嗎？」：螢幕用 RGB，相機用拜耳濾色陣列。", "達蓋爾銀版：銀化合物曝光後變黑，需曝光數分鐘；現代黑白底片仍用鹵化銀；伊士曼的膠卷取代了感光乾版。"], "透鏡": ["<b>偏振片</b>只讓某一個方向振動的光通過，現代 3D 電影使用。", "<b>複合透鏡</b>：10× 透鏡 f ≈ 2.5 cm，100× 透鏡 f ≈ 2.5 mm；短焦距的單透鏡很難做好，而且有像差，所以用多片透鏡組合。", "眼睛：角膜負責大部分的對焦，晶狀體可以改變形狀（為了看不同距離的物體）。望遠鏡：集光能力取決於物鏡口徑，成像受大氣擾動影響。顯微鏡：物體非常靠近，像成在眼前 25 cm 處。"], "黑體": ["螢光燈是水銀蒸氣的氣體放電燈；鎢絲燈發出的紅外線比可見光還多。約 1000 °C 的鋼會發紅光；加熱的鐵先發紅、再發黃，5000 K 以上近白。照明的「色溫」就是這個概念；黑體輻射也可用於非接觸測溫。", "近紅外熱燈用於桑拿；Stinger 飛彈用被動紅外／紫外感測器追蹤引擎的熱。"], "紫外線": ["<b>紫外線能量表</b>：UV 400–100 nm（3.10–12.4 eV）；UVA（長波）400–315 nm（3.10–3.94 eV）；UVB（中波）315–280 nm（3.94–4.43 eV）；UVC（短波）280–100 nm（4.43–12.4 eV）。", "<b>來源</b>：溫度高於約 6000 K 的黑體（太陽表面約 6000 K）、放電、UV LED。<b>效應</b>：UVB 作用於皮膚中的膽固醇合成維生素 D；UVA 與 UVB 都會造成提早老化與皮膚癌；UV 也用於治療乾癬與白斑。", "<b>應用</b>：幾秒強 UVC 使細菌 DNA 突變而無法繁殖；UVC 燈淨化水（再生水、廢水、飲用水、工業用水）；鑑識偵測體液；驗證鈔票與護照；UV 螢光染料作生物標記；分析礦物與寶石。", "<b>無線電波</b>波長約 10⁵ m 到 1 mm；AM 因波長長所以傳得遠，但低頻限制了位元率與音質，且振幅隨距離衰減。<b>微波</b>：4G 約 2.6 GHz、λ ≈ 115 mm；雷達有連續波（CW）與脈衝兩種；電波天文是被動觀測，FAST 是最大的填充口徑單碟、單碟口徑第二大。", "<b>X 射線影像</b>：骨骼呈白色、肌肉灰色、空氣黑色。<b>X 光人體安檢</b>（背散射）有健康與隱私疑慮：機組人員每天掃描 3 次，每年約 0.3 mSv（典型）到 3 mSv；天然背景 2.4 mSv／年。"], "反射與折射": ["折射率：空氣 ≈ 1、水 1.33、玻璃 ≈ 1.5、鑽石 2.42。"]},[]);
+
+/* 4a interference */
+(()=>{const D=card('d4a',{title:'🌊 雙波源干涉（水波槽）',desc:'兩個同相波源發出圓形波；亮暗交錯的條紋就是相長與相消干涉。右側是穩定的強度分佈。',W:720,H:380,
+ sliders:[{k:'wl',label:'波長 λ',min:10,max:40,val:22},{k:'d',label:'波源間距 d',min:20,max:200,val:90}],
+ note:'路程差等於整數個波長 → 相長（亮）；等於半波長的奇數倍 → 相消（暗）。間距越大或波長越小，條紋越密。'});
+ const x=D.g.x,V=D.V,ow=240,oh=127,off=document.createElement('canvas');off.width=ow;off.height=oh;const ox=off.getContext('2d'),img=ox.createImageData(ow,oh);let T=0;
+ run(D.g.c,dt=>{T+=dt;const k=TAU/(V.wl/3),w=T*5,s=3,sx=8,cy=oh/2,d=V.d/3,y1=cy-d/2,y2=cy+d/2,data=img.data;
+  for(let j=0;j<oh;j++)for(let i=0;i<ow;i++){const r1=Math.hypot(i-sx,j-y1),r2=Math.hypot(i-sx,j-y2);const a=(Math.cos(k*r1-w)/Math.sqrt(r1+4)+Math.cos(k*r2-w)/Math.sqrt(r2+4))*1.6;const v=Math.max(-1,Math.min(1,a));const o=(j*ow+i)*4;
+   data[o]=v>0?255-v*215:255+v*40*0+ (255+v*40);data[o+1]=v>0?255-v*130:255+v*155;data[o+2]=255;data[o+3]=255;if(v<0){data[o]=255+v*210;data[o+1]=255+v*150;data[o+2]=255}}
+  ox.putImageData(img,0,0);x.imageSmoothingEnabled=true;x.drawImage(off,0,0,ow,oh,0,0,660,380);
+  x.fillStyle='#fff';x.fillRect(660,0,60,380);const L=ow-6;
+  for(let j=0;j<oh;j++){const r1=Math.hypot(L-sx,j-y1),r2=Math.hypot(L-sx,j-y2);const I=Math.pow(Math.cos(k*(r1-r2)/2),2);x.fillStyle=`rgba(14,138,125,${.2+I*.8})`;x.fillRect(665,j*3,Math.max(2,I*50),3)}
+  txt(x,'強度',668,14,'#0e8a7d','12px sans-serif');x.fillStyle='#17202e';[y1,y2].forEach(y=>{x.beginPath();x.arc(sx*660/ow,y*3,6,0,TAU);x.fill()});
+  setRO(D,[['λ',V.wl],['d',V.d],['暗紋條件','路程差 = (m+½)λ']])})})();
+/* 4b Snell */
+(()=>{const N=[['1','空氣 1.00'],['1.33','水 1.33'],['1.5','玻璃 1.50'],['2.42','鑽石 2.42']];
+ const D=card('d4b',{title:'🔦 折射與全反射（司乃耳定律）',desc:'選擇上下兩種介質並調整入射角，觀察光線彎折，以及超過臨界角時的全反射。',W:720,H:380,
+ sliders:[{k:'n1',label:'上方介質 n₁',opts:N,val:'1.5'},{k:'n2',label:'下方介質 n₂',opts:N,val:'1'},{k:'a',label:'入射角 θ₁ (°)',min:0,max:89,val:30}],note:'光由高折射率進入低折射率（如玻璃→空氣）時，折射角大於入射角；入射角超過臨界角 θc = sin⁻¹(n₂/n₁)，光全部反射，不再穿出。'});
+ const x=D.g.x,V=D.V;run(D.g.c,()=>{clear(D.g);const n1=+V.n1,n2=+V.n2,cx=360,cy=190;x.fillStyle='rgba(100,160,255,.12)';x.fillRect(0,0,720,cy);x.fillStyle='rgba(14,138,125,.22)';x.fillRect(0,cy,720,190);
+  x.strokeStyle='#64748b';x.lineWidth=1.5;x.beginPath();x.moveTo(0,cy);x.lineTo(720,cy);x.stroke();x.setLineDash([5,5]);x.beginPath();x.moveTo(cx,20);x.lineTo(cx,360);x.stroke();x.setLineDash([]);
+  const t1=rad(V.a),s2=n1*Math.sin(t1)/n2,L=190;txt(x,'n₁ = '+n1,14,24,'#1e40af','bold 15px sans-serif');txt(x,'n₂ = '+n2,14,360,'#0e8a7d','bold 15px sans-serif');
+  x.lineWidth=3.5;x.strokeStyle='#dc2626';x.beginPath();x.moveTo(cx-Math.sin(t1)*L,cy-Math.cos(t1)*L);x.lineTo(cx,cy);x.stroke();
+  x.strokeStyle='rgba(220,38,38,.55)';x.lineWidth=2.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.sin(t1)*L,cy-Math.cos(t1)*L);x.stroke();
+  let t2=null;if(s2<=1){t2=Math.asin(s2);x.strokeStyle='#dc2626';x.lineWidth=3.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.sin(t2)*L,cy+Math.cos(t2)*L);x.stroke()}
+  else{x.strokeStyle='#dc2626';x.lineWidth=5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.sin(t1)*L,cy-Math.cos(t1)*L);x.stroke();txt(x,'全反射！',cx+40,cy+30,'#dc2626','bold 18px sans-serif')}
+  const tc=n1>n2?deg(Math.asin(n2/n1)):null;setRO(D,[['θ₁',V.a+'°'],['θ₂',t2!==null?deg(t2).toFixed(1)+'°':'—（全反射）'],['臨界角 θc',tc?tc.toFixed(1)+'°':'不存在（n₁ ≤ n₂）'],['速度 v = c/n₁',(3/n1).toFixed(2)+'×10⁸ m/s']])})})();
+/* 4c Doppler */
+(()=>{const D=card('d4c',{title:'🚑 多普勒效應與衝擊波',desc:'聲源（紅點）向右移動並持續發出聲波；比較前方與後方觀察者聽到的頻率。聲速超過 1.0 馬赫時，波前堆成圓錐。',W:720,H:340,
+ sliders:[{k:'M',label:'聲源速度（馬赫數 = v_s / v）',min:0,max:2,step:.05,val:.5}],note:'前方的波前被擠壓 → 頻率高、音調高；後方被拉長 → 頻率低。f′ = f·v/(v ∓ v_s)。當 M > 1，聲源跑得比聲音快，波前形成馬赫錐（音爆）。'});
+ const x=D.g.x,V=D.V;let W=[],sx=60,acc=0,t=0;
+ run(D.g.c,dt=>{clear(D.g);const v=120;t+=dt;acc+=dt;sx+=V.M*v*dt;if(sx>680){sx=60;W=[]}if(acc>.35){acc=0;W.push({x:sx,t:t})}W=W.filter(w=>t-w.t<5);
+  x.lineWidth=1.6;W.forEach(w=>{const r=(t-w.t)*v;x.strokeStyle='rgba(14,138,125,.7)';x.beginPath();x.arc(w.x,170,r,0,TAU);x.stroke()});
+  if(V.M>1){const a=Math.asin(1/V.M),L=300;x.strokeStyle='#dc2626';x.lineWidth=2;x.beginPath();x.moveTo(sx-Math.cos(a)*L,170-Math.sin(a)*L);x.lineTo(sx,170);x.lineTo(sx-Math.cos(a)*L,170+Math.sin(a)*L);x.stroke()}
+  x.fillStyle='#dc2626';x.beginPath();x.arc(sx,170,9,0,TAU);x.fill();
+  [[650,'前方觀察者'],[40,'後方觀察者']].forEach(([ox,n])=>{x.fillStyle='#2563eb';x.beginPath();x.arc(ox,300,8,0,TAU);x.fill();txt(x,n,ox,325,'#2563eb','13px sans-serif','center')});
+  const f0=700,fa=V.M<1?f0/(1-V.M):null,fb=f0/(1+V.M);setRO(D,[['聲源頻率',f0+' Hz'],['前方聽到',fa?fa.toFixed(0)+' Hz':'音爆（衝擊波）'],['後方聽到',fb.toFixed(0)+' Hz'],['M',V.M.toFixed(2)]])})})();
+/* 4d lens */
+(()=>{const D=card('d4d',{title:'🔍 透鏡成像（可拖曳物體）',desc:'拖動左側的蠟燭箭頭改變物距 p；選擇凸透鏡或凹透鏡，調整焦距。三種光線決定像的位置與大小。',W:720,H:360,
+ sliders:[{k:'type',label:'透鏡類型',opts:[['1','凸透鏡（會聚）'],['-1','凹透鏡（發散）']],val:'1'},{k:'f',label:'焦距 |f|',min:4,max:15,val:8}],note:'p > 2f：縮小倒立實像（相機）；f < p < 2f：放大倒立實像（投影機）；p < f：放大正立虛像（放大鏡）。凹透鏡永遠成縮小正立虛像。'});
+ const x=D.g.x,V=D.V,S=14,lx=380,ay=190;let p=22;ptr(D.canvas,D.g,{down(px){p=Math.max(1.5,Math.min(26,(lx-px)/S))},move(px,py){}});let drag=false;D.canvas.addEventListener('pointerdown',()=>drag=true);D.canvas.addEventListener('pointerup',()=>drag=false);D.canvas.addEventListener('pointermove',e=>{if(drag){const r=D.canvas.getBoundingClientRect(),px=(e.clientX-r.left)*720/r.width;p=Math.max(1.5,Math.min(26,(lx-px)/S))}});
+ run(D.g.c,()=>{clear(D.g);const f=V.f*+V.type;x.strokeStyle='#94a3b8';x.lineWidth=1.5;x.beginPath();x.moveTo(0,ay);x.lineTo(720,ay);x.stroke();
+  x.strokeStyle='#0e8a7d';x.lineWidth=3;x.beginPath();x.moveTo(lx,ay-150);x.lineTo(lx,ay+150);x.stroke();arrow(x,lx-1,ay-150,lx-1,ay-150+1,'#0e8a7d');
+  x.fillStyle='#0e8a7d';x.beginPath();if(f>0){x.moveTo(lx-10,ay-150+10);x.lineTo(lx,ay-150);x.lineTo(lx+10,ay-150+10);x.moveTo(lx-10,ay+150-10);x.lineTo(lx,ay+150);x.lineTo(lx+10,ay+150-10)}else{x.moveTo(lx-10,ay-150);x.lineTo(lx,ay-140);x.lineTo(lx+10,ay-150);x.moveTo(lx-10,ay+150);x.lineTo(lx,ay+140);x.lineTo(lx+10,ay+150)}x.strokeStyle='#0e8a7d';x.stroke();
+  [-1,1].forEach(s=>{const fx=lx+s*Math.abs(f)*S;x.fillStyle='#d97706';x.beginPath();x.arc(fx,ay,4,0,TAU);x.fill();txt(x,'F',fx-4,ay+18,'#d97706','13px sans-serif')});
+  const h=60,xo=lx-p*S,yo=ay-h;arrow(x,xo,ay,xo,yo,'#2563eb',4);txt(x,'物',xo-8,ay+18,'#2563eb','13px sans-serif');
+  const di=Math.abs(p-f)<.05?1e6:p*f/(p-f),m=-di/p,xi=lx+di*S,yi=ay-m*h;
+  const ray=(x0,y0,x1,y1,col)=>{x.strokeStyle=col;x.lineWidth=1.8;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()};
+  if(Math.abs(p-f)>.05){ray(xo,yo,lx,yo,'#dc2626');
+   const dx=xi-lx,dy=yi-yo,ext=x1=>({X:x1,Y:yo+dy/dx*(x1-lx)});
+   if(di>0){ray(lx,yo,xi,yi,'#dc2626');ray(xo,yo,xi,yi,'#16a34a')}else{const e=ext(720);ray(lx,yo,e.X,e.Y,'#dc2626');ray(xo,yo,lx+(lx-xo),ay+(ay-yo),'#16a34a');x.setLineDash([5,4]);x.strokeStyle='#dc2626';x.beginPath();x.moveTo(lx,yo);x.lineTo(xi,yi);x.stroke();x.strokeStyle='#16a34a';x.beginPath();x.moveTo(lx,ay);x.lineTo(xi,yi);x.stroke();x.setLineDash([])}
+   if(xi>0&&xi<720&&Math.abs(yi)<2000){x.globalAlpha=di>0?1:.55;arrow(x,xi,ay,xi,yi,di>0?'#b8267d':'#b8267d',4);x.globalAlpha=1;txt(x,di>0?'實像':'虛像',xi-10,ay+(yi>ay?-8:18),'#b8267d','13px sans-serif')}}
+  setRO(D,[['物距 p',p.toFixed(1)],['像距 i',Math.abs(p-f)<.05?'∞（平行光）':di.toFixed(1)],['放大率 m',Math.abs(p-f)<.05?'—':m.toFixed(2)],['像的性質',Math.abs(p-f)<.05?'不成像':(di>0?'實像、倒立':'虛像、正立')+(Math.abs(m)>1?'、放大':'、縮小')]])})})();
+/* 4e standing wave */
+(()=>{const D=card('d4e',{title:'🎸 弦上的駐波與泛音',desc:'兩端固定的弦只能容納整數個半波長。選擇諧波數 n，觀察節點與腹點。',W:720,H:300,
+ sliders:[{k:'n',label:'諧波數 n',min:1,max:6,val:2},{k:'v',label:'波速 v (m/s)',min:100,max:600,step:10,val:400},{k:'L',label:'弦長 L (m)',min:.3,max:1.2,step:.05,val:.65}],note:'f_n = n·v/(2L)，λ_n = 2L/n。縮短弦（手指按弦）或拉緊弦（v 變大）音調升高。例：L = 0.65 m、v = 400 m/s → f₁ ≈ 308 Hz。'});
+ const x=D.g.x,V=D.V;let t=0;run(D.g.c,dt=>{clear(D.g);t+=dt;const f=V.n*V.v/(2*V.L),x0=60,x1=660,cy=150;x.strokeStyle='#cbd5e1';x.lineWidth=1;x.beginPath();x.moveTo(x0,cy);x.lineTo(x1,cy);x.stroke();
+  x.strokeStyle='rgba(14,138,125,.25)';x.lineWidth=2;x.beginPath();for(let i=0;i<=300;i++){const u=i/300;i?x.lineTo(x0+u*600,cy-90*Math.sin(V.n*Math.PI*u)):x.moveTo(x0,cy)}x.stroke();x.beginPath();for(let i=0;i<=300;i++){const u=i/300;i?x.lineTo(x0+u*600,cy+90*Math.sin(V.n*Math.PI*u)):x.moveTo(x0,cy)}x.stroke();
+  x.strokeStyle='#0e8a7d';x.lineWidth=3.5;x.beginPath();const A=Math.cos(t*Math.min(14,2+V.n*2.2));for(let i=0;i<=300;i++){const u=i/300;i?x.lineTo(x0+u*600,cy-90*A*Math.sin(V.n*Math.PI*u)):x.moveTo(x0,cy)}x.stroke();
+  for(let k=0;k<=V.n;k++){x.fillStyle='#dc2626';x.beginPath();x.arc(x0+600*k/V.n,cy,6,0,TAU);x.fill()}txt(x,'● 節點（不動）',x0,285,'#dc2626','13px sans-serif');
+  setRO(D,[['頻率 f',f.toFixed(0)+' Hz'],['波長 λ',(2*V.L/V.n).toFixed(2)+' m'],['節點數',V.n+1]])})})();
+/* 4f beats */
+(()=>{const D=card('d4f',{title:'🎵 拍：兩個接近頻率的聲音',desc:'兩個頻率稍有不同的波疊加，合成波的振幅週期性變大變小。按「播放」可以聽見（需要開啟聲音）。',W:720,H:300,
+ sliders:[{k:'f1',label:'頻率 f₁ (Hz)',min:200,max:500,step:1,val:256},{k:'df',label:'頻率差 Δf (Hz)',min:0,max:12,step:.5,val:3}],
+ buttons:[['🔊 播放 / 停止',()=>{try{if(au){au.o.forEach(o=>o.stop());au.c.close();au=null;return}const c=new (window.AudioContext||window.webkitAudioContext)(),g=c.createGain();g.gain.value=.12;g.connect(c.destination);const o1=c.createOscillator(),o2=c.createOscillator();o1.frequency.value=V.f1;o2.frequency.value=+V.f1+V.df;au={c,o:[o1,o2],o1,o2};o1.connect(g);o2.connect(g);o1.start();o2.start()}catch(e){}}]],
+ note:'拍頻 = |f₁ − f₂|：Δf = 3 Hz → 每秒聽到 3 次「嗡、嗡、嗡」的強弱變化。調鋼琴時，調到拍消失就代表兩個頻率相同。'});
+ let au=null;const x=D.g.x,V=D.V;let t=0;
+ run(D.g.c,dt=>{clear(D.g);t+=dt*.25;if(au){au.o1.frequency.value=V.f1;au.o2.frequency.value=+V.f1+V.df}
+  const gx=30,gw=660,cy=150,amp=60;x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(gx,cy);x.lineTo(gx+gw,cy);x.stroke();
+  const win=1.0;const f1=24,f2=24+V.df;const wave=(u,fa)=>Math.sin(TAU*fa*(u*win-t));
+  x.strokeStyle='rgba(37,99,235,.3)';x.lineWidth=1;x.beginPath();for(let i=0;i<=gw;i+=2){const u=i/gw;const y=cy-amp*Math.sin(TAU*f1*(u*win-t))*.5-90*0;i?x.lineTo(gx+i,y-60):x.moveTo(gx+i,y-60)}x.stroke();
+  x.strokeStyle='rgba(220,38,38,.3)';x.beginPath();for(let i=0;i<=gw;i+=2){const u=i/gw;const y=cy-amp*Math.sin(TAU*f2*(u*win-t))*.5;i?x.lineTo(gx+i,y-60):x.moveTo(gx+i,y-60)}x.stroke();
+  x.strokeStyle='#0e8a7d';x.lineWidth=2;x.beginPath();for(let i=0;i<=gw;i+=1){const u=i/gw;const y=cy+70-amp*.5*(Math.sin(TAU*f1*(u*win-t))+Math.sin(TAU*f2*(u*win-t)));i?x.lineTo(gx+i,y):x.moveTo(gx+i,y)}x.stroke();
+  txt(x,'示意圖：1 秒的視窗（頻率按比例縮小）。上：f₁（藍）、f₂（紅）',gx,20,'#475569','13px sans-serif');txt(x,'下：疊加後（綠），振幅包絡每 1/Δf 秒重複一次',gx,292,'#0e8a7d','13px sans-serif');
+  setRO(D,[['f₁',V.f1+' Hz'],['f₂',(+V.f1+V.df).toFixed(1)+' Hz'],['拍頻',V.df.toFixed(1)+' 次/秒']])})})();
+</script>
+</section>
+<section class="ch c5" id="c5">
+<div class="chh"><small>CHAPTER 5</small><h2>量子物理 <span style="font-weight:400;font-size:18px">Quantum Physics</span></h2><p>光子、光電效應、波粒二象性、波函數、不確定性原理、玻爾原子、自旋</p></div>
+<div class="kc">
+<div class="k"><h5>光子</h5><p><span class="f">E = hν = hc/λ</span>，h = 6.6×10⁻³⁴ J·s；方便算法 <span class="f">E(eV) = 1240/λ(nm)</span>。</p></div>
+<div class="k"><h5>光電效應</h5><p><span class="f">K<sub>max</sub> = hν − φ</span>。低於截止頻率完全沒電子；光越強 → 光子越多 → 電子越多，但每個電子能量不變。</p></div>
+<div class="k"><h5>康普頓散射</h5><p>光子像撞球一樣把部分能量交給電子，散射光波長變長：<span class="f">λ′ − λ = (h/mₑc)(1 − cosφ)</span>。</p></div>
+<div class="k"><h5>德布羅意波</h5><p><span class="f">λ = h/p = h/mv</span>。電子、原子也有波動性；日常物體的波長小到觀察不到。</p></div>
+<div class="k"><h5>波函數</h5><p><span class="f">|ψ|²</span> 是機率密度；<span class="f">ψ = ψ₁ + ψ₂</span> 先疊加振幅再平方；測量會使波函數坍縮。</p></div>
+<div class="k"><h5>不確定性原理</h5><p><span class="f">Δx·Δp ≥ ħ/2</span>：位置與動量不能同時任意精確。</p></div>
+<div class="k"><h5>玻爾原子</h5><p><span class="f">2πr = nλ</span> → <span class="f">E<sub>n</sub> = −13.6Z²/n² eV</span>；躍遷放光 <span class="f">hν = E<sub>m</sub> − E<sub>n</sub></span>。</p></div>
+<div class="k"><h5>自旋與 SG 實驗</h5><p>自旋量子化：沿某軸只有 ↑↓ 兩種結果；<span class="f">|Ψ⟩ = α|↑⟩ + β|↓⟩</span>，機率 α²、β²。</p></div>
+</div>
+<h3>講義知識點整理（點開條目，內含互動演示）</h3><div id="t5"></div>
+<script>
+topics('t5',[
+['光是粒子還是波？（歷史）','Particle or wave?',['古希臘德謨克利特：一切（含光）由微小原子組成。笛卡兒、格里馬爾迪（發現繞射）主張波；牛頓提倡<b>粒子說</b>（《光學》1704），胡克支持波，牛頓的權威勝出。','1801 楊氏雙縫實驗 → <b>波動說</b>再度主流；1861 馬克士威方程式：光是電磁波，似乎塵埃落定。','1887–1905 赫茲、勒納：光電效應無法用波解釋 → 愛因斯坦提出<b>光子</b>，量子物理開始。']],
+['光電效應與光子','Photoelectric effect',['光照金屬可打出電子（光電子）。實驗：電子<b>數量</b>取決於光強；每個電子<b>能量</b>只取決於頻率；<b>是否有電子</b>取決於頻率是否超過截止頻率 ν₀。','古典失敗：古典波越強應越能打出電子，但低於 ν₀ 無論多亮都沒有電子。','<b>愛因斯坦</b>：光由光子組成，E = hν；一個光子把全部能量給一個電子。若大於<b>功函數 φ</b>電子逸出，K_max = hν − φ；否則不管強度與照射時間都沒有電子。光越強 → 光子越多 → 電子越多。','例：550 nm 綠光 E = 1240/550 = 2.25 eV；φ = 2.3 eV 的金屬閾值 λ₀ = 540 nm，綠光無效；300 nm 紫外（4.13 eV）：K_max = 1.83 eV。','古典光是大量光子的<b>相干態</b>。日常：紫外線傷皮膚是因為光子能量大、能打斷化學鍵，防曬霜主要吸收／反射紫外（SPF 30 讓 1/30 的傷害通過）；視覺（視桿的視紫質）、太陽能板、遙控器、煙霧偵測器、CMOS/CCD 都靠光子吸收。']],
+['康普頓散射','Compton scattering',['光子也可像撞球一樣<b>彈開</b>電子。古典預期散射光波長不變（λ′ = λ），但光子必須把部分能量給電子，所以散射光頻率降低、<b>波長變長</b>：λ′ − λ = (h/mₑc)(1 − cosφ)。實驗與能量、動量守恆完全吻合，是光具粒子性的強證據。']],
+['單光子雙縫實驗','Single-photon double slit',['把光減弱到一次只有一個光子（Taylor, 1909）：每個光子只留下<b>一個點</b>（粒子性），但許多光子累積後形成<b>干涉條紋</b>（波動性）。','單個光子落在哪裡是<b>隨機</b>的，但遵循的機率分佈就是干涉圖樣。當成粒子：如何「同時過兩條縫」？暗紋怎麼出現？當成波：為何每個光子只有一個小點？<b>兩種古典圖像都不行</b>。','電子、原子做雙縫實驗也出現干涉條紋！']],
+['波粒二象性與德布羅意波','Duality & de Broglie',['「光子是粒子還是波？」可能問錯了問題：微觀物體<b>有些性質像粒子、有些像波</b>，宏觀物質才表現出完全古典的行為。1924 德布羅意：物質波長 λ = h/p = h/mv；E = ħω，p = ħk。','1927 電子晶體繞射證實；促使薛定諤建立物質波方程（1925–26）。<b>量子</b>＝可數、不連續（像粒子）＋可疊加（像波）。','例：10⁶ m/s 的電子 λ = 0.73 nm（原子尺度，波效應明顯）；0.145 kg、40 m/s 的棒球 λ = 1.1×10⁻³⁴ m（小到觀察不到）。同速度的質子（重 1836 倍）λ_p = λ_e/1836。']],
+['波函數與機率','Wavefunction',['量子力學用<b>波函數 ψ(x,t)</b>（機率波）描述粒子，|ψ|² 是在 x 處找到粒子的機率密度，區間機率＝|ψ|² 下的面積。','<b>疊加</b>：雙縫 ψ = ψ₁ + ψ₂；暗紋處 ψ₁ + ψ₂ = 0 → |ψ|² = 0，即使 |ψ₁|² ≠ 0。擋住一條縫，暗紋就亮了，因為抵消消失。','<b>測量改變波函數</b>：問「哪條縫？」並觀察，波函數突然只剩那條縫的部分，干涉消失。機率波是先加<b>振幅</b>再平方。']],
+['不確定性原理','Uncertainty principle',['窄的（局域）波函數：位置準確，但離平面波很遠，動量（速度）很不確定；接近平面波：動量準確，但散佈於整個空間。精確測位置會破壞速度資訊，反之亦然。','Δx·Δp ≥ ħ/2。']],
+['原子論與玻爾模型','Atomic theory & Bohr',['<b>道爾頓（1808）</b>：碳與氧化合成 CO、CO₂，氧量比 1:2（小整數比）→ 物質有基本單元。<b>布朗運動</b>（1827；愛因斯坦 1905）：花粉抖動來自分子碰撞，是原子存在的直接證據；氣體動力論：壓力＝碰撞，熱＝隨機抖動。','次原子結構：1897 湯姆森發現電子；1904 葡萄乾布丁模型；1909 蓋革–馬斯登 α 散射；1911 拉塞福核模型（核約為原子的 10⁻⁵）。','<b>問題</b>：繞行電子有加速度，應輻射光並螺旋墜入原子核；而且氫只在<b>特定頻率</b>發光、吸光（線光譜）。','<b>玻爾模型三個想法</b>：(1) 光譜 ν = cR_H(1/n₁² − 1/n₂²)；(2) 光子 E = hν；(3) <b>電子是波</b> λ = h/mv，繞一圈必須剛好整數個波長 2πr = nλ，配合 mv²/r = e²/(4πε₀r) 只允許特定半徑與能量：E_n = −13.6 Z²/n² eV。','例：Balmer Hα（3→2）ΔE = 1.89 eV → 656 nm（紅）；Lyman α（2→1）10.2 eV → 121.6 nm（紫外）；游離能 13.6 eV。課堂題：最高能光子 λ = 5.698 nm → E = 217.6 eV = 13.6Z² → Z = 4（鈹）。','歷史上玻爾只是<b>假設</b>角動量量子化，德布羅意波長後來才解釋為什麼；真正的電子是機率雲（薛定諤方程），能量與玻爾模型吻合。n 很大時能階密集，回到古典圖像。透過發射／吸收光譜發現了新元素。']],
+['自旋與斯特恩–格拉赫實驗','Spin & Stern–Gerlach',['銀原子穿過<b>不均勻磁場</b>，偏轉取決於磁矩 μ ∝ 自旋 S（F_z ≈ μ_z ∂B_z/∂z）。古典預期連續分佈，實驗只出現<b>兩個點</b> → 自旋<b>量子化</b>（↑ 或 ↓）。','自旋態 |Ψ⟩ = α|↑⟩ + β|↓⟩：α² 測到向上的機率，β² 向下，α² + β² = 1；一百萬個相同粒子約有 α²×10⁶ 個向上。','x 方向的態是 z 方向態的疊加：|→⟩ = (|↑⟩ + |↓⟩)/√2，|←⟩ = (|↑⟩ − |↓⟩)/√2；反過來 |↑⟩ = (|→⟩ + |←⟩)/√2。所以 z 向上的粒子測 x，左右各 50%。','<b>坍縮</b>：測量後態變成測量結果。測到 ↑ 後再測 z 仍 100% ↑；若中間測了 x，z 的資訊遺失，再測 z 又是 50/50。','課堂題：10000 個 z↑ → SG-x 取 → → 5000 → SG-z 取 ↓ → 2500 → SG-x 取 → → <b>1250</b>。','<b>薛定諤的貓</b>：把隨機衰變的放射源與貓連在一起，觀察前貓處於 α|死⟩ + β|活⟩ 的疊加；「觀察決定結果」令物理學家覺得很怪，也點出測量問題。']]
+],{"光電效應": ["d5a"], "單光子雙縫": ["d5b"], "不確定性": ["d5e"], "原子論與玻爾": ["d5c"], "自旋": ["d5d"]},{"光是粒子還是波": ["牛頓色散實驗（1666）、1672 年白光混合與分離的詮釋；笛卡兒（1630s）、格里馬爾迪發現繞射（1660）；泊松亮斑支持波動說。"], "光電效應": ["<b>截止頻率 ν_c = φ/h</b>：ν ≥ ν_c 時 E_e = hν − φ；ν &lt; ν_c 時 E_e = 0。E_e ≡ eV₀ = K_max = ½mₑv_max²，V₀ 稱為<b>遏止電位</b>。", "赫茲（1887）發現需要紫外光；勒納（1902）發現電子能量隨頻率增加、與光強無關。", "古典預期：光使電子振動，強度（振幅）夠大就該把電子打出去；實際上是否射出取決於<b>頻率</b>而不是強度。愛因斯坦第二點：一個電子一次只被<b>一個</b>光子撞擊，不是幾個一起（像一次只被一輛車撞）。", "防曬：SPF 30 使 30 分鐘等同曬 1 分鐘，必須擋掉 29/30 的光（反射或吸收）；擦了防曬不會像鏡子或變黑，因為它主要作用在紫外線而不是所有頻率。UV 傷皮膚與光電效應機制相同：光子打斷化學鍵。", "課堂選擇題：電子是否射出取決於頻率；增加頻率則電子動能增加。"], "康普頓": ["光子不能只降低「強度」，電子獲得的動能必須來自光子損失的能量，所以散射光子 λ′ &gt; λ。公式由能量與動量守恆加上 E = hc/λ 推出；φ 是散射角。"], "波粒二象性": ["c = 299,792,458 m/s，是資訊傳遞的速度極限；ħ = h/2π；h ≈ 4.136×10⁻¹⁵ eV·s。"], "波函數": ["平面波：A cos(2π(x/λ − ft)) = A cos((2π/λ)(x − vt))，λf = v。ψ 是看不見的抽象波，只能靠重複許多次實驗取得資訊；試圖追蹤軌跡會破壞干涉。古典波給出某點的亮度，而 |ψ_tot|² 給的是在該處找到光子的機率。"], "不確定性": ["Δx 大致是 ψ 的展寬；ψ 與平面波的差異決定動量（p = mv）的不確定度。精確測量位置會失去先前的速度資訊，反之亦然。ħ 是 ΔxΔp ≥ ħ/2 中的常數。"], "原子論與玻爾": ["<b>推導</b>：向心力＝電力 mv²/r = e²/(4πε₀r²) → mv² = e²/(4πε₀r)；配合 2πr = nλ = nh/(mv)，得半徑 r_n = n²h²ε₀/(πme²)；能量 E = ½mv² − e²/(4πε₀r) = −e²/(8πε₀r)，所以 E_n = −me⁴/(8ε₀²h²)·(1/n²) = E₁/n²，E₁ = −13.6 eV（脫離原子核所需的能量）。", "光子 hν = E_m − E_n（m &gt; n）：ν = (me⁴/(8ε₀²h³))(1/n² − 1/m²) = (−E₁/h)(1/n² − 1/m²)，λ = [(−E₁/hc)(1/n² − 1/m²)]⁻¹。類氫原子：作用力 Ze²/(4πε₀r²)，E_{n,Z} = E₁Z²/n²。", "吸收與發射都發生在「允許」的能量差上；拉塞福（1899）發現 α 粒子（氦核）。課堂題的推理：最高能光子對應 n = ∞ → 1，所以 E = 13.6Z² eV。"], "自旋": ["觀測到 S_z = +1 或 −1（某單位）；「態」|Ψ⟩ 帶有全部物理資訊（位置、自旋、動量、粒子種類）；本課程中 α、β 為實數。例：|Ψ⟩ = (1/√2)|↑⟩ + (1/√2)|↓⟩ → P(↑) = ½。", "z → x → z 的連續測量：P(↑) = α²，測 x 得 → 的機率 ½，再測 z 得 ↑ 的機率又是 ½。數學：U = −μ·B，F = ∇(μ·B)，B = B_z ẑ 時 F_z ≈ μ_z ∂B_z/∂z。薛定諤的貓：|cat⟩ = α|死⟩ + β|活⟩。"]},[]);
+
+/* 5a photoelectric */
+(()=>{const M=[['2.1','銫 Cs（φ=2.1 eV）'],['2.3','鈉 Na（φ=2.3 eV）'],['4.3','鋅 Zn（φ=4.3 eV）'],['4.7','銅 Cu（φ=4.7 eV）']];
+ const D=card('d5a',{title:'💡 光電效應',desc:'選擇金屬、調整光的波長（頻率）與強度。光子能量 E = 1240/λ (eV) 必須大於功函數 φ 才會打出電子。',W:720,H:340,
+ sliders:[{k:'phi',label:'金屬',opts:M,val:'2.3'},{k:'wl',label:'波長 λ (nm)',min:200,max:700,step:5,val:500},{k:'I',label:'光強度',min:1,max:10,val:4}],
+ note:'試試：綠光（550 nm）照鈉（φ=2.3 eV）打不出電子，無論把強度調多大；改成紫光（400 nm）立刻有電子。調高強度 → 電子數量增加；縮短波長 → 每個電子的動能增加。'});
+ const x=D.g.x,V=D.V;let ph=[],el=[],acc=0;
+ run(D.g.c,dt=>{clear(D.g);const E=1240/V.wl,phi=+V.phi,K=E-phi;const col=wlRGB(Math.max(380,Math.min(780,V.wl)));
+  x.fillStyle=V.wl<380?'#cbd5e1':col;x.globalAlpha=.1;x.beginPath();x.moveTo(40,20);x.lineTo(360,200);x.lineTo(360,320);x.lineTo(40,320);x.fill();x.globalAlpha=1;
+  x.fillStyle='#94a3b8';x.fillRect(380,180,16,150);txt(x,'金屬板',340,345,'#475569','13px sans-serif');
+  acc+=dt*V.I*3;while(acc>1){acc--;ph.push({x:20+Math.random()*30,y:30+Math.random()*60,vx:150+Math.random()*30})}
+  ph.forEach(p=>{const tx=380,ty=180+Math.random()*0;p.x+=p.vx*dt;p.y+=(200-p.y)*dt*.5;p.hit=p.x>=372});
+  ph=ph.filter(p=>{if(p.hit){if(K>0&&Math.random()<.7){const v=Math.sqrt(K)*110;el.push({x:390,y:p.y+(Math.random()*40-20)+60,vx:v*.6+60,vy:-v*.3+Math.random()*30-15})}return false}return true});
+  ph.forEach(p=>{x.fillStyle=V.wl<380?'#6d28d9':col;x.beginPath();x.arc(p.x,p.y,5,0,TAU);x.fill();x.strokeStyle=x.fillStyle;x.lineWidth=1.3;x.beginPath();for(let i=0;i<16;i++){const t=i/15;x.lineTo(p.x-t*24,p.y-t*8+Math.sin(t*20+p.x/6)*3)}x.stroke()});
+  el.forEach(e=>{e.x+=e.vx*dt;e.y+=e.vy*dt;x.fillStyle='#2563eb';x.beginPath();x.arc(e.x,e.y,4,0,TAU);x.fill()});el=el.filter(e=>e.x<720&&e.y>0);
+  txt(x,'e⁻',560,40,'#2563eb','bold 15px sans-serif');
+  const bx=470,by=40;x.fillStyle='#fff';x.strokeStyle='#e2e8f0';x.fillRect(bx,by+10,200,120);x.strokeRect(bx,by+10,200,120);txt(x,'能量比較（eV）',bx+10,by+30,'#475569','13px sans-serif');
+  x.fillStyle=col;x.fillRect(bx+20,by+95-E*12>by+40?by+95-E*12:by+40,40,Math.min(E*12,55));txt(x,'光子 '+E.toFixed(2),bx+8,by+112,'#17202e','12px sans-serif');
+  x.fillStyle='#94a3b8';x.fillRect(bx+120,by+95-phi*12>by+40?by+95-phi*12:by+40,40,Math.min(phi*12,55));txt(x,'φ '+phi.toFixed(1),bx+124,by+112,'#17202e','12px sans-serif');
+  txt(x,K>0?'✔ 電子逸出':'✘ 沒有電子',bx+20,by+150,K>0?'#16a34a':'#dc2626','bold 16px sans-serif');
+  setRO(D,[['光子能量 E',E.toFixed(2)+' eV'],['功函數 φ',phi+' eV'],['K_max = E − φ',K>0?K.toFixed(2)+' eV':'< 0（無）'],['截止波長 λ₀',(1240/phi).toFixed(0)+' nm']])})})();
+/* 5b double slit */
+(()=>{const D=card('d5b',{title:'🔬 電子雙縫：一次一個電子',desc:'電子一個一個到達螢幕（每個一個點），累積後出現干涉條紋。打開「觀察哪條縫」，條紋就消失。',W:720,H:380,
+ sliders:[{k:'d',label:'縫距（越大條紋越密）',min:2,max:10,step:.5,val:5},{k:'rate',label:'發射速率',min:1,max:60,val:12},{k:'det',label:'偵測哪條縫？',opts:[['0','不偵測（干涉）'],['1','偵測（無干涉）']],val:'0'}],
+ buttons:[['重置螢幕',()=>{H.fill(0);dots=[];n=0},1]],onchange:(v,k)=>{if(k==='det'||k==='d'){H.fill(0);dots=[];n=0}},note:'每個電子只會落在一個點，位置是隨機的，但機率分佈＝干涉圖樣。一旦知道電子走哪條縫，ψ₁ 與 ψ₂ 不再疊加，干涉消失（測量改變波函數）。'});
+ const x=D.g.x,V=D.V,H=new Array(240).fill(0);let dots=[],n=0,acc=0;
+ const pdf=u=>{const env=Math.exp(-u*u/(2*.35*.35));if(V.det==='1')return Math.exp(-Math.pow(u-.18,2)/(2*.2*.2))+Math.exp(-Math.pow(u+.18,2)/(2*.2*.2));return env*Math.pow(Math.cos(Math.PI*V.d*u*.5),2)*2};
+ function sample(){for(let i=0;i<200;i++){const u=(Math.random()*2-1)*.95;if(Math.random()*2<pdf(u))return u}return 0}
+ run(D.g.c,dt=>{clear(D.g);acc+=dt*V.rate;while(acc>1){acc--;const u=sample();dots.push([u,Math.random()]);if(dots.length>2500)dots.shift();H[Math.floor((u+1)/2*240)]++;n++}
+  x.fillStyle='#e2e8f0';x.fillRect(40,60,10,100);x.fillRect(40,200,10,120);x.fillRect(40,160,10,12);x.fillRect(40,188,10,12);x.fillStyle='#fbfcff';txt(x,'雙縫',20,50,'#475569','13px sans-serif');
+  x.fillStyle='#64748b';x.fillRect(40,170,12,18);arrow(x,0,180,38,180,'#2563eb',2);txt(x,'電子槍',0,200,'#2563eb','12px sans-serif');
+  const sx=470,sw=230;x.fillStyle='#0f172a';x.fillRect(sx,20,sw,300);dots.forEach(d=>{x.fillStyle='rgba(125,211,252,.9)';x.fillRect(sx+(d[0]+1)/2*sw,25+d[1]*290,2,2.2)});
+  txt(x,'螢幕',sx,14,'#475569','13px sans-serif');
+  const mx=Math.max(...H,1);x.strokeStyle='#b8267d';x.lineWidth=2;x.beginPath();H.forEach((h,i)=>{const px=sx+i/240*sw,py=360-h/mx*35;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();txt(x,'累積分佈',sx,376,'#b8267d','12px sans-serif');
+  txt(x,'已到達電子：'+n,60,350,'#17202e','14px sans-serif');setRO(D,[['電子數',n]])})})();
+/* 5c Bohr */
+(()=>{const D=card('d5c',{title:'⚛️ 玻爾氫原子：能階與躍遷',desc:'選擇原子序數 Z、起始能階與終點能階；電子躍遷時放出（或吸收）一個光子，hν = E_m − E_n。',W:720,H:380,
+ sliders:[{k:'Z',label:'原子序數 Z（類氫原子）',opts:[['1','H（Z=1）'],['2','He⁺（Z=2）'],['3','Li²⁺（Z=3）'],['4','Be³⁺（Z=4）']],val:'1'},{k:'ni',label:'起始能階 n_i',min:1,max:7,val:3},{k:'nf',label:'終點能階 n_f',min:1,max:7,val:2}],
+ note:'E_n = −13.6·Z²/n² eV。n_i > n_f：放出光子（發射）；n_i < n_f：吸收光子。回到 n = 1 稱 Lyman 系（紫外）、n = 2 稱 Balmer 系（可見光）、n = 3 稱 Paschen 系（紅外）。'});
+ const x=D.g.x,V=D.V;let t=0;
+ run(D.g.c,dt=>{clear(D.g);t+=dt;const Z=+V.Z,En=n=>-13.6*Z*Z/(n*n),ni=V.ni,nf=V.nf,ox=40,oy0=40,oy1=345;const Y=e=>oy0+(1-(e-En(1))/(0-En(1)))*0*0+(oy1-oy0)*(e/En(1)*-1+1)*0+oy0+ (oy1-oy0)*(0-e)/(-En(1))*-1*-1*0;
+  const yy=e=>oy0+(0-e)/(-En(1)*1)*(oy1-oy0)*-1*-1+0;const EY=e=>oy0+ (oy1-oy0)*( e/En(1));
+  /* e=0 at top (oy0), En(1) at bottom (oy1)*/
+  x.strokeStyle='#cbd5e1';x.lineWidth=1;txt(x,'0 eV（游離）',ox,oy0-8,'#64748b','12px sans-serif');x.beginPath();x.moveTo(ox,oy0);x.lineTo(ox+250,oy0);x.setLineDash([4,4]);x.stroke();x.setLineDash([]);
+  for(let n=1;n<=7;n++){const y=EY(En(n));const on=n===ni||n===nf;x.strokeStyle=on?'#b8267d':'#94a3b8';x.lineWidth=on?3:1.5;x.beginPath();x.moveTo(ox,y);x.lineTo(ox+250,y);x.stroke();if(n<=3||on)txt(x,'n='+n+'  '+En(n).toFixed(2)+' eV',ox+256,y+(n===ni&&n===nf?4:(on&&Math.abs(EY(En(ni))-EY(En(nf)))<14?(n===Math.max(ni,nf)?-3:11):4)),on?'#b8267d':'#64748b','12px sans-serif')}
+  const E=Math.abs(En(ni)-En(nf)),wl=E>0?1240/E:0;
+  if(E>0){const yi=EY(En(ni)),yf=EY(En(nf)),xm=ox+120;arrow(x,xm,yi,xm,yf,'#b8267d',3);
+   const col=wl>=380&&wl<=780?wlRGB(wl):'#6b7280';x.strokeStyle=col;x.lineWidth=3;x.beginPath();const em=ni>nf;const s0=(t*.8)%1;for(let i=0;i<=40;i++){const u=i/40;const px=xm+10+u*90,py=(em?yf:yi)+Math.sin(u*28-t*10)*8;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();txt(x,em?'放出光子':'吸收光子',xm+20,(em?yf:yi)-14,'#17202e','bold 13px sans-serif')}
+  /* orbit */
+  const cx=560,cy=200;x.fillStyle='#dc2626';x.beginPath();x.arc(cx,cy,7,0,TAU);x.fill();
+  [ni,nf].forEach((n,i)=>{x.strokeStyle=i?'rgba(184,38,125,.7)':'rgba(37,99,235,.4)';x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,12+n*n*3.3,0,TAU);x.stroke()});
+  const cur=((t*.3)%2<1)?ni:nf,rr=12+cur*cur*3.3;x.fillStyle='#2563eb';x.beginPath();x.arc(cx+rr*Math.cos(t*3),cy+rr*Math.sin(t*3),6,0,TAU);x.fill();txt(x,'玻爾軌道 r ∝ n²',cx-50,355,'#475569','12px sans-serif');
+  let ser=nf===1?'Lyman 系（紫外）':nf===2?'Balmer 系（可見光）':nf===3?'Paschen 系（紅外）':'其他';
+  setRO(D,[['ΔE',E.toFixed(2)+' eV'],['波長 λ',E>0?wl.toFixed(1)+' nm':'—'],['系列',ni===nf?'—':ser],['游離能',(13.6*Z*Z).toFixed(1)+' eV']])})})();
+/* 5d spin chain */
+(()=>{const O=[['zu','z↑（SG-z 取向上）'],['zd','z↓（SG-z 取向下）'],['xr','x→（SG-x 取向右）'],['xl','x←（SG-x 取向左）']];
+ const D=card('d5d',{title:'🧭 自旋量子態：連續測量',desc:'10000 個 z↑ 的粒子依序通過三個 Stern–Gerlach 濾波器。同一軸再測：結果確定；換軸測：各一半。',W:720,H:260,
+ sliders:[{k:'s1',label:'第 1 個測量',opts:O,val:'xr'},{k:'s2',label:'第 2 個測量',opts:O,val:'zd'},{k:'s3',label:'第 3 個測量',opts:O,val:'xr'}],note:'預設就是課堂例題：10000 → 5000 → 2500 → 1250。若第 1 步選 z↑（同軸）則全部通過；換軸一次機率就減半。測量使狀態「坍縮」，先前的資訊被抹去。'});
+ const x=D.g.x,V=D.V;
+ run(D.g.c,()=>{clear(D.g);let N=10000,ax='z',st='zu',cnt=[N];const seq=[V.s1,V.s2,V.s3];
+  seq.forEach(s=>{const a=s[0];const same=(a===ax);const p=same?(s===st?1:0):.5;N=N*p;cnt.push(N);ax=a;st=s});
+  const lab=['出發：z↑',...seq.map(s=>O.find(o=>o[0]===s)[1].split('（')[0])];
+  cnt.forEach((c,i)=>{const bx=20+i*180,w=130;x.fillStyle='#f3e8ff';x.strokeStyle='#b8267d';x.lineWidth=1.5;x.fillRect(bx,50,w,100);x.strokeRect(bx,50,w,100);
+   x.fillStyle='#b8267d';x.fillRect(bx,150-Math.max(2,c/10000*100),w,Math.max(2,c/10000*100));txt(x,lab[i],bx+w/2,40,'#17202e','bold 14px sans-serif','center');txt(x,Math.round(c)+' 個',bx+w/2,100,c/10000>.6?'#fff':'#17202e','bold 18px sans-serif','center');
+   if(i<3){arrow(x,bx+w+4,100,bx+174,100,'#64748b',2);const p=cnt[i]>0?cnt[i+1]/cnt[i]:0;txt(x,'×'+(p===1?'1':p===0?'0':'½'),bx+w+10,90,'#64748b','13px sans-serif')}});
+  txt(x,'α² = 通過機率；同軸 → 1 或 0（確定），換軸 → ½',20,215,'#475569','14px sans-serif');setRO(D,[['最後通過',Math.round(cnt[3])+' 個']])})})();
+/* 5e uncertainty */
+(()=>{const D=card('d5e',{title:'📏 不確定性原理：Δx·Δp ≥ ħ/2',desc:'左：位置空間的 |ψ|²；右：動量空間。波包越窄（位置越確定），動量分佈越寬。',W:720,H:300,
+ sliders:[{k:'sx',label:'位置不確定度 Δx',min:.3,max:3,step:.05,val:1}],note:'高斯波包恰好達到最小值：Δx·Δp = ħ/2（此處令 ħ = 1，所以 Δp = 1/(2Δx)）。把 Δx 壓得越小，Δp 越大。'});
+ const x=D.g.x,V=D.V;
+ run(D.g.c,()=>{clear(D.g);const sp=.5/V.sx;[[170,V.sx,'#b8267d','位置 x',v=>v],[540,sp,'#2563eb','動量 p',v=>v]].forEach(([cx,s,c,l])=>{x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(cx-150,250);x.lineTo(cx+150,250);x.stroke();
+   x.fillStyle=c;x.globalAlpha=.25;x.beginPath();x.moveTo(cx-150,250);for(let i=-150;i<=150;i++){const u=i/50;x.lineTo(cx+i,250-200*Math.exp(-u*u/(2*s*s))*Math.min(1,.5/s*1.0+.0)/ (s>.6?1:1))}x.lineTo(cx+150,250);x.fill();x.globalAlpha=1;
+   x.strokeStyle=c;x.lineWidth=3;x.beginPath();for(let i=-150;i<=150;i++){const u=i/50;const y=250-200*Math.exp(-u*u/(2*s*s))*Math.min(1,.5/s);i>-150?x.lineTo(cx+i,y):x.moveTo(cx+i,y)}x.stroke();txt(x,l,cx,278,c,'bold 14px sans-serif','center')});
+  setRO(D,[['Δx',V.sx.toFixed(2)],['Δp = 1/(2Δx)',sp.toFixed(2)],['Δx·Δp','0.50 = ħ/2']])})})();
+</script>
+</section>
+<section class="ch c6" id="c6">
+<div class="chh"><small>CHAPTER 6</small><h2>原子、原子核與粒子物理 <span style="font-weight:400;font-size:18px">Atoms, Nuclear and Particle Physics</span></h2><p>原子結構、同位素、放射性與輻射安全、核分裂、核融合、四種基本力、夸克與標準模型</p></div>
+<div class="kc">
+<div class="k"><h5>原子的尺度</h5><p>原子約 10⁻¹⁰ m，原子核約 10⁻¹⁵ m，相差 10 萬倍。質子數 Z、質量數 A = 質子 + 中子。</p></div>
+<div class="k"><h5>同位素與半衰期</h5><p>同位素：Z 相同、中子數不同。<span class="f">N = N₀(½)^(t/T½)</span>。碳-14：T½ = 5730 年。</p></div>
+<div class="k"><h5>輻射與劑量</h5><p>α、β、γ；<span class="f">rem = rad × Q</span>；1 Sv = 100 rem。α 的 Q = 20。職業限值 20 mSv／年。</p></div>
+<div class="k"><h5>核分裂</h5><p>n + ²³⁵U → ⁹³Kr + ¹⁴¹Ba + 2n + 能量。質量虧損 → <span class="f">E = Δm c²</span>；連鎖反應。</p></div>
+<div class="k"><h5>核融合</h5><p>D + T → ⁴He + n + <b>17.59 MeV</b>。需要高溫、高密度 n、長約束時間 τ（勞森判據 nτ）。</p></div>
+<div class="k"><h5>四種基本力</h5><p>強力 &gt; 電磁力 &gt; 弱力 &gt; 重力；傳遞粒子：膠子、光子、W±/Z、重力子。</p></div>
+<div class="k"><h5>反粒子</h5><p>電子的反粒子是正電子；e⁻ + e⁺ → 2γ（湮滅）；γ → e⁻ + e⁺ 需 ≥ 1.022 MeV。</p></div>
+<div class="k"><h5>輕子與強子</h5><p>輕子（電子、μ、τ、中微子）是基本粒子；強子（介子、重子）由夸克構成。</p></div>
+<div class="k"><h5>夸克</h5><p>六味：u d s c b t；電荷 +2/3、−1/3。<b>質子 uud、中子 udd</b>；夸克禁閉、色荷 R/G/B。</p></div>
+</div>
+<h3>講義知識點整理（點開條目，內含互動演示）</h3><div id="t6"></div>
+<script>
+topics('t6',[
+['原子的結構與大小','Atoms: structure & size',['兩千多年來人們問物質最小單位是什麼；德謨克利特（約 440–370 BC）提出 <b>atomos</b>（不可分）。','<b>原子 ≈ 0.1 nm = 10⁻¹⁰ m</b>；<b>原子核 ≈ 10⁻¹⁵ m</b>，小 10 萬倍；幾乎所有質量在原子核。','原子核＝<b>質子</b>（+）＋<b>中子</b>（0）；原子＝核＋電子（−）；電子數＝質子數，原子呈電中性。質子與中子質量約 1 amu，質子約為電子的 1836 倍。','<b>原子序數 Z</b>＝質子數（決定元素）；<b>質量數 A</b>＝質子＋中子。'],'1897 湯姆森發現電子（葡萄乾布丁模型）→ 1909 蓋革與馬斯登的 α 粒子打金箔：大部分穿過，極少數（約 1/8000）偏轉 ≥ 90° → 1911 拉塞福：電荷與質量集中於極小而緻密的<b>原子核</b>。'],
+['同位素與半衰期','Isotopes & half-life',['<b>同位素</b>：同一元素（相同 Z、化學性質相同）、中子數不同。碳：¹²C（98.9%）、¹³C、¹⁴C，Z 都是 6。','氫：¹H；<b>氘</b> ²H＝D（1 質子＋1 中子，約每 6000 個氫核有 1 個）；<b>氚</b> ³H（1 質子＋2 中子，有放射性）。氘化水 D₂O 是<b>重水</b>（二戰早期核反應爐很重要）；氘、氚用於氫彈與核融合研究。鈾：²³⁵U（可裂變，用於反應爐）與 ²³⁸U。','不穩定的同位素會<b>衰變</b>成穩定形式。<b>半衰期 T½</b>＝一半放射性原子核衰變所需的平均時間（理論上活度要無窮久才歸零，所以用半衰期）。N(t) = N₀(½)^(t/T½)。','<b>碳-14 定年</b>：宇宙射線在大氣中產生 ¹⁴C，活的動植物體內 ¹⁴C 比例固定；死後不再補充，¹⁴C → ¹⁴N，T½ = 5730 年。化石剩 25% → 2 個半衰期 ≈ 11,460 年；剩 12.5% → 3 個半衰期 ≈ 17,200 年。']],
+['為什麼有放射性？強力','Why radioactive; strong force',['<b>不穩定的原子核</b>有多餘能量，想回到基態，靠放出<b>游離輻射</b>變穩定。','質子與中子靠<b>強核力</b>（四種基本力之一）克服質子間電斥力而結合；對某些質子／中子數特別強，稱<b>「幻數」</b>。偏離這些數的原子核不穩定，會衰變成較穩定的組合。'],'1896 貝克勒發現放射性；居禮夫婦命名、發現新元素（1898），1903 共同獲諾貝爾物理學獎。'],
+['輻射種類、單位與安全','Radiation, units & safety',['<b>輻射</b>＝以波或粒子形式發射或傳遞能量。<b>粒子輻射</b>：α（氦核）、β（電子）、中子；<b>電磁輻射</b>：無線電、微波、紅外、可見光、紫外、X 射線、γ。','<b>游離輻射</b>（能量足以把電子從原子打出：α、β、γ、X 射線、中子、高能紫外）有害健康；<b>非游離輻射</b>（無線電、微波、可見光）能量不足。<b>並非所有輻射都危險</b>：粒子輻射只在一定劑量以上有害，而且日常到處存在。','<b>你的身體有放射性</b>：鉀-40 是人體最大的天然來源。70 kg 的人約含 140 g 鉀，其中 0.0117% 是 K-40（≈ 0.0164 g），每秒約 <b>4300 次衰變（貝克）</b>；代鹽（KCl）也有放射性。','<b>氡</b>（Rn，Z = 86）：無色無味的放射性惰性氣體，是肺癌第二大原因（僅次於吸菸）、非吸菸者的首位原因（美國每年約 21,000 人，其中約 2,900 人從未吸菸）。','<b>單位</b>：吸收劑量 rad（1 rad = 0.01 J/kg），SI 戈瑞 Gy（1 Gy = 100 rad）；等效劑量 rem，SI 西弗 Sv（1 Sv = 100 rem），1 rem = 1 rad × Q；活度 貝克 Bq（1 衰變/秒）。','<b>品質因數 Q</b>：X 射線、γ、β = 1；中子（能量未知）、高能質子 = 10；α、裂變碎片、重離子 = 20。','<b>全身劑量效應</b>：&lt; 100 rem（1 Sv）無短期症狀；100–200 rem 輕微或無症狀（噁心、掉髮，很少致命）；≈ 300 rem（3 Sv）未治療 60 天內 50% 死亡；&gt; 1000 rem（10 Sv）1–2 小時內失能，幾乎無法存活。','<b>輻射工作人員限值</b>：每年 20 mSv（2 rem）（5 年平均），任何單一年份最多 30 mSv（3 rem）。對照：天然背景約 2.4 mSv／年，胸部 X 光 0.1 mSv。','例：組織吸收 2 rad 的 α（Q = 20）→ 等效劑量 40 rem = 0.4 Sv；同樣吸收劑量的 X 光只有 2 rem。α 在體外一張紙就擋住，但進入體內最危險。']],
+['輻射的應用','Uses of radiation',['<b>醫學成像</b>：X 射線穿透人體，不同物質阻擋不同（第一張醫學 X 光是倫琴夫人的手，1895 年 12 月 22 日）；<b>放射治療</b>：強束 X 射線、γ 射線、質子殺死癌細胞；<b>定年</b>：碳-14；<b>能源</b>：核電廠用分裂發電。']],
+['核反應：分裂與連鎖反應','Fission & chain reaction',['<b>核反應</b>＝兩個核（或核與次原子粒子）碰撞產生新核種。不穩定的重核可分裂成較小的核：<b>核分裂</b>，能量來自<b>質量虧損</b> E = Δm c²。','n + ²³⁵U → ⁹³Kr + ¹⁴¹Ba + 2n + 能量：產物總質量略小於反應物，c² 很大，所以微小的質量虧損就是巨大能量。','<b>連鎖反應</b>：輸出（2–3 個中子）&gt; 輸入（1 個中子），反應可自行倍增。核電廠精確控制反應速率；核武器則設計成快速猛烈、一旦開始無法控制。','<b>反應爐</b>：中子在<b>慢化劑</b>（通常是水）中減速，慢中子再引起新的分裂；調節連鎖反應可得穩定中子通量（研究用反應爐約 10¹⁴ n/cm²/s）。','能量：1 kg ²³⁵U 完全分裂約釋放 8×10¹³ J，相當於燃燒約 300 萬 kg 煤。']],
+['核融合','Nuclear fusion',['輕元素（氫、氦）較易<b>融合</b>，重元素（鈾、釷、鈽）較易<b>分裂</b>；每公斤燃料核融合釋放的能量遠大於核分裂。','<b>太陽</b>把氫融合成氦，核心每秒融合約 5 億噸氫；<b>氫彈</b>是不受控的核融合。','反應：D + D → ³He + n（3.27 MeV）；D + D → T + p（4.03 MeV）；<b>D + T → ⁴He + n（17.59 MeV）</b>最適合反應爐。氘可從水中便宜取得，氚由鋰增殖。','<b>條件</b>：高溫（約 10⁸ K，克服庫侖斥力）、高離子密度 n（碰撞頻繁）、長約束時間 τ（能量留在電漿中）；<b>勞森判據</b>：nτ 乘積必須超過門檻才有淨能量輸出。','<b>磁約束</b>（托卡馬克，如 JET、ITER）：帶電粒子沿磁力線螺旋（第 3 章），環形場＋極向場 → 扭轉的螺旋場關住電漿。<b>慣性約束</b>：約 1 mm 燃料小球被數束強雷射同時照射，蒸發、壓縮、加熱；約束僅 10⁻¹¹–10⁻⁹ s，需要極高密度。','<b>反應爐設計</b>：D–T 中約 14 MeV 的能量在中子上；帶電的 α 粒子留在電漿中加熱它；中子逃出，被約 1 m 厚的<b>鋰覆蓋層</b>吸收，同時<b>增殖氚</b>（n + ⁶Li → ⁴He + T）。','優點：燃料便宜豐富；沒有失控事故（不像分裂）；產物不具放射性。缺點：冷卻超導磁鐵需要昂貴的氦；中子造成結構損傷與感生放射性。']],
+['四種基本力','Four fundamental forces',['粒子物理中，作用＝<b>交換場粒子</b>（規範玻色子）。','<b>強力</b>：相對強度 1，範圍 ≈ 1 fm，膠子；束縛夸克成質子、中子與原子核。<b>電磁力</b>：10⁻²，長程（1/r²），光子；束縛原子與分子。<b>弱力</b>：10⁻⁵，範圍 ≈ 0.01 fm，W⁺、W⁻（80.4 GeV）、Z（91.2 GeV）；β 衰變。<b>重力</b>：10⁻³⁸，長程，重力子（尚未觀測到）。','重力雖然最弱，但只有吸引，所以在天體尺度占主導。']],
+['反粒子','Antiparticles',['<b>狄拉克</b>（1920 年代）的相對論電子方程式自然給出自旋，但也有<b>負能量</b>解。他提出所有負能態都被填滿（<b>狄拉克海</b>），泡利不相容原理阻止正能電子掉進去。','海中電子吸收 &gt; 2mc² 的能量跳到正能態，留下<b>空穴</b>，表現得像帶正電的電子：<b>正電子</b>（安德森 1932 年觀測到）。每種粒子都有反粒子（光子等中性粒子是自己的反粒子）：反質子、反中子、反氫……','<b>成對湮滅</b>：e⁻ + e⁺ → γ + γ；<b>成對產生</b>：γ → e⁻ + e⁺（光子能量 ≥ 2mₑc² = 1.022 MeV）。','<b>謎題</b>：大爆炸應產生等量的物質與反物質，反物質到哪去了？（物質–反物質不對稱）']],
+['粒子分類：輕子、強子、夸克','Leptons, hadrons, quarks',['<b>輕子</b>：只參與弱力與電磁力（不參與強力），自旋 ½，基本粒子：電子、μ、τ 與其中微子。<b>強子</b>：參與強、弱、電磁力，由夸克構成；<b>介子</b>（整數自旋：π、K、J/ψ…）與<b>重子</b>（半整數自旋：質子、中子、Λ、Δ…）。','強子呈現規律（八重道），暗示內部結構。<b>1963 蓋爾曼與茨威格</b>：強子由<b>夸克</b>構成。六種<b>味</b>：上 u、下 d、奇 s（最初三種）、魅 c、底 b、頂 t。J/ψ（c c̄）1974 年被發現（里克特與丁肇中）。','夸克有<b>分數電荷</b>：u = +2/3、d = −1/3。<b>質子 = uud</b>（+1）、<b>中子 = udd</b>（0）；每個夸克有電荷相反的反夸克。','<b>禁閉</b>：從未看到孤立的夸克；強力把夸克關在粒子內。','<b>色荷</b>：夸克有紅、綠、藍（反夸克為反色）；R + G + B 或 色 + 反色 ＝「白」（中性），所有觀測到的粒子都是無色的。色荷解決 Δ⁺⁺（uuu，三個平行自旋）似乎違反泡利不相容原理的問題：三個 u 夸克顏色不同。','<b>量子色動力學（QCD）</b>：夸克交換<b>膠子</b>作用，放出或吸收膠子時夸克改變顏色。','<b>標準模型</b>：三類真正的基本粒子——輕子、夸克、場粒子（力的載體）。電弱統一（電磁＋弱）發生在約 100 GeV；大統一（再加強力）預期約 10¹⁹ GeV。']],
+['加速器與探測器','Accelerators & detectors',['<b>宇宙射線</b>：來自太空的高能粒子，撞上高層大氣產生粒子簇射；許多次原子粒子最早就是這樣發現的。','<b>粒子加速器</b>產生精確控制的粒子束：<b>直線加速器</b>（如美國 SLAC）；<b>環形加速器</b>讓粒子沿閉合路徑反覆加速：<b>迴旋加速器</b>（勞倫斯，1930）、<b>同步加速器</b>（日內瓦 CERN 的大型強子對撞機 LHC）。','<b>中微子探測器</b>：中微子幾乎不與物質作用，需要巨大的地下探測器：超級神岡（日本）、江門中微子實驗 JUNO（中國）。']]
+],{"同位素與半衰期": ["d6a"], "核反應": ["d6b"], "核融合": ["d6d"], "粒子分類": ["d6c"]},{"原子的結構": ["<b>α 粒子打金箔</b>：大部分直線穿過、一部分稍微偏轉（通常 ≤ 2°）、約 1/8000（講義用鉑箔）偏轉 ≥ 90°。拉塞福 1911：中心電荷集中在小於 10⁻¹² cm 的一點；湯姆森的葡萄乾布丁模型（電荷與質量均勻）被證明是錯的。", "輕元素的質量數大約是原子序數的 2 倍。德謨克利特年代：約 460–370 BC（另一頁寫 440 BC）。"], "同位素與半衰期": ["二戰軼事：重水曾從挪威運往德國。"], "輻射種類": ["<b>品質因數表（含第三欄：相當於單位等效劑量的吸收劑量）</b>：X 射線、γ、β：Q = 1 → 1；α、多重帶電粒子、裂變碎片、重粒子：Q = 20 → 0.05；未知能量的中子：Q = 10 → 0.1；高能質子：Q = 10 → 0.1。", "<b>穿透力</b>：α 一張紙就擋住；β 用鋁或塑膠；γ 需要厚鉛或混凝土；中子需要水或混凝土。"], "核融合": ["電斥力把電漿離子推向容器壁，撞到較冷的壁原子而損失能量。勞森判據的 nτ 門檻有 D–T 與 D–D 兩個版本（公式在講義的圖中）。"], "四種基本力": ["<b>力的載體完整性質</b>：強力—膠子（質量 0、自旋 1、電荷 0）；電磁力—光子（0、1、0）；弱力—W⁻、W⁺（80.4 GeV）、Z（91.2 GeV），自旋 1，電荷 −e、+e、0；重力—重力子（質量 0、自旋 2、電荷 0）。強度由強到弱：強力 1 &gt; 電磁 10⁻² &gt; 弱力 10⁻⁵ &gt; 重力 10⁻³⁸。"], "反粒子": ["狄拉克 1933 年獲諾貝爾獎，安德森（發現正電子，1932）於 1936 年獲獎。講義指出：反粒子可能與粒子有微小差異（較重的質量、不同的磁矩），因而較不穩定，或許能解釋不對稱；並問「有沒有反物質的星系或生命？」"], "粒子分類": ["反夸克的電荷、重子數、奇異數都與夸克相反。<b>色力規則</b>：同色互斥、色與反色相吸，不同顏色的夸克也相吸，但強度較弱。"]},[]);
+
+/* 6a decay */
+(()=>{const D=card('d6a',{title:'☢️ 放射性衰變與半衰期',desc:'400 個不穩定原子核（亮點）隨機衰變成穩定核（暗點）。每經過一個半衰期，剩下的大約減半。',W:720,H:360,
+ sliders:[{k:'T',label:'半衰期 T½（模擬秒）',min:1,max:6,step:.5,val:3}],buttons:[['🔄 重新開始',()=>init()]],
+ note:'衰變是隨機的：無法預測哪一個原子核何時衰變，但大量原子核整體遵循 N = N₀(½)^(t/T½)。把 T½ 設為 5730 年，就是碳-14：剩 25% 的化石大約 11,460 歲。'});
+ const x=D.g.x,V=D.V;let A=[],t=0,H=[];const NN=400,cols=25;
+ function init(){A=Array.from({length:NN},()=>1);t=0;H=[]}init();
+ run(D.g.c,dt=>{clear(D.g);t+=dt;const p=1-Math.pow(.5,dt/V.T);let alive=0;A=A.map(a=>a&&Math.random()<p?0:a);A.forEach(a=>alive+=a);
+  if(!H.length||t-H[H.length-1][0]>.1)H.push([t,alive]);if(t>V.T*5){init()}
+  A.forEach((a,i)=>{const cx=20+(i%cols)*13,cy=20+Math.floor(i/cols)*13;x.fillStyle=a?'#2f8f3a':'#d1d5db';x.beginPath();x.arc(cx,cy,4.5,0,TAU);x.fill()});
+  const gx=370,gy=330,gw=330,gh=290;x.strokeStyle='#94a3b8';x.lineWidth=1.5;x.beginPath();x.moveTo(gx,gy-gh);x.lineTo(gx,gy);x.lineTo(gx+gw,gy);x.stroke();txt(x,'N',gx-14,gy-gh+8,'#475569');txt(x,'時間 →',gx+gw-50,gy+30,'#475569','12px sans-serif');
+  const tm=V.T*5;x.strokeStyle='#cbd5e1';x.setLineDash([3,3]);for(let k=1;k<5;k++){const px=gx+k*V.T/tm*gw;x.beginPath();x.moveTo(px,gy);x.lineTo(px,gy-gh);x.stroke();txt(x,k+'T½',px-8,gy+14,'#64748b','11px sans-serif');const py=gy-Math.pow(.5,k)*gh;txt(x,['','½','¼','⅛','1/16'][k],gx-26,py+4,'#64748b','11px sans-serif')}x.setLineDash([]);
+  x.strokeStyle='#f59e0b';x.lineWidth=2;x.beginPath();for(let i=0;i<=100;i++){const tt=i/100*tm;const px=gx+tt/tm*gw,py=gy-Math.pow(.5,tt/V.T)*gh;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+  x.strokeStyle='#2f8f3a';x.lineWidth=3;x.beginPath();H.forEach((h,i)=>{const px=gx+h[0]/tm*gw,py=gy-h[1]/NN*gh;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();txt(x,'— 模擬　— 理論',gx+gw-110,gy-gh+14,'#475569','12px sans-serif');
+  const f=alive/NN;setRO(D,[['剩餘',alive+' / '+NN+'（'+(f*100).toFixed(1)+'%）'],['已過半衰期數',(t/V.T).toFixed(2)],['若為碳-14，對應年齡',f>0?(5730*Math.log2(1/f)).toFixed(0)+' 年':'—']])})})();
+/* 6b chain reaction */
+(()=>{const D=card('d6b',{title:'💥 核分裂連鎖反應與控制棒',desc:'按「射入一個中子」。每次分裂釋放 2–3 個中子；控制棒會吸收中子。調整控制棒插入程度，讓反應失控（炸彈）或穩定（反應爐）。',W:720,H:380,
+ sliders:[{k:'rod',label:'控制棒插入（吸收中子）%',min:0,max:100,val:20}],buttons:[['⚡ 射入一個中子',()=>shoot()],['重置燃料',()=>reset(),1]],
+ note:'平均每次分裂產生約 2.5 個中子。若被吸收後平均每次分裂「淨留下」超過 1 個中子能引起下一次分裂 → 連鎖反應增長（臨界以上）；剛好 1 個 → 穩定（核電廠）；少於 1 個 → 逐漸熄滅。因為過程是隨機的，臨界附近有時一發中子就熄滅，多按幾次看看。'});
+ const x=D.g.x,V=D.V;let U=[],Nn=[],F=[],hist=[],t=0,fis=0;
+ function reset(){U=[];for(let i=0;i<300;i++)U.push({x:30+Math.random()*660,y:30+Math.random()*250,on:true});Nn=[];F=[];hist=[];t=0;fis=0}
+ function shoot(){Nn.push({x:10,y:140+Math.random()*60,vx:210,vy:(Math.random()-.5)*40})}reset();
+ run(D.g.c,dt=>{clear(D.g);t+=dt;x.fillStyle='rgba(200,60,60,.12)';const rx=700-V.rod*2.5;for(let i=0;i<5;i++){x.fillStyle='#64748b';x.fillRect(100+i*130,0,10,V.rod*2.8)}
+  U.forEach(u=>{x.fillStyle=u.on?'#2f8f3a':'#e5e7eb';x.beginPath();x.arc(u.x,u.y,6,0,TAU);x.fill()});
+  Nn.forEach(n=>{n.life=(n.life||0)+dt;n.x+=n.vx*dt;n.y+=n.vy*dt;if(n.y<0||n.y>290)n.vy*=-1;if(n.x>715)n.vx=-Math.abs(n.vx)});
+  const NEW=[];Nn=Nn.filter(n=>{if(n.x<-10||n.life>3)return false;
+   if(n.x>90&&V.rod>0){for(let i=0;i<5;i++){const rxx=100+i*130;if(n.x>rxx&&n.x<rxx+10&&n.y<V.rod*2.8&&Math.random()<.9)return false}}
+   for(const u of U){if(u.on&&Math.hypot(u.x-n.x,u.y-n.y)<12){u.on=false;fis++;F.push({x:u.x,y:u.y,t:0});const k=Math.random()<.5?2:3;for(let j=0;j<k;j++){const a=Math.random()*TAU,sp=180+Math.random()*60;NEW.push({x:u.x,y:u.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp})}return false}}return true});Nn=Nn.concat(NEW);
+  if(Nn.length>400)Nn.length=400;
+  F=F.filter(f=>{f.t+=dt;x.strokeStyle=`rgba(245,158,11,${1-f.t*2})`;x.lineWidth=3;x.beginPath();x.arc(f.x,f.y,6+f.t*60,0,TAU);x.stroke();return f.t<.5});
+  Nn.forEach(n=>{x.fillStyle='#f59e0b';x.beginPath();x.arc(n.x,n.y,3.5,0,TAU);x.fill()});
+  hist.push(Nn.length);if(hist.length>360)hist.shift();x.strokeStyle='#94a3b8';x.lineWidth=1;x.beginPath();x.moveTo(30,370);x.lineTo(690,370);x.stroke();txt(x,'場內中子數（時間 →）',30,312,'#475569','12px sans-serif');
+  x.strokeStyle='#dc2626';x.lineWidth=2;x.beginPath();hist.forEach((h,i)=>{const px=30+i*660/360,py=370-Math.min(55,h*1.6);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  setRO(D,[['已分裂',fis+' / '+U.length],['場內中子',Nn.length],['釋放能量（相對）',(fis*200).toLocaleString()+' MeV']])})})();
+/* 6c quark builder */
+(()=>{const Q=[['u','上 u（+2/3）'],['d','下 d（−1/3）'],['s','奇 s（−1/3）'],['c','魅 c（+2/3）'],['b','底 b（−1/3）'],['t','頂 t（+2/3）']];
+ const ch={u:2,d:-1,s:-1,c:2,b:-1,t:2};
+ const BAR={uud:'質子 p',udd:'中子 n',uuu:'Δ⁺⁺',ddd:'Δ⁻',uus:'Σ⁺',dds:'Σ⁻',uds:'Λ⁰（或 Σ⁰）',uss:'Ξ⁰',dss:'Ξ⁻',sss:'Ω⁻',udc:'Λc⁺',uuc:'Σc⁺⁺'};
+ const MES={ud:'π⁺',du:'π⁻',uu:'π⁰ / η（u ū 疊加）',dd:'π⁰ / η（d d̄ 疊加）',us:'K⁺',su:'K⁻',ds:'K⁰',sd:'K̄⁰',cc:'J/ψ（c c̄）',bb:'Υ（b b̄）',cd:'D⁺',uc:'D̄⁰'};
+ const D=card('d6c',{title:'🧩 夸克組裝器：組成質子、中子與介子',desc:'選擇模式與夸克，系統會計算總電荷、顏色，並辨認粒子。（重子 = 3 個夸克；介子 = 夸克 + 反夸克）',W:720,H:260,
+ sliders:[{k:'mode',label:'類型',opts:[['b','重子（3 個夸克）'],['m','介子（夸克 + 反夸克）']],val:'b'},{k:'q1',label:'夸克 1',opts:Q,val:'u'},{k:'q2',label:'夸克 2',opts:Q,val:'u'},{k:'q3',label:'夸克 3 ／ 反夸克',opts:Q,val:'d'}],
+ note:'質子 = uud（+2/3 + 2/3 − 1/3 = +1）；中子 = udd（0）。三個夸克各帶紅、綠、藍，合起來是「白色」，所以強子永遠無色；介子則是顏色＋反顏色。'});
+ const x=D.g.x,V=D.V;
+ run(D.g.c,(dt,t)=>{clear(D.g);const m=V.mode==='m',qs=m?[V.q1,V.q3]:[V.q1,V.q2,V.q3];const colors=['#dc2626','#16a34a','#2563eb'];const cn=['紅 R','綠 G','藍 B'];let c=0;qs.forEach((q,i)=>{c+=(m&&i===1?-1:1)*ch[q]});
+  const cx=190,cy=130;x.strokeStyle='#cbd5e1';x.lineWidth=2;x.beginPath();x.arc(cx,cy,100,0,TAU);x.stroke();
+  qs.forEach((q,i)=>{const a=t*.8+i*TAU/qs.length,px=cx+55*Math.cos(a),py=cy+55*Math.sin(a);const col=m?(i?'#16a34a':'#dc2626'):colors[i];x.fillStyle=m&&i===1?'#fff':col;x.strokeStyle=col;x.lineWidth=4;x.beginPath();x.arc(px,py,24,0,TAU);x.fill();x.stroke();txt(x,(m&&i===1?q+'̄':q),px,py+6,m&&i===1?col:'#fff','bold 19px sans-serif','center')});
+  if(!m)for(let i=0;i<3;i++){const a=t*.8+i*TAU/3,b=t*.8+(i+1)*TAU/3;x.strokeStyle='rgba(100,100,100,.35)';x.lineWidth=2;x.beginPath();x.moveTo(cx+55*Math.cos(a),cy+55*Math.sin(a));x.lineTo(cx+55*Math.cos(b),cy+55*Math.sin(b));x.stroke()}else{const a=t*.8,b=a+Math.PI;x.strokeStyle='rgba(100,100,100,.35)';x.lineWidth=2;x.beginPath();x.moveTo(cx+55*Math.cos(a),cy+55*Math.sin(a));x.lineTo(cx+55*Math.cos(b),cy+55*Math.sin(b));x.stroke()}
+  const key=m?qs[0]+qs[1]:[...qs].sort((a,b)=>'udsctb'.indexOf(a)-'udsctb'.indexOf(b)).join('');const name=m?(MES[key]||'（其他介子）'):(BAR[key]||'（其他重子）');
+  const tot=c/3;txt(x,'總電荷 = '+(Math.abs(c)%3===0?(c/3):c+'/3')+' e',350,70,'#17202e','bold 22px sans-serif');txt(x,'粒子：'+name,350,110,'#b8267d','bold 22px sans-serif');
+  txt(x,m?'顏色：色 + 反色 → 白（無色）':'顏色：紅 + 綠 + 藍 → 白（無色）',350,150,'#475569','16px sans-serif');txt(x,m?'介子：整數自旋（玻色子）':'重子：半整數自旋（費米子）',350,180,'#475569','16px sans-serif');
+  txt(x,'各夸克電荷：'+qs.map((q,i)=>(m&&i===1?'−':'')+(ch[q]===2?'+2/3':'−1/3')).join('　'),350,215,'#64748b','14px sans-serif');
+  setRO(D,[['夸克',qs.map((q,i)=>m&&i===1?q+'̄':q).join(' ')],['電荷（單位 e）',(c/3).toFixed(2)]])})})();
+/* 6d binding energy */
+(()=>{const D=card('d6d',{title:'📈 比結合能曲線：為什麼融合與分裂都能放能？',desc:'每個核子的平均結合能 B/A（半經驗質量公式）。拖動質量數 A，看看它在曲線上的位置，以及該往哪個方向反應。',W:720,H:360,
+ sliders:[{k:'A',label:'質量數 A',min:2,max:238,val:56}],
+ note:'鐵-56 附近最穩定（約 8.8 MeV／核子）。A 比它小 → 融合使核子結合更緊、釋放能量（太陽）；A 比它大 → 分裂成中等大小的核釋放能量（鈾反應爐）。（曲線為近似公式，非精確實驗值。）'});
+ const x=D.g.x,V=D.V;const BA=A=>{const Z=A/(1.98+.0155*Math.pow(A,2/3));const B=15.75*A-17.8*Math.pow(A,2/3)-.711*Z*(Z-1)/Math.cbrt(A)-23.7*Math.pow(A-2*Z,2)/A;return Math.max(0,B/A)};
+ run(D.g.c,()=>{clear(D.g);const gx=60,gy=320,gw=630,gh=270,AX=A=>gx+A/240*gw,Y=b=>gy-b/10*gh;x.strokeStyle='#94a3b8';x.lineWidth=1.5;x.beginPath();x.moveTo(gx,gy-gh-10);x.lineTo(gx,gy);x.lineTo(gx+gw,gy);x.stroke();
+  txt(x,'B/A (MeV)',gx-50,gy-gh-14,'#475569','12px sans-serif');txt(x,'質量數 A',gx+gw-60,gy+28,'#475569','12px sans-serif');for(let b=2;b<=10;b+=2){x.strokeStyle='#eef2f7';x.beginPath();x.moveTo(gx,Y(b));x.lineTo(gx+gw,Y(b));x.stroke();txt(x,b,gx-22,Y(b)+4,'#64748b','11px sans-serif')}
+  x.fillStyle='rgba(217,72,15,.08)';x.fillRect(gx,gy-gh-10,AX(56)-gx,gh+10);x.fillStyle='rgba(47,143,58,.08)';x.fillRect(AX(56),gy-gh-10,gx+gw-AX(56),gh+10);txt(x,'融合 →',gx+10,gy-gh+6,'#d9480f','bold 14px sans-serif');txt(x,'← 分裂',gx+gw-80,gy-gh+6,'#2f8f3a','bold 14px sans-serif');
+  x.strokeStyle='#2f8f3a';x.lineWidth=3;x.beginPath();for(let a=4;a<=238;a+=2){const px=AX(a),py=Y(BA(a));a>4?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+  [[4,'⁴He'],[56,'⁵⁶Fe'],[235,'²³⁵U']].forEach(([a,n])=>{x.fillStyle='#17202e';x.beginPath();x.arc(AX(a),Y(BA(a)),4,0,TAU);x.fill();txt(x,n,AX(a)-10,Y(BA(a))-10,'#17202e','bold 13px sans-serif')});
+  const b=BA(V.A);x.fillStyle='#dc2626';x.beginPath();x.arc(AX(V.A),Y(b),8,0,TAU);x.fill();x.setLineDash([4,4]);x.strokeStyle='#dc2626';x.beginPath();x.moveTo(AX(V.A),Y(b));x.lineTo(AX(V.A),gy);x.stroke();x.setLineDash([]);
+  setRO(D,[['A',V.A],['B/A ≈',b.toFixed(2)+' MeV／核子'],['趨勢',V.A<56?'融合可放能（向鐵靠近）':V.A>62?'分裂可放能（向鐵靠近）':'最穩定區域']])})})();
+</script>
+</section>
+<section class="ch" id="qz" style="--ac:#374151">
+<div class="chh"><small>QUIZ</small><h2>互動測驗 <span style="font-weight:400;font-size:18px">Test Your Understanding</span></h2><p>每章 8 題選擇題，點選答案立即看到解析。可用計算機。取 g = 10 m/s²，c = 3×10⁸ m/s。</p></div>
+<div id="quiz"></div>
+<style>
+.qtabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.qtabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px}.qtabs button.on{background:#374151;color:#fff}
+.qq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.qq h6{margin:0 0 8px;font-size:15.5px}
+.qo{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;cursor:pointer;font-size:14.5px}.qo:hover{background:#eef2ff}
+.qo.ok{background:#dcfce7;border-color:#16a34a}.qo.bad{background:#fee2e2;border-color:#dc2626}.qx{margin-top:8px;font-size:14px;background:#fff8dc;border-left:4px solid #f5b800;padding:6px 10px;border-radius:6px;display:none}
+.qs{position:sticky;top:50px;z-index:5;background:#374151;color:#fff;border-radius:10px;padding:8px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}.qs button{background:#fff;color:#374151;border:0;border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+<script>
+const QZ={
+1:['力與運動',[
+['物體以等速度沿直線運動，合力為？',['零','沿運動方向','恆定且不為零','與運動方向相反'],0,'牛頓第一定律：速度不變 → 合力為零。'],
+['2 kg 物體受 6 N 合力，加速度是？',['0.33 m/s²','3 m/s²','12 m/s²','8 m/s²'],1,'a = F/m = 6/2 = 3 m/s²。'],
+['汽車 5 s 內由 0 加速到 20 m/s，平均加速度？',['100 m/s²','25 m/s²','4 m/s²','0.25 m/s²'],2,'a = Δv/Δt = 20/5 = 4 m/s²。'],
+['10 N 的力沿力的方向推動箱子 3 m，所做的功？',['3.3 J','13 J','30 J','300 J'],2,'W = Fd = 10×3 = 30 J。'],
+['等速圓周運動的加速度方向？',['沿速度方向','背離圓心','指向圓心','沒有加速度'],2,'速度方向不斷改變，所以有指向圓心的向心加速度。'],
+['兩物體距離變成 2 倍，萬有引力變為？',['2 倍','½','¼','⅛'],2,'F ∝ 1/r²，所以 (½)² = ¼。'],
+['作用力與反作用力一定？',['作用在同一物體','作用在不同物體','在同一物體上互相抵消','大小不同'],1,'兩力大小相等、方向相反，但作用在不同物體上，所以不會抵消。'],
+['10 kg 箱子在 μ = 0.3 的水平面上滑動，摩擦力為？',['3 N','30 N','100 N','300 N'],1,'f = μmg = 0.3×10×10 = 30 N。']]],
+2:['熱學',[
+['0 °C 等於多少 K？',['0 K','100 K','273.15 K','373.15 K'],2,'K = °C + 273.15。'],
+['依第二定律，熱量自發地流向？',['冷處到熱處','熱處到冷處','兩個方向一樣','只在真空中流動'],1,'熱總是自發地由高溫流向低溫。'],
+['哪一種熱傳遞方式可以穿過真空？',['傳導','對流','輻射','都不行'],2,'傳導與對流需要物質；輻射（電磁波）不需要。'],
+['2 kg 的水升溫 5 °C 需要多少熱？（c = 4200 J/kg·K）',['2100 J','8400 J','42,000 J','420,000 J'],2,'Q = mcΔT = 2×4200×5 = 42,000 J。'],
+['卡諾熱機在 600 K 與 300 K 之間工作，最大效率？',['25%','50%','75%','100%'],1,'η = 1 − 300/600 = 0.5。'],
+['理想氣體等溫壓縮到一半體積，壓力？',['減半','不變','變 2 倍','變 4 倍'],2,'等溫時 pV 為定值，V 減半 → p 變 2 倍。'],
+['氣體吸熱 100 J 並對外做功 40 J，內能變化？',['+140 J','+60 J','−60 J','−140 J'],1,'ΔU = Q − W = 100 − 40 = 60 J。'],
+['100 m 鋼梁（α = 12×10⁻⁶/K）升溫 30 K，伸長約？',['3.6 mm','3.6 cm','36 cm','3.6 m'],1,'ΔL = αLΔT = 12×10⁻⁶×100×30 = 0.036 m = 3.6 cm。']]],
+3:['電與磁',[
+['兩點電荷距離加倍，庫侖力變為？',['½','¼','2 倍','不變'],1,'F ∝ 1/r²。'],
+['電場線的方向？',['指向正電荷','從正電荷出發','沿磁力線','繞圈'],1,'電場線從正電荷出發、終止於負電荷。'],
+['12 V 電池接 4 Ω 電阻，電流？',['48 A','8 A','3 A','0.33 A'],2,'I = V/R = 12/4 = 3 A。'],
+['6 Ω 與 3 Ω 並聯，等效電阻？',['9 Ω','4.5 Ω','2 Ω','18 Ω'],2,'1/R = 1/6 + 1/3 = 1/2 → R = 2 Ω。'],
+['磁場對運動電荷的力方向？',['平行速度','垂直速度','為零','與速度相反'],1,'F = qv×B ⊥ v，所以不做功，只使粒子轉彎。'],
+['線圈中何時產生感應電動勢？',['穿過的磁通量改變時','放在穩定磁場時','被加熱時','帶電時'],0,'法拉第電磁感應：磁通量變化。'],
+['2 μF 電容充電到 10 V，儲存的能量？',['10 μJ','50 μJ','100 μJ','200 μJ'],2,'U = ½CV² = ½×2×10⁻⁶×100 = 100 μJ。'],
+['哪種材料移除外加磁場後仍保有磁性（磁滯）？',['銅','玻璃','抗磁材料','鐵磁材料（如硬鋼）'],3,'鐵磁材料有磁滯，可製成永久磁鐵。']]],
+4:['波與光學',[
+['聲速 340 m/s，170 Hz 的聲音波長？',['0.5 m','2 m','20 m','57,800 m'],1,'λ = v/f = 340/170 = 2 m。'],
+['兩波何時產生相長干涉？',['路程差為半波長的奇數倍','路程差為整數個波長','只有路程差為零時','任何時候'],1,'路程差 = nλ，波峰遇波峰。'],
+['水（n = 1.33）射向空氣的臨界角約？',['30°','41°','49°','90°'],2,'sinθc = 1/1.33 → θc ≈ 48.8°。'],
+['700 Hz 聲源以 20 m/s 接近你（聲速 340 m/s），聽到約？',['660 Hz','700 Hz','743 Hz','800 Hz'],2,'f′ = 700×340/320 ≈ 743 Hz。'],
+['物體在焦距 10 cm 的凸透鏡前 30 cm，像距？',['7.5 cm','15 cm','30 cm','−15 cm'],1,'1/i = 1/10 − 1/30 → i = 15 cm。'],
+['可見光中波長最長的是？',['紫','綠','黃','紅'],3,'紅光約 700 nm，紫光約 400 nm。'],
+['物體溫度升高，黑體輻射峰值波長？',['變長','變短','不變','消失'],1,'維恩定律：溫度越高，峰值波長越短。'],
+['天空是藍色的原因？',['水反射','瑞利散射 ∝ 1/λ⁴','臭氧吸收紅光','色散'],1,'短波長的藍光被空氣分子散射得更多。']]],
+5:['量子物理',[
+['頻率 f 的一個光子能量？',['hf','h/f','f/h','hf²'],0,'E = hf。'],
+['低於截止頻率的光照在金屬上？',['夠亮就能打出電子','不論多亮都不會有電子','電子變慢','之後才會有電子'],1,'每個光子能量必須超過功函數；強度只改變光子數量。'],
+['德布羅意波長 λ = ？',['hp','h/p','p/h','hp²'],1,'λ = h/p。'],
+['質子與電子速度相同，質子的德布羅意波長約為電子的？',['1836 倍','1/1836','相同','1/2'],1,'p = mv，λ ∝ 1/m。'],
+['海森堡不確定性原理？',['ΔxΔp ≥ ħ/2','Δx = Δp','能量永遠確定','粒子沒有位置'],0,'位置與動量不能同時精確測定。'],
+['氫原子 n = 2 能階能量？（E_n = −13.6/n² eV）',['−13.6 eV','−6.8 eV','−3.4 eV','−1.5 eV'],2,'−13.6/4 = −3.4 eV。'],
+['一次發射一個電子通過雙縫，累積很多後螢幕上？',['兩條亮帶','一條亮帶','干涉條紋','均勻亮光'],2,'每個電子一個點，累積起來仍形成干涉條紋（波粒二象性）。'],
+['10,000 個 z↑ 粒子依序通過 SG-x(→)、SG-z(↓)、SG-x(→)，最後剩？',['5000','2500','1250','625'],2,'每次換軸測量機率 ½：10000 → 5000 → 2500 → 1250。']]],
+6:['原子、核與粒子',[
+['原子約為原子核的幾倍大？',['10 倍','1000 倍','100,000 倍','100 億倍'],2,'0.1 nm 對 10⁻¹⁵ m ≈ 10⁵。'],
+['拉塞福實驗中大多數 α 粒子直接穿過，說明原子？',['是均勻的正電布丁','大部分是空的','是實心球','只有中子'],1,'只有極少數偏轉 → 緻密的小原子核，其餘幾乎是空的。'],
+['同位素有相同的？',['中子數','質子數','核子數','半衰期'],1,'同位素 Z 相同、中子數不同。'],
+['經過三個半衰期，剩下多少？',['1/3','1/6','1/8','1/9'],2,'(1/2)³ = 1/8。'],
+['穿透力最強的輻射？',['α','β','γ','一樣'],2,'α 一張紙就擋住，β 用薄鋁，γ 要厚鉛或混凝土。'],
+['最適合核融合反應爐的反應？',['H + H → He','D + T → ⁴He + n','U + n → Kr + Ba + 2n','e⁻ + e⁺ → 2γ'],1,'D–T 釋放 17.59 MeV，最容易點燃。'],
+['中子由哪些夸克組成？',['uud','udd','uuu','ddd'],1,'電荷 +2/3 −1/3 −1/3 = 0；質子是 uud。'],
+['化石剩下 25% 的碳-14（T½ = 5730 年），年齡？',['5730 年','11,460 年','17,190 年','22,920 年'],1,'25% = (½)² → 2 個半衰期 = 11,460 年。']]]
+};
+(()=>{const root=document.getElementById('quiz');let cur=1,score={},tot=0;Object.values(QZ).forEach(c=>tot+=c[1].length);
+ function render(){const done=Object.values(score).filter(v=>v!==undefined).length,right=Object.values(score).filter(v=>v===true).length;
+  root.innerHTML=`<div class="qs"><span>得分：${right} / ${tot}（已作答 ${done}）</span><button id="qre">重新開始</button></div><div class="qtabs">${Object.entries(QZ).map(([k,v])=>`<button data-k="${k}" class="${k==cur?'on':''}">${k} ${v[0]}</button>`).join('')}</div><div id="ql"></div>`;
+  root.querySelectorAll('.qtabs button').forEach(b=>b.onclick=()=>{cur=+b.dataset.k;render()});root.querySelector('#qre').onclick=()=>{score={};render()};
+  const ql=root.querySelector('#ql');QZ[cur][1].forEach((q,i)=>{const id=cur+'.'+i,d=document.createElement('div');d.className='qq';
+   d.innerHTML=`<h6>${cur}.${i+1}　${q[0]}</h6>`+q[1].map((o,j)=>`<button class="qo" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')+`<div class="qx">${q[3]}</div>`;
+   const opts=d.querySelectorAll('.qo'),ex=d.querySelector('.qx');
+   const reveal=(j)=>{opts.forEach((o,k)=>{o.disabled=true;if(k===q[2])o.classList.add('ok');else if(k===j)o.classList.add('bad')});ex.style.display='block';ex.innerHTML=(j===q[2]?'✅ 正確。':'❌ 正確答案是 '+'ABCD'[q[2]]+'。')+q[3]};
+   opts.forEach(o=>o.onclick=()=>{if(score[id]!==undefined)return;const j=+o.dataset.j;score[id]=(j===q[2]);reveal(j);const done=Object.values(score).length,right=Object.values(score).filter(v=>v).length;root.querySelector('.qs span').textContent=`得分：${right} / ${tot}（已作答 ${done}）`});
+   if(score[id]!==undefined){reveal(score[id]?q[2]:-1)}ql.appendChild(d)})}
+ render()})();
+</script>
+</section>
+</main>
+<footer>依據課堂講義整理 · 所有模擬皆為教學用簡化模型</footer>
+</body></html>
