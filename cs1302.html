@@ -7,46 +7,191 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <!-- CodeMirror 5 IDE Editor (Syntax Highlighting, Ctrl+Z/Y, Auto-Close Brackets, Ctrl+/) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --card-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background-color: #f4f6f9;
+      font-size: 13px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 55%, #eef2ff 100%);
+      background-attachment: fixed;
       color: #1e293b;
     }
-    code, pre, textarea.code-input, .line-numbers {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    code, pre, textarea.code-input, .line-numbers, .CodeMirror {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    }
+    .studio-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      border-radius: 0.95rem;
+      box-shadow: var(--card-shadow);
+    }
+    .coderunner-example-table,
+    .coderunner-result-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.65rem;
+      overflow: hidden;
     }
     .coderunner-example-table th,
     .coderunner-example-table td,
     .coderunner-result-table th,
     .coderunner-result-table td {
-      border: 1px solid #cbd5e1;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
       padding: 0.5rem 0.75rem;
       vertical-align: top;
       text-align: left;
+    }
+    .coderunner-example-table tr:last-child td,
+    .coderunner-result-table tr:last-child td {
+      border-bottom: none;
+    }
+    .coderunner-example-table th:last-child,
+    .coderunner-example-table td:last-child,
+    .coderunner-result-table th:last-child,
+    .coderunner-result-table td:last-child {
+      border-right: none;
     }
     .coderunner-example-table th,
     .coderunner-result-table th {
       background: #f8fafc;
       font-weight: 600;
-      font-size: 0.8125rem;
-      color: #334155;
+      font-size: 0.78rem;
+      color: #475569;
     }
-    .editor-wrapper {
-      display: flex;
+
+    /* IDE Editor Container */
+    .editor-shell {
       border: 1px solid #cbd5e1;
-      border-radius: 0.5rem;
+      border-radius: 0.75rem;
       overflow: hidden;
       background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .editor-wrapper:focus-within {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    .editor-shell:focus-within {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
     }
-    body { font-size: 13px; }
+    .editor-shell.dark-shell {
+      border-color: #334155;
+      background: #0f172a;
+    }
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.4rem 0.65rem;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .editor-shell.dark-shell .editor-toolbar {
+      background: #1e293b;
+      border-bottom-color: #334155;
+    }
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem 0.5rem;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 0.375rem;
+      color: #475569;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.12s ease;
+    }
+    .tb-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .editor-shell.dark-shell .tb-btn {
+      color: #cbd5e1;
+    }
+    .editor-shell.dark-shell .tb-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    /* CodeMirror Custom Light & Dark Themes */
+    .CodeMirror {
+      height: auto;
+      min-height: 225px;
+      max-height: 460px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .CodeMirror-scroll { min-height: 225px; }
+    .CodeMirror-gutters {
+      background: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+    }
+    .CodeMirror-linenumber { color: #94a3b8; padding: 0 8px 0 6px; }
+    .CodeMirror-activeline-background { background: #f1f5f9 !important; }
+    .cm-s-default .cm-keyword { color: #4f46e5; font-weight: 600; }
+    .cm-s-default .cm-def { color: #0284c7; font-weight: 600; }
+    .cm-s-default .cm-builtin { color: #7c3aed; }
+    .cm-s-default .cm-string, .cm-s-default .cm-string-2 { color: #059669; }
+    .cm-s-default .cm-number { color: #d97706; }
+    .cm-s-default .cm-comment { color: #94a3b8; font-style: italic; }
+    .cm-s-default .cm-meta { color: #e11d48; font-weight: 600; }
+    .cm-s-default .cm-operator { color: #334155; }
+    .CodeMirror-matchingbracket {
+      background: #dbeafe;
+      color: #1d4ed8 !important;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+
+    /* Dark IDE Theme */
+    .editor-shell.dark-shell .CodeMirror {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .editor-shell.dark-shell .CodeMirror-gutters {
+      background: #0b1120;
+      border-right: 1px solid #1e293b;
+    }
+    .editor-shell.dark-shell .CodeMirror-linenumber { color: #64748b; }
+    .editor-shell.dark-shell .CodeMirror-cursor { border-left: 2px solid #38bdf8; }
+    .editor-shell.dark-shell .CodeMirror-activeline-background { background: rgba(51, 65, 85, 0.45) !important; }
+    .editor-shell.dark-shell .CodeMirror-selected { background: rgba(56, 189, 248, 0.22) !important; }
+    .editor-shell.dark-shell .cm-keyword { color: #c084fc; font-weight: 600; }
+    .editor-shell.dark-shell .cm-def { color: #38bdf8; font-weight: 600; }
+    .editor-shell.dark-shell .cm-builtin { color: #818cf8; }
+    .editor-shell.dark-shell .cm-string, .editor-shell.dark-shell .cm-string-2 { color: #34d399; }
+    .editor-shell.dark-shell .cm-number { color: #fbbf24; }
+    .editor-shell.dark-shell .cm-comment { color: #64748b; font-style: italic; }
+    .editor-shell.dark-shell .cm-meta { color: #fb7185; font-weight: 600; }
+    .editor-shell.dark-shell .cm-operator { color: #94a3b8; }
+    .editor-shell.dark-shell .CodeMirror-matchingbracket {
+      background: rgba(56, 189, 248, 0.25);
+      color: #7dd3fc !important;
+    }
+
+    /* Fallback textarea styling (if CodeMirror CDN unavailable) */
+    .editor-wrapper {
+      display: flex;
+      background: #ffffff;
+    }
     .line-numbers {
       background: #f8fafc;
       color: #94a3b8;
@@ -54,8 +199,8 @@
       padding: 0.6rem 0.55rem;
       text-align: right;
       user-select: none;
-      font-size: 0.78rem;
-      line-height: 1.32rem;
+      font-size: 0.8rem;
+      line-height: 1.45rem;
       min-width: 2.5rem;
       white-space: pre;
       overflow: hidden;
@@ -66,96 +211,73 @@
       outline: none;
       resize: vertical;
       padding: 0.6rem 0.7rem;
-      font-size: 0.78rem;
-      line-height: 1.32rem;
+      font-size: 0.8rem;
+      line-height: 1.45rem;
       tab-size: 4;
       white-space: pre;
       overflow-x: auto;
-      min-height: 215px;
+      min-height: 225px;
       color: #0f172a;
       background: #ffffff;
     }
+
     .opt-code-line {
       display: flex;
       align-items: flex-start;
-      font-size: 0.75rem;
-      line-height: 1.35rem;
+      font-size: 0.76rem;
+      line-height: 1.38rem;
       padding: 0 0.5rem;
       border-left: 3px solid transparent;
     }
-    .opt-line-next {
-      background: #fef2f2;
-      border-left-color: #ef4444;
-    }
-    .opt-line-prev {
-      background: #f0fdf4;
-      border-left-color: #22c55e;
-    }
-    .opt-line-err {
-      background: #fee2e2;
-      border-left-color: #dc2626;
-    }
-    .pass-banner {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      color: #166534;
-    }
-    .fail-banner {
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      color: #991b1b;
-    }
-    .warn-banner {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #92400e;
-    }
-    .scrollbar-thin::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .scrollbar-thin::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 999px;
-    }
+    .opt-line-next { background: #fef2f2; border-left-color: #ef4444; }
+    .opt-line-prev { background: #f0fdf4; border-left-color: #22c55e; }
+    .opt-line-err  { background: #fee2e2; border-left-color: #dc2626; }
+
+    .pass-banner { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .fail-banner { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .warn-banner { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <!-- Top Navigation Bar (Glassmorphism Studio Header) -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
           <i data-lucide="terminal" class="w-4 h-4"></i>
         </div>
         <div class="truncate">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Python Final 實戰練題室</h1>
-          <p class="text-[11px] text-slate-500 hidden md:block">50 題全英文分級題庫 · Mock Exam 題庫抽卷 · OPT Mentor 除錯</p>
+          <h1 class="text-sm sm:text-[15px] font-extrabold text-slate-900 tracking-tight truncate">CS1302 Python Final Studio</h1>
+          <p class="text-[11px] text-slate-500 hidden md:block">50 題全英文分級題庫 · Mock Exam 模擬考 · 防卡死沙盒 · OPT Mentor</p>
         </div>
       </div>
 
       <!-- Main Mode Switcher -->
-      <nav class="flex items-center bg-slate-100 p-1 rounded-lg shrink-0" aria-label="主要功能切換">
-        <button id="nav-lab-btn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition bg-white text-blue-700 shadow-sm flex items-center gap-1.5">
-          <i data-lucide="code-2" class="w-4 h-4"></i>
+      <nav class="flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 shrink-0" aria-label="主要功能切換">
+        <button id="nav-lab-btn" type="button" class="px-3 py-1.5 text-xs sm:text-[13px] font-semibold rounded-lg transition bg-white text-indigo-700 shadow-sm flex items-center gap-1.5">
+          <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
           <span>Coding 練習</span>
         </button>
-        <button id="nav-exam-btn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
-          <i data-lucide="file-check-2" class="w-4 h-4"></i>
+        <button id="nav-exam-btn" type="button" class="px-3 py-1.5 text-xs sm:text-[13px] font-semibold rounded-lg transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
           <span>Mock Exam</span>
         </button>
-        <button id="nav-guide-btn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
+        <button id="nav-guide-btn" type="button" class="px-3 py-1.5 text-xs sm:text-[13px] font-semibold rounded-lg transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
           <span>函數用途速查</span>
         </button>
       </nav>
 
-      <!-- Score + Pyodide Engine Status -->
+      <!-- Score + Pyodide Worker Status -->
       <div class="flex items-center gap-2 shrink-0">
-        <div id="score-pill" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
+        <div id="score-pill" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200/70 text-xs font-semibold text-indigo-800">
           <i data-lucide="award" class="w-3.5 h-3.5 text-amber-500"></i>
-          <span id="total-score-text">0.0 / 200.0</span>
+          <span id="total-score-text">0.0 / 420.0</span>
         </div>
         <div id="py-status" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-medium">
           <span id="py-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
@@ -172,64 +294,65 @@
   <main id="view-lab" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 space-y-4">
 
     <!-- MOCK EXAM CONTROL BAR (Visible only in Exam Mode) -->
-    <section id="exam-banner" class="hidden bg-white border border-blue-200 rounded-xl shadow-sm overflow-hidden">
-      <div class="bg-blue-50/80 border-b border-blue-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <section id="exam-banner" class="hidden studio-card overflow-hidden border-indigo-200/90">
+      <div class="bg-gradient-to-r from-indigo-50 via-blue-50 to-sky-50 border-b border-indigo-200/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-blue-600 text-white text-[11px] font-bold">CS1302 FINAL MOCK EXAM</span>
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-exam="A" class="exam-set-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 text-white">Mock Exam A (100分)</button>
-            <button type="button" data-exam="B" class="exam-set-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mock Exam B (100分)</button>
-            <button type="button" data-exam="C" class="exam-set-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mock Exam C (100分)</button>
-            <button type="button" data-exam="R" class="exam-set-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-purple-50 border border-purple-300 text-purple-800 hover:bg-purple-100">從 50 題庫隨機抽卷 (100分)</button>
+          <span class="px-2.5 py-0.5 rounded-md bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-[11px] font-bold tracking-wide shadow-sm">FINAL MOCK EXAM</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-exam="A" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm">Mock Exam A (100分)</button>
+            <button type="button" data-exam="B" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mock Exam B (100分)</button>
+            <button type="button" data-exam="C" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mock Exam C (100分)</button>
+            <button type="button" data-exam="R" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 border border-purple-300 text-purple-800 hover:bg-purple-100">從 50 題庫隨機抽卷 (100分)</button>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-mono text-xs font-bold text-slate-800">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-600"></i>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-mono text-xs font-bold text-slate-800 shadow-sm">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-indigo-600"></i>
             <span id="exam-timer-display">120:00</span>
           </div>
-          <button id="btn-exam-timer" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">開始計時</button>
-          <button id="btn-exam-finish" type="button" class="px-3 py-1 rounded-md text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm">交卷並檢討</button>
+          <button id="btn-exam-timer" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">開始計時</button>
+          <button id="btn-exam-finish" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm">交卷並檢討</button>
         </div>
       </div>
 
-      <!-- Exam Quiz Navigation Strip (Moodle Style) -->
+      <!-- Exam Quiz Navigation Strip -->
       <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-white">
         <div id="exam-q-nav" class="flex flex-wrap items-center gap-1.5"></div>
         <div class="text-xs font-semibold text-slate-700">
-          模擬考目前總分：<span id="exam-score-display" class="text-blue-700 font-bold">0.00 / 100.00</span>
+          模擬考目前總分：<span id="exam-score-display" class="text-indigo-700 font-bold">0.00 / 100.00</span>
         </div>
       </div>
 
-      <!-- Attempt Review Summary (Shown after Finish Attempt) -->
-      <div id="exam-review-box" class="hidden border-t border-slate-200 bg-slate-50/80 px-4 py-3.5 space-y-2">
+      <!-- Attempt Review Summary -->
+      <div id="exam-review-box" class="hidden border-t border-slate-200 bg-slate-50/90 px-4 py-3.5 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-sm font-bold text-slate-900 flex items-center gap-2">
             <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-600"></i>
             <span id="exam-review-title">Attempt Review — 模擬考檢討報告</span>
           </div>
-          <button id="btn-exam-restart" type="button" class="px-2.5 py-1 rounded text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">重新作答本卷</button>
+          <button id="btn-exam-restart" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">重新作答本卷</button>
         </div>
         <div id="exam-review-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
         <div id="exam-review-topics" class="flex flex-wrap gap-1.5 text-[11px]"></div>
       </div>
     </section>
-    <div id="lab-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- Left Sidebar: Question List & Topic Filter (Collapsible) -->
-      <aside id="question-sidebar" class="lg:col-span-4 xl:col-span-3 space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-              <i data-lucide="list-checks" class="w-4 h-4 text-blue-600"></i>
+    <div id="lab-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left Sidebar: Question List & Topic/Difficulty Filters -->
+      <aside id="question-sidebar" class="lg:col-span-4 xl:col-span-3 space-y-3.5">
+        <div class="studio-card p-3.5">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-[13px] font-bold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="list-checks" class="w-4 h-4 text-indigo-600"></i>
               <span>題目清單 (50 題)</span>
             </h2>
-            <span id="solved-count-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">0 / 50 完成</span>
+            <span id="solved-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">0 / 50 完成</span>
           </div>
 
           <!-- Topic Filter Pills -->
-          <div id="topic-filters" class="flex flex-wrap gap-1.5 mb-3">
-            <button type="button" data-topic="all" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-blue-600 text-white">全部 (50)</button>
+          <div id="topic-filters" class="flex flex-wrap gap-1 mb-2.5">
+            <button type="button" data-topic="all" class="topic-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white">全部 (50)</button>
             <button type="button" data-topic="Decorator" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Decorator</button>
             <button type="button" data-topic="Generator" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Generator</button>
             <button type="button" data-topic="Object & File" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Object &amp; File</button>
@@ -239,8 +362,8 @@
             <button type="button" data-topic="Math & Loops" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Math &amp; Loops</button>
           </div>
 
-          <!-- Difficulty Filter Pills (低 / 中 / 高) -->
-          <div id="diff-filters" class="flex items-center gap-1.5 mb-3 pt-2 border-t border-slate-100">
+          <!-- Difficulty Filter Pills -->
+          <div id="diff-filters" class="flex items-center gap-1 mb-3 pt-2 border-t border-slate-100 flex-wrap">
             <span class="text-[10.5px] font-semibold text-slate-500 mr-0.5">難度：</span>
             <button type="button" data-diff="all" class="diff-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-800 text-white">全部</button>
             <button type="button" data-diff="低" class="diff-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">低 (18)</button>
@@ -249,56 +372,56 @@
           </div>
 
           <!-- Question Buttons -->
-          <div id="question-list" class="space-y-1.5 max-h-[55vh] lg:max-h-[62vh] overflow-y-auto scrollbar-thin pr-1"></div>
+          <div id="question-list" class="space-y-1.5 max-h-[55vh] lg:max-h-[60vh] overflow-y-auto scrollbar-thin pr-1"></div>
         </div>
 
-        <!-- Exam Rules Mini Card -->
-        <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
-          <div class="font-semibold text-blue-900 flex items-center gap-1.5">
-            <i data-lucide="info" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>DIVE CodeRunner 模擬規則</span>
+        <!-- Exam Rules & Loop Guard Card -->
+        <div class="bg-gradient-to-br from-indigo-50/90 to-blue-50/70 border border-indigo-200/70 rounded-2xl p-3.5 text-[11.5px] text-slate-700 space-y-1.5">
+          <div class="font-bold text-indigo-900 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-indigo-600"></i>
+            <span>防卡死保護 &amp; CodeRunner 規則</span>
           </div>
-          <p><strong>Precheck</strong>：只跑公開範例測資，<strong>不扣罰分</strong>。</p>
-          <p><strong>Check</strong>：跑公開 + <strong>Hidden Tests</strong>，正式計分；失敗每次扣 10% 罰分。</p>
+          <p><strong>防無窮迴圈</strong>：程式在獨立背景執行緒執行，超過 4.5 秒自動中止並重啟引擎，絕不卡死瀏覽器。</p>
+          <p><strong>Precheck</strong> 不扣分；<strong>Check</strong> 含 Hidden Tests，失敗每次扣 10% 罰分。</p>
         </div>
       </aside>
 
-      <!-- Right Main Area: Active Question (CodeRunner Style) -->
+      <!-- Right Main Area: Active Question -->
       <section id="question-main" class="lg:col-span-8 xl:col-span-9 space-y-4">
-        <!-- Question Header Card -->
-        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Question Header & Editor Card -->
+        <div class="studio-card overflow-hidden">
+          <div class="bg-gradient-to-r from-slate-50 to-indigo-50/40 border-b border-slate-200/80 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex items-center gap-2 flex-wrap">
-              <button id="btn-toggle-sidebar" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5" title="隱藏或展開左側題目清單">
+              <button id="btn-toggle-sidebar" type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5 shadow-2xs" title="隱藏或展開左側題目清單">
                 <i data-lucide="panel-left" class="w-3.5 h-3.5 text-slate-600"></i>
                 <span id="sidebar-toggle-text">隱藏題目清單</span>
               </button>
-              <span id="q-number-label" class="text-sm font-bold text-slate-900 ml-1">Question 1</span>
-              <span id="q-topic-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Generator</span>
-              <span id="q-diff-badge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">中等</span>
+              <span id="q-number-label" class="text-sm font-extrabold text-slate-900 ml-1">Question 1</span>
+              <span id="q-topic-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Decorator</span>
+              <span id="q-diff-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">難度：低</span>
             </div>
-            <div class="flex items-center gap-3 text-xs">
+            <div class="flex items-center gap-2.5 text-xs">
               <span id="q-status-text" class="font-medium text-slate-500">尚未作答</span>
               <span class="text-slate-300">|</span>
-              <span id="q-mark-text" class="font-semibold text-slate-700">Mark 0.00 out of 8.00</span>
+              <span id="q-mark-text" class="font-bold text-slate-700">Mark 0.00 out of 8.00</span>
             </div>
           </div>
 
-          <!-- Question Body (100% Authentic English Prompt) -->
+          <!-- Question Body -->
           <div class="p-4 space-y-3.5">
             <div>
-              <h2 id="q-title" class="text-[15px] font-bold text-slate-900 mb-1.5"></h2>
-              <div id="q-prompt" class="text-[13px] text-slate-800 leading-relaxed space-y-1.5"></div>
+              <h2 id="q-title" class="text-[15px] font-bold text-slate-900 mb-1.5 font-mono"></h2>
+              <div id="q-prompt" class="text-[13px] text-slate-700 leading-relaxed space-y-1.5"></div>
             </div>
 
-            <!-- Hint Box (English) -->
-            <div id="q-hint-box" class="bg-amber-50/70 border border-amber-200 rounded-lg px-3.5 py-2.5 text-xs text-amber-900 hidden">
+            <!-- Hint Box -->
+            <div id="q-hint-box" class="bg-amber-50/80 border border-amber-200/90 rounded-xl px-3.5 py-2 text-xs text-amber-900 hidden">
               <span class="font-semibold italic">Hint: </span><span id="q-hint-text"></span>
             </div>
 
             <!-- For Example Table -->
             <div>
-              <h3 class="text-sm font-bold text-slate-800 mb-2">For example:</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1.5">For example:</h3>
               <div class="overflow-x-auto">
                 <table class="coderunner-example-table w-full text-xs">
                   <thead>
@@ -312,67 +435,123 @@
               </div>
             </div>
 
-            <!-- Answer Section -->
-            <div class="pt-2 space-y-2.5">
+            <!-- Answer Section with Full Python IDE Editor -->
+            <div class="pt-1 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-sm">
-                  <span class="font-bold text-slate-900">Answer:</span>
-                  <span class="text-xs text-slate-500 ml-1.5">(penalty regime: 10, 20, ... %)</span>
-                  <span id="penalty-badge" class="ml-2 text-xs font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">目前罰分：0%</span>
+                <div class="text-xs flex items-center flex-wrap gap-1.5">
+                  <span class="font-bold text-slate-900 text-[13px]">Answer:</span>
+                  <span class="text-slate-500">(penalty regime: 10, 20, ... %)</span>
+                  <span id="penalty-badge" class="font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">目前罰分：0%</span>
                 </div>
-                <div class="flex items-center gap-2">
-                  <button id="btn-reset" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 transition flex items-center gap-1">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                    <span>Reset answer</span>
-                  </button>
+                <button id="btn-toggle-compare" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition flex items-center gap-1">
+                  <i data-lucide="columns-2" class="w-3.5 h-3.5"></i>
+                  <span id="compare-toggle-label">展開右側參考答案對照</span>
+                </button>
+              </div>
+
+              <!-- Side-by-Side Container: LEFT = Your Code | RIGHT = Reference Solution -->
+              <div id="code-compare-grid" class="grid grid-cols-1 gap-3 items-stretch">
+                <!-- LEFT: IDE Shell (User's Code Editor) -->
+                <div id="editor-shell" class="editor-shell">
+                <div class="editor-toolbar">
+                  <div class="flex flex-wrap items-center gap-1">
+                    <button id="tb-undo" type="button" class="tb-btn" title="復原 (Ctrl+Z)">
+                      <i data-lucide="undo-2" class="w-3.5 h-3.5"></i><span>復原</span>
+                    </button>
+                    <button id="tb-redo" type="button" class="tb-btn" title="重做 (Ctrl+Y / Ctrl+Shift+Z)">
+                      <i data-lucide="redo-2" class="w-3.5 h-3.5"></i><span>重做</span>
+                    </button>
+                    <span class="w-px h-3.5 bg-slate-300 mx-0.5"></span>
+                    <button id="tb-comment" type="button" class="tb-btn" title="註解／取消註解 (Ctrl+/)">
+                      <i data-lucide="hash" class="w-3.5 h-3.5"></i><span>註解</span>
+                    </button>
+                    <button id="tb-dup" type="button" class="tb-btn" title="複製目前行 (Ctrl+D)">
+                      <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i><span>複製行</span>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button id="tb-theme" type="button" class="tb-btn" title="切換淺色／深色編輯器主題">
+                      <i data-lucide="moon" class="w-3.5 h-3.5"></i><span id="tb-theme-label">深色編輯器</span>
+                    </button>
+                    <button id="btn-reset" type="button" class="tb-btn text-rose-600 hover:text-rose-700" title="重設為初始範本">
+                      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Reset answer</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- CodeMirror mounts on this textarea (fallback line-numbers hidden when CM active) -->
+                <div id="fallback-editor-wrap" class="editor-wrapper">
+                  <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+                  <textarea id="code-editor" class="code-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Python 程式碼編輯器"></textarea>
+                </div>
+                </div>
+
+                <!-- RIGHT: Reference Solution Panel -->
+                <div id="ref-compare-pane" style="display:none" class="border-2 border-emerald-400 rounded-xl overflow-hidden bg-slate-950 text-slate-100 flex-col shadow-md">
+                  <div class="bg-emerald-950/90 border-b border-emerald-800/70 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                      <span class="text-xs font-bold text-emerald-200">參考答案 (Reference Solution)</span>
+                      <span id="ref-diff-badge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">與你的寫法不同</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button id="btn-compare-opt" type="button" class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-purple-600 hover:bg-purple-500 text-white transition">OPT 對照步驟</button>
+                      <button id="btn-ref-close" type="button" class="px-1.5 py-0.5 rounded text-[10.5px] text-slate-300 hover:text-white hover:bg-white/10 transition">收起</button>
+                    </div>
+                  </div>
+                  <div id="ref-compare-code" class="p-3 text-[12px] font-mono leading-relaxed overflow-x-auto overflow-y-auto max-h-[340px] scrollbar-thin flex-1"></div>
+                  <div class="bg-slate-900/90 border-t border-slate-800 px-3 py-1.5 text-[10.5px] text-slate-400 flex items-center justify-between">
+                    <span>左側為你的程式碼，右側為參考答案</span>
+                    <button id="btn-ref-load" type="button" class="text-emerald-400 hover:text-emerald-300 font-semibold underline">載入到左側編輯器</button>
+                  </div>
                 </div>
               </div>
 
-              <!-- Code Editor with Line Numbers -->
-              <div class="editor-wrapper">
-                <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
-                <textarea id="code-editor" class="code-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Python 程式碼編輯器"></textarea>
-              </div>
-
-              <!-- Action Buttons: Precheck, Check, Prev/Next -->
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <button id="btn-precheck" type="button" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 transition flex items-center gap-1.5 disabled:opacity-50">
-                    <i data-lucide="play" class="w-4 h-4 text-blue-600"></i>
+              <!-- Action Buttons: Precheck, Check, OPT Mentor, Stop, Prev/Next -->
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btn-precheck" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 transition flex items-center gap-1.5 shadow-2xs disabled:opacity-50">
+                    <i data-lucide="play" class="w-3.5 h-3.5 text-indigo-600"></i>
                     <span>Precheck</span>
-                    <span class="text-[11px] font-normal text-slate-500">(不扣分)</span>
+                    <span class="text-[10.5px] font-normal text-slate-500">(不扣分)</span>
                   </button>
-                  <button id="btn-check" type="button" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm flex items-center gap-1.5 disabled:opacity-50">
+                  <button id="btn-check" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white hover:from-indigo-700 hover:to-blue-700 transition shadow-sm flex items-center gap-1.5 disabled:opacity-50">
                     <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                     <span>Check (含 Hidden Tests)</span>
                   </button>
-                  <button id="btn-visualize" type="button" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-purple-50 text-purple-800 border border-purple-300 hover:bg-purple-100 transition flex items-center gap-1.5 disabled:opacity-50">
+                  <button id="btn-visualize" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 transition flex items-center gap-1.5 disabled:opacity-50">
                     <i data-lucide="bug" class="w-3.5 h-3.5 text-purple-600"></i>
                     <span>OPT Mentor 逐步除錯</span>
                   </button>
+                  <button id="btn-stop" type="button" class="hidden px-3.5 py-2 text-xs font-bold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition shadow-sm flex items-center gap-1.5 animate-pulse">
+                    <i data-lucide="square" class="w-3 h-3 fill-current"></i>
+                    <span>停止執行</span>
+                  </button>
                 </div>
 
-                <div class="flex items-center gap-2">
-                  <button id="btn-prev" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition disabled:opacity-40">上一題</button>
-                  <button id="btn-next" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition disabled:opacity-40">下一題</button>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-prev" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition disabled:opacity-40">上一題</button>
+                  <button id="btn-next" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition disabled:opacity-40">下一題</button>
                 </div>
               </div>
-              <p class="text-[11px] text-slate-400">智慧縮排：輸入冒號 <code>:</code> 按 <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">Enter</kbd> 自動縮排 4 格 · <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">Tab</kbd>/<kbd class="px-1 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">Shift+Tab</kbd> 縮排與反縮排 · <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">Ctrl/Cmd+Enter</kbd> Precheck</p>
+              <p class="text-[11px] text-slate-400">
+                IDE 快捷鍵：<kbd class="px-1 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">Ctrl/Cmd+Z</kbd> 復原 · <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">Ctrl/Cmd+Y</kbd> 重做 · <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">Ctrl/Cmd+/</kbd> 註解 · <kbd class="px-1 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600">Ctrl/Cmd+D</kbd> 複製行 · 自動配對括號與引號 · 冒號自動縮排 4 格
+              </p>
             </div>
           </div>
         </div>
 
         <!-- OPT Mentor Step-by-Step Visualizer Panel -->
-        <div id="opt-panel" class="hidden bg-white border border-purple-200 rounded-xl shadow-sm overflow-hidden">
-          <div class="bg-purple-50/80 border-b border-purple-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div id="opt-panel" class="hidden studio-card overflow-hidden border-purple-200/90">
+          <div class="bg-gradient-to-r from-purple-50 to-indigo-50/70 border-b border-purple-200/70 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <i data-lucide="bug" class="w-4 h-4 text-purple-600"></i>
-              <span class="text-xs font-bold text-purple-900">OPT Mentor — 逐步執行與記憶體追蹤</span>
+              <span class="text-xs font-bold text-purple-950">OPT Mentor — 逐步執行與記憶體追蹤</span>
               <span id="opt-step-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-purple-200 text-purple-700">Step 0 of 0</span>
             </div>
             <div class="flex items-center gap-2">
-              <button id="btn-opt-jump-err" type="button" class="hidden px-2.5 py-1 text-[11px] font-semibold rounded-md bg-red-600 text-white hover:bg-red-700 transition">跳到出錯步驟</button>
-              <button id="btn-opt-close" type="button" class="px-2 py-1 text-[11px] font-medium rounded-md border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 transition">關閉</button>
+              <button id="btn-opt-jump-err" type="button" class="hidden px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition">跳到出錯步驟</button>
+              <button id="btn-opt-close" type="button" class="px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 transition">關閉</button>
             </div>
           </div>
 
@@ -383,58 +562,125 @@
                 <label for="opt-test-input" class="block text-[11px] font-semibold text-slate-600 mb-1">追蹤用的測試程式碼（預設為本題公開範例，可自行修改測任意輸入）：</label>
                 <textarea id="opt-test-input" rows="2" spellcheck="false" class="w-full font-mono text-[11.5px] p-2 border border-slate-300 rounded-lg focus:outline-none focus:border-purple-500 bg-slate-50"></textarea>
               </div>
-              <button id="btn-opt-rerun" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg bg-purple-600 text-white hover:bg-purple-700 transition shrink-0">重新追蹤</button>
+              <button id="btn-opt-rerun" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg bg-purple-600 text-white hover:bg-purple-700 transition shrink-0 shadow-sm">重新追蹤</button>
             </div>
 
-            <!-- Error Banner if syntax or runtime error -->
+            <!-- Error Banner -->
             <div id="opt-error-banner" class="hidden rounded-lg px-3 py-2 text-xs font-semibold fail-banner"></div>
 
-            <!-- Controls: Slider + First/Prev/Next/Last -->
-            <div id="opt-controls" class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-2">
-              <div class="flex items-center gap-3">
-                <input id="opt-slider" type="range" min="0" max="0" value="0" class="flex-1 accent-purple-600 cursor-pointer" />
-                <span id="opt-step-label" class="text-[11px] font-mono font-semibold text-slate-700 whitespace-nowrap">Step 0 / 0</span>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                  <button id="opt-first" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">&lt;&lt; First</button>
-                  <button id="opt-prev" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">&lt; Prev</button>
-                  <button id="opt-next" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">Next &gt;</button>
-                  <button id="opt-last" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">Last &gt;&gt;</button>
-                </div>
-                <div class="flex items-center gap-3 text-[11px] text-slate-600">
-                  <span class="flex items-center gap-1"><span class="text-emerald-600 font-bold">→</span>剛執行完 (line executed)</span>
-                  <span class="flex items-center gap-1"><span class="text-red-600 font-bold">→</span>即將執行 (next line)</span>
-                </div>
-              </div>
+            <!-- Match/Diff Status Bar -->
+            <div id="opt-diff-bar" class="hidden rounded-lg px-3 py-1.5 text-[11.5px] font-medium flex flex-wrap items-center justify-between gap-2 bg-indigo-50/80 border border-indigo-200 text-indigo-900">
+              <span id="opt-diff-bar-text">偵測到你的程式碼與參考答案不同，已在右側並排展示「參考答案的 OPT Mentor 執行步驟」方便對照。</span>
+              <button id="btn-opt-toggle-ref" type="button" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 underline">隱藏右側參考對照</button>
             </div>
 
-            <!-- Two-column OPT Mentor layout: LEFT = Code Trace | RIGHT = Frames, Objects & Output -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
-              <!-- LEFT: Traced Source Code -->
-              <div class="md:col-span-6 border border-slate-200 rounded-lg overflow-hidden bg-white">
-                <div class="bg-slate-100 border-b border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 flex items-center justify-between">
-                  <span>程式碼執行位置</span>
-                  <span id="opt-event-pill" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">line</span>
+            <!-- Dual OPT Mentor Wrapper: Single column if identical, Side-by-Side (12-col) if different -->
+            <div id="opt-dual-grid" class="grid grid-cols-1 gap-3.5 items-start">
+
+              <!-- PANE 1: YOUR CODE OPT MENTOR -->
+              <div id="opt-user-pane" class="space-y-2.5 border border-purple-200/80 rounded-xl p-3 bg-purple-50/20">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-purple-900 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+                    <span>你的程式碼 — 執行步驟</span>
+                  </span>
+                  <span id="opt-step-label" class="text-[11px] font-mono font-semibold text-slate-700">Step 0 / 0</span>
                 </div>
-                <div id="opt-code-view" class="py-1.5 max-h-80 overflow-y-auto scrollbar-thin font-mono"></div>
+
+                <!-- Controls -->
+                <div id="opt-controls" class="bg-white border border-slate-200 rounded-lg p-2 space-y-1.5">
+                  <input id="opt-slider" type="range" min="0" max="0" value="0" class="w-full accent-purple-600 cursor-pointer" />
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1">
+                      <button id="opt-first" type="button" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">&lt;&lt;</button>
+                      <button id="opt-prev" type="button" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">&lt; Prev</button>
+                      <button id="opt-next" type="button" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">Next &gt;</button>
+                      <button id="opt-last" type="button" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">&gt;&gt;</button>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-[10.5px] text-slate-500">
+                      <span class="flex items-center gap-0.5"><span class="text-emerald-600 font-bold">→</span>剛執行</span>
+                      <span class="flex items-center gap-0.5"><span class="text-red-600 font-bold">→</span>即將執行</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LEFT = Code Trace | RIGHT = Frames, Objects & Output -->
+                <div id="opt-user-inner" class="grid grid-cols-1 xl:grid-cols-12 gap-2 items-start">
+                  <div class="xl:col-span-6 border border-slate-200 rounded-lg overflow-hidden bg-white">
+                    <div class="bg-slate-100 border-b border-slate-200 px-2.5 py-1 text-[11px] font-bold text-slate-700 flex items-center justify-between">
+                      <span>程式碼執行位置</span>
+                      <span id="opt-event-pill" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">line</span>
+                    </div>
+                    <div id="opt-code-view" class="py-1 max-h-72 overflow-y-auto scrollbar-thin font-mono"></div>
+                  </div>
+                  <div class="xl:col-span-6 space-y-2">
+                    <div class="grid grid-cols-2 gap-2">
+                      <div class="border border-slate-200 rounded-lg overflow-hidden bg-white">
+                        <div class="bg-slate-100 border-b border-slate-200 px-2 py-1 text-[10.5px] font-bold text-slate-700">Frames</div>
+                        <div id="opt-frames-view" class="p-2 space-y-1.5 max-h-48 overflow-y-auto scrollbar-thin text-[11px]"></div>
+                      </div>
+                      <div class="border border-slate-200 rounded-lg overflow-hidden bg-white">
+                        <div class="bg-slate-100 border-b border-slate-200 px-2 py-1 text-[10.5px] font-bold text-slate-700">Objects</div>
+                        <div id="opt-objects-view" class="p-2 space-y-1.5 max-h-48 overflow-y-auto scrollbar-thin text-[11px]"></div>
+                      </div>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-900 text-slate-100">
+                      <div class="bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300">Print Output</div>
+                      <pre id="opt-stdout-view" class="p-2 text-[11px] whitespace-pre-wrap max-h-20 overflow-y-auto scrollbar-thin text-emerald-300">(尚無輸出)</pre>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <!-- RIGHT: Frames + Objects + Output -->
-              <div class="md:col-span-6 space-y-2.5">
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="border border-slate-200 rounded-lg overflow-hidden bg-white">
-                    <div class="bg-slate-100 border-b border-slate-200 px-2.5 py-1.5 text-[11px] font-bold text-slate-700">Frames (呼叫堆疊與變數)</div>
-                    <div id="opt-frames-view" class="p-2.5 space-y-2 max-h-56 overflow-y-auto scrollbar-thin text-[11.5px]"></div>
-                  </div>
-                  <div class="border border-slate-200 rounded-lg overflow-hidden bg-white">
-                    <div class="bg-slate-100 border-b border-slate-200 px-2.5 py-1.5 text-[11px] font-bold text-slate-700">Objects (容器與物件)</div>
-                    <div id="opt-objects-view" class="p-2.5 space-y-2 max-h-56 overflow-y-auto scrollbar-thin text-[11.5px]"></div>
+              <!-- PANE 2: REFERENCE SOLUTION OPT MENTOR (Shown side-by-side when user code != reference!) -->
+              <div id="opt-ref-pane" style="display:none" class="space-y-2.5 border-2 border-emerald-400 rounded-xl p-3 bg-emerald-50/30">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>參考答案 — OPT Mentor 執行對照</span>
+                  </span>
+                  <span id="opt-ref-step-label" class="text-[11px] font-mono font-semibold text-emerald-800">Step 0 / 0</span>
+                </div>
+
+                <!-- Reference Controls -->
+                <div class="bg-white border border-emerald-200 rounded-lg p-2 space-y-1.5">
+                  <input id="opt-ref-slider" type="range" min="0" max="0" value="0" class="w-full accent-emerald-600 cursor-pointer" />
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1">
+                      <button id="opt-ref-first" type="button" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">&lt;&lt;</button>
+                      <button id="opt-ref-prev" type="button" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">&lt; Prev</button>
+                      <button id="opt-ref-next" type="button" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">Next &gt;</button>
+                      <button id="opt-ref-last" type="button" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 disabled:opacity-40">&gt;&gt;</button>
+                    </div>
+                    <span class="text-[10.5px] text-emerald-700 font-medium">同組測資下的標準寫法流程</span>
                   </div>
                 </div>
-                <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-900 text-slate-100">
-                  <div class="bg-slate-800 px-2.5 py-1 text-[10px] font-bold text-slate-300">Print Output (截至目前步驟的輸出)</div>
-                  <pre id="opt-stdout-view" class="p-2.5 text-[11.5px] whitespace-pre-wrap max-h-24 overflow-y-auto scrollbar-thin text-emerald-300">(尚無輸出)</pre>
+
+                <!-- Reference Code Trace + Frames/Objects/Output -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-2 items-start">
+                  <div class="xl:col-span-6 border border-emerald-200 rounded-lg overflow-hidden bg-white">
+                    <div class="bg-emerald-50 border-b border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-emerald-900 flex items-center justify-between">
+                      <span>參考答案執行位置</span>
+                      <span id="opt-ref-event-pill" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-emerald-200 text-emerald-700">line</span>
+                    </div>
+                    <div id="opt-ref-code-view" class="py-1 max-h-72 overflow-y-auto scrollbar-thin font-mono"></div>
+                  </div>
+                  <div class="xl:col-span-6 space-y-2">
+                    <div class="grid grid-cols-2 gap-2">
+                      <div class="border border-emerald-200 rounded-lg overflow-hidden bg-white">
+                        <div class="bg-emerald-50 border-b border-emerald-200 px-2 py-1 text-[10.5px] font-bold text-emerald-900">Frames</div>
+                        <div id="opt-ref-frames-view" class="p-2 space-y-1.5 max-h-48 overflow-y-auto scrollbar-thin text-[11px]"></div>
+                      </div>
+                      <div class="border border-emerald-200 rounded-lg overflow-hidden bg-white">
+                        <div class="bg-emerald-50 border-b border-emerald-200 px-2 py-1 text-[10.5px] font-bold text-emerald-900">Objects</div>
+                        <div id="opt-ref-objects-view" class="p-2 space-y-1.5 max-h-48 overflow-y-auto scrollbar-thin text-[11px]"></div>
+                      </div>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-900 text-slate-100">
+                      <div class="bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-300">Reference Print Output</div>
+                      <pre id="opt-ref-stdout-view" class="p-2 text-[11px] whitespace-pre-wrap max-h-20 overflow-y-auto scrollbar-thin text-emerald-300">(尚無輸出)</pre>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -442,19 +688,17 @@
         </div>
 
         <!-- Test Results Panel -->
-        <div id="results-panel" class="hidden bg-white border border-slate-200 rounded-xl shadow-sm p-4 space-y-3.5">
-          <div id="results-banner" class="rounded-lg px-4 py-3 text-sm font-semibold flex flex-wrap items-center justify-between gap-2"></div>
+        <div id="results-panel" class="hidden studio-card p-4 space-y-3.5">
+          <div id="results-banner" class="rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2"></div>
 
-          <!-- Syntax / Runtime Error Box -->
-          <div id="error-box" class="hidden bg-red-50 border border-red-200 rounded-lg p-4 space-y-1.5">
-            <div class="text-sm font-bold text-red-800 flex items-center gap-1.5">
+          <div id="error-box" class="hidden bg-red-50 border border-red-200 rounded-xl p-3.5 space-y-1.5">
+            <div class="text-xs sm:text-sm font-bold text-red-800 flex items-center gap-1.5">
               <i data-lucide="alert-triangle" class="w-4 h-4"></i>
               <span id="error-title">Error(s)</span>
             </div>
             <pre id="error-traceback" class="text-xs text-red-900 whitespace-pre-wrap overflow-x-auto"></pre>
           </div>
 
-          <!-- Public & Hidden Test Results Table -->
           <div id="results-table-wrap" class="overflow-x-auto">
             <table class="coderunner-result-table w-full text-xs">
               <thead>
@@ -469,41 +713,40 @@
             </table>
           </div>
 
-          <!-- Reveal Hidden Tests Button -->
           <div id="hidden-toggle-row" class="hidden flex items-center justify-between pt-1">
             <span class="text-xs text-slate-500">隱藏測資預設只顯示通過狀態與邊界提示，模擬真實考場。</span>
-            <button id="btn-reveal-hidden" type="button" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline">顯示 Hidden Tests 程式碼</button>
+            <button id="btn-reveal-hidden" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">顯示 Hidden Tests 程式碼</button>
           </div>
         </div>
 
-        <!-- Post-Completion Explanation & Reference Solution Panel (Chinese Explanations) -->
-        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <button id="btn-toggle-explain" type="button" class="w-full px-5 py-3.5 bg-slate-50 hover:bg-slate-100 transition flex items-center justify-between text-left">
-            <span class="text-sm font-bold text-slate-800 flex items-center gap-2">
+        <!-- Post-Completion Explanation & Reference Solution Panel -->
+        <div class="studio-card overflow-hidden">
+          <button id="btn-toggle-explain" type="button" class="w-full px-4 py-3 bg-slate-50/80 hover:bg-slate-100/80 transition flex items-center justify-between text-left">
+            <span class="text-[13px] font-bold text-slate-800 flex items-center gap-2">
               <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
               <span id="explain-toggle-label">▸ 展開中文解題思路、參考答案與常見陷阱 (Python 3)</span>
             </span>
-            <span id="explain-badge" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">建議做完再看</span>
+            <span id="explain-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">建議做完再看</span>
           </button>
 
-          <div id="explain-body" class="hidden p-5 border-t border-slate-200 space-y-4">
+          <div id="explain-body" class="hidden p-4 border-t border-slate-200 space-y-3.5">
             <div>
-              <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1.5">核心思路拆解</h4>
-              <ol id="explain-steps" class="list-decimal list-inside text-sm text-slate-700 space-y-1.5 leading-relaxed"></ol>
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 mb-1.5">核心思路拆解</h4>
+              <ol id="explain-steps" class="list-decimal list-inside text-[13px] text-slate-700 space-y-1.5 leading-relaxed"></ol>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700">參考寫法 (Python 3)</h4>
-                <button id="btn-copy-solution" type="button" class="text-xs font-medium text-slate-600 hover:text-blue-700 flex items-center gap-1 px-2 py-1 rounded border border-slate-200 bg-slate-50">
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">參考寫法 (Python 3)</h4>
+                <button id="btn-copy-solution" type="button" class="text-xs font-semibold text-slate-700 hover:text-indigo-700 flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 transition">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                   <span>複製並載入到編輯器</span>
                 </button>
               </div>
-              <pre id="explain-code" class="bg-slate-900 text-slate-100 rounded-lg p-4 text-xs leading-relaxed overflow-x-auto"></pre>
+              <pre id="explain-code" class="bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs leading-relaxed overflow-x-auto"></pre>
             </div>
 
-            <div class="bg-rose-50 border border-rose-200 rounded-lg p-3.5">
+            <div class="bg-rose-50/90 border border-rose-200 rounded-xl p-3.5">
               <h4 class="text-xs font-bold text-rose-800 mb-1 flex items-center gap-1.5">
                 <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
                 <span>考試常見陷阱 &amp; Hidden Test 重點</span>
@@ -516,32 +759,27 @@
     </div>
   </main>
 
-  <!-- VIEW 2: FUNCTION GUIDE (按用途分類 - 40 個常用函數與方法) -->
-  <main id="view-guide" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
-    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+  <!-- VIEW 3: FUNCTION GUIDE -->
+  <main id="view-guide" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 space-y-4">
+    <div class="studio-card p-4 space-y-3.5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-[15px] font-bold text-slate-900">Python 常用函數與方法速查（按用途分類，共 <span id="guide-count-total">40</span> 項）</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">涵蓋 List 增刪改（append / pop / remove / del）、字串（replace / split / strip）、Dict/Set、Generator、Decorator、檔案與數學工具，全部可即時試跑。</p>
+          <h2 class="text-[15px] font-bold text-slate-900">Python 常用函數與方法速查（按用途分類，共 <span id="guide-count-total">56</span> 項）</h2>
+          <p class="text-xs text-slate-500 mt-0.5">涵蓋課本與考綱所有常用方法與語法，點「▶ 試跑範例」即可在獨立防卡死沙盒中即時驗證輸出。</p>
         </div>
         <div class="relative w-full sm:w-72">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="guide-search" type="text" placeholder="搜尋 append、pop、del、replace..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+          <input id="guide-search" type="text" placeholder="搜尋 append、pop、try、enumerate..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 bg-white" />
         </div>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div id="guide-categories" class="flex flex-wrap gap-2"></div>
+      <div id="guide-categories" class="flex flex-wrap gap-1.5"></div>
     </div>
 
-    <!-- Function Cards Grid -->
-    <div id="guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <div id="guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
   </main>
 
   <script>
-    // =========================================================================
-    // 1. 24 ORIGINAL CS1302-STYLE CODING PROBLEMS (ALL ENGLISH PROMPTS, ALL TOPICS)
-    // =========================================================================
     const PROBLEMS = [
       // ==================== DECORATOR (4) ====================
       {
@@ -2713,18 +2951,22 @@
       }
     ];
 
+
     // =========================================================================
     // 3. APPLICATION STATE
     // =========================================================================
-    let pyodide = null;
-    let pyReady = false;
     let activeView = 'lab'; // 'lab' | 'exam' | 'guide'
     let activeTopic = 'all';
     let activeDifficulty = 'all';
     let currentIndex = 0;
     let sidebarHidden = false;
+    let activeGuideCategory = '全部';
+    let guideSearchQuery = '';
+    let editorDarkMode = false;
+    let cmEditor = null;
+    let isExecuting = false;
 
-    // Mock Exam State (12 mixed questions totaling 100 marks, 120 min timer)
+    // Mock Exam State
     const EXAM_PRESETS = {
       A: ['q24', 'q21', 'q16', 'q17', 'q11', 'q6', 'q14', 'q1', 'q19', 'q23', 'q5', 'q2'],
       B: ['q18', 'q20', 'q9', 'q12', 'q15', 'q7', 'q4', 'q22', 'q13', 'q27', 'q29', 'q3'],
@@ -2732,7 +2974,7 @@
     };
     let activeExamKey = 'A';
     let examQuestionIds = [...EXAM_PRESETS.A];
-    let examQMarks = {}; // scaled to exact 100.00 marks
+    let examQMarks = {};
     let examCursor = 0;
     let examSecondsLeft = 120 * 60;
     let examTimerId = null;
@@ -2740,17 +2982,14 @@
     let examFinished = false;
 
     function buildExamMarks(ids) {
-      // CS1302 Final Mock Exam style: 12 questions -> 8*8 + 4*9 = 100 marks (Easy/Med=8, Hard=9)
       const marks = {};
       const weights = [8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9];
       ids.forEach((id, i) => { marks[id] = weights[i] || 8; });
       return marks;
     }
     examQMarks = buildExamMarks(examQuestionIds);
-    let activeGuideCategory = '全部';
-    let guideSearchQuery = '';
 
-    const STORAGE_KEY = 'cs1302_lab_state_v2';
+    const STORAGE_KEY = 'cs1302_lab_state_v3';
     const qState = {};
     PROBLEMS.forEach(p => {
       qState[p.id] = {
@@ -2761,13 +3000,14 @@
         lastRunMode: null,
         lastResult: null,
         revealHidden: false,
-        explainOpen: false
+        explainOpen: false,
+        compareOpen: false
       };
     });
 
     function loadSavedState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cs1302_lab_state_v2');
         if (!raw) return;
         const parsed = JSON.parse(raw);
         PROBLEMS.forEach(p => {
@@ -2775,6 +3015,7 @@
             qState[p.id].code = typeof parsed[p.id].code === 'string' ? parsed[p.id].code : p.starter;
             qState[p.id].failedChecks = Number(parsed[p.id].failedChecks) || 0;
             qState[p.id].passedAll = Boolean(parsed[p.id].passedAll);
+            if (qState[p.id].passedAll) qState[p.id].compareOpen = true;
             qState[p.id].bestMark = Number(parsed[p.id].bestMark) || 0;
           }
         });
@@ -2797,42 +3038,22 @@
     }
 
     // =========================================================================
-    // 4. PYODIDE INITIALIZATION & PYTHON EXECUTION ENGINE
+    // 4. INFINITE-LOOP-PROOF PYODIDE WEB WORKER ENGINE (+ MAIN-THREAD FALLBACK)
     // =========================================================================
-    async function initPyodideEngine() {
-      const dot = document.getElementById('py-status-dot');
-      const txt = document.getElementById('py-status-text');
-      const pill = document.getElementById('py-status');
-      try {
-        pyodide = await loadPyodide({
-          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/'
-        });
-        pyReady = true;
-        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium';
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        txt.textContent = 'Python 3 就緒';
-        updateRunButtonsState();
-      } catch (err) {
-        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-medium';
-        dot.className = 'w-2 h-2 rounded-full bg-red-500';
-        txt.textContent = 'Python 載入失敗';
-        showToast('無法載入 Python 3 執行引擎，請檢查網路連線後重試。', 'error');
-      }
-    }
+    let pyWorker = null;
+    let pyWorkerUrl = null;
+    let pyodideMain = null; // fallback if Blob Worker is blocked
+    let useWorker = true;
+    let pyReady = false;
+    let reqCounter = 0;
+    let activePending = null; // { id, resolve, timer, action }
 
-    async function runPythonTestSuite(userCode, tests) {
-      if (!pyReady || !pyodide) {
-        return { syntaxError: 'Python 3 引擎尚未載入完成，請稍候幾秒再試。', results: [] };
-      }
-      const payload = JSON.stringify({ userCode, tests });
-      pyodide.globals.set('_runner_payload', payload);
-      const runnerPy = `
-import json, io, sys, traceback
+    const PYTHON_RUNNER_CODE = `
+import json, io, sys, time, traceback
 
 data = json.loads(_runner_payload)
 user_code = data['userCode']
 tests = data['tests']
-
 out = {'syntaxError': None, 'results': []}
 
 try:
@@ -2848,9 +3069,19 @@ else:
         sys.stdout = buf
         passed = False
         err_msg = ''
+        _t0 = time.monotonic()
+        _ops = [0]
+        def _guard(frame, event, arg):
+            if event == 'line':
+                _ops[0] += 1
+                if _ops[0] > 300000 or (_ops[0] % 2000 == 0 and time.monotonic() - _t0 > 3.5):
+                    raise TimeoutError('執行超時（可能發生無窮迴圈 Infinite Loop）')
+            return _guard
         try:
+            sys.settrace(_guard)
             exec(compiled_user, ns)
             exec(t['code'], ns)
+            sys.settrace(None)
             got = buf.getvalue()
             if t['mode'] == 'stdout':
                 got_norm = got.rstrip('\\n')
@@ -2860,11 +3091,13 @@ else:
                 passed = True
                 got_norm = '(All assertions passed)'
         except Exception as e:
+            sys.settrace(None)
             got_norm = buf.getvalue().rstrip('\\n')
             tb_lines = traceback.format_exception_only(type(e), e)
             err_msg = ''.join(tb_lines).strip()
             passed = False
         finally:
+            sys.settrace(None)
             sys.stdout = old_stdout
         out['results'].append({
             'passed': passed,
@@ -2874,57 +3107,37 @@ else:
         })
     _runner_result = json.dumps(out)
 `;
-      try {
-        await pyodide.runPythonAsync(runnerPy);
-        const resJson = pyodide.globals.get('_runner_result');
-        return JSON.parse(resJson);
-      } catch (e) {
-        return { syntaxError: String(e), results: [] };
-      }
-    }
 
-    async function runSnippetInSandbox(code) {
-      if (!pyReady || !pyodide) {
-        return { ok: false, output: 'Python 3 引擎載入中，請稍候...' };
-      }
-      pyodide.globals.set('_snippet_code', code);
-      const script = `
-import io, sys, traceback
+    const PYTHON_SNIPPET_CODE = `
+import io, sys, time, traceback
 buf = io.StringIO()
 old = sys.stdout
 sys.stdout = buf
 _snip_ok = True
+_t0 = time.monotonic()
+_ops = [0]
+def _guard(frame, event, arg):
+    if event == 'line':
+        _ops[0] += 1
+        if _ops[0] > 200000 or (_ops[0] % 2000 == 0 and time.monotonic() - _t0 > 3.0):
+            raise TimeoutError('執行超時（可能發生無窮迴圈）')
+    return _guard
 try:
+    sys.settrace(_guard)
     exec(_snippet_code, {})
+    sys.settrace(None)
 except Exception:
+    sys.settrace(None)
     _snip_ok = False
     buf.write(traceback.format_exc())
 finally:
+    sys.settrace(None)
     sys.stdout = old
 _snip_out = buf.getvalue().rstrip('\\n')
 `;
-      await pyodide.runPythonAsync(script);
-      return {
-        ok: Boolean(pyodide.globals.get('_snip_ok')),
-        output: String(pyodide.globals.get('_snip_out') || '(無輸出)')
-      };
-    }
 
-
-    // =========================================================================
-    // 4B. OPT MENTOR STEP-BY-STEP VISUALIZER ENGINE
-    // =========================================================================
-    let optTraceData = null;
-    let optStepIdx = 0;
-
-    async function runOptMentorTrace(userCode, testCode) {
-      if (!pyReady || !pyodide) {
-        return { lines: [], steps: [], syntaxError: 'Python 3 引擎尚未載入完成，請稍候再試。', firstErrorStep: -1 };
-      }
-      const combinedCode = userCode.replace(/\n+$/, '') + '\n\n# --- Test Case ---\n' + testCode.trim() + '\n';
-      pyodide.globals.set('_opt_payload', JSON.stringify({ combined: combinedCode }));
-      const pyTracer = `
-import sys, io, json, types, traceback
+    const PYTHON_OPT_TRACER_CODE = `
+import sys, io, json, types, time, traceback
 
 _p = json.loads(_opt_payload)
 _combined = _p['combined']
@@ -2936,6 +3149,7 @@ _prev_line = None
 _first_err_step = -1
 _hit_exc = False
 _max_steps = 350
+_t0 = time.monotonic()
 
 def _ser(v, objects, seen):
     if isinstance(v, (int, float, bool, type(None))):
@@ -2988,8 +3202,8 @@ def _tracer(frame, event, arg):
     global _prev_line, _first_err_step, _hit_exc
     if frame.f_code.co_filename != '<opt_mentor>':
         return None
-    if len(_steps) >= _max_steps:
-        raise RuntimeError(f'已達步驟上限 ({_max_steps} 步)，可能發生無窮迴圈。')
+    if len(_steps) >= _max_steps or (time.monotonic() - _t0 > 3.5):
+        raise TimeoutError(f'已達步驟上限 ({_max_steps} 步)，程式可能進入無窮迴圈 (Infinite Loop)！')
     if event in ('line', 'return', 'exception'):
         if event == 'return' and _hit_exc:
             return _tracer
@@ -3031,8 +3245,13 @@ else:
     sys.settrace(_tracer)
     try:
         exec(_compiled, {})
-    except Exception:
-        pass
+    except Exception as _top_e:
+        if _first_err_step == -1 and _steps:
+            _last = dict(_steps[-1])
+            _last['event'] = 'exception'
+            _last['error'] = f"{type(_top_e).__name__}: {_top_e}" if str(_top_e) else type(_top_e).__name__
+            _steps.append(_last)
+            _first_err_step = len(_steps) - 1
     finally:
         sys.settrace(None)
         sys.stdout = _old_stdout
@@ -3041,84 +3260,519 @@ else:
 
 _opt_result_json = json.dumps(_opt_result_obj)
 `;
+
+    function setPyStatusUI(state, text) {
+      const dot = document.getElementById('py-status-dot');
+      const txt = document.getElementById('py-status-text');
+      const pill = document.getElementById('py-status');
+      if (state === 'ready') {
+        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      } else if (state === 'running') {
+        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-medium';
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-500 animate-ping';
+      } else if (state === 'error') {
+        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-medium';
+        dot.className = 'w-2 h-2 rounded-full bg-red-500';
+      } else {
+        pill.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-medium';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+      }
+      txt.textContent = text;
+    }
+
+    function setExecutingUI(running) {
+      isExecuting = running;
+      const stopBtn = document.getElementById('btn-stop');
+      if (running) {
+        if (useWorker) stopBtn.classList.remove('hidden');
+        setPyStatusUI('running', 'Python 執行中...');
+      } else {
+        stopBtn.classList.add('hidden');
+        if (pyReady) setPyStatusUI('ready', useWorker ? 'Python 3 就緒 (防卡死)' : 'Python 3 就緒');
+      }
+      updateRunButtonsState();
+    }
+
+    function buildWorkerScript() {
+      return `
+        importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js');
+        let pyodide = null;
+        const RUNNER = ${JSON.stringify(PYTHON_RUNNER_CODE)};
+        const SNIPPET = ${JSON.stringify(PYTHON_SNIPPET_CODE)};
+        const OPT_TRACER = ${JSON.stringify(PYTHON_OPT_TRACER_CODE)};
+
+        (async () => {
+          try {
+            pyodide = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/' });
+            self.postMessage({ type: 'ready' });
+          } catch (err) {
+            self.postMessage({ type: 'init_error', error: String(err) });
+          }
+        })();
+
+        self.onmessage = async (ev) => {
+          const { id, action, payload } = ev.data;
+          if (!pyodide) {
+            self.postMessage({ id, ok: false, error: 'Pyodide not ready' });
+            return;
+          }
+          try {
+            if (action === 'runTests') {
+              pyodide.globals.set('_runner_payload', JSON.stringify(payload));
+              await pyodide.runPythonAsync(RUNNER);
+              self.postMessage({ id, ok: true, data: JSON.parse(pyodide.globals.get('_runner_result')) });
+            } else if (action === 'runOptTrace') {
+              pyodide.globals.set('_opt_payload', JSON.stringify(payload));
+              await pyodide.runPythonAsync(OPT_TRACER);
+              self.postMessage({ id, ok: true, data: JSON.parse(pyodide.globals.get('_opt_result_json')) });
+            } else if (action === 'runSnippet') {
+              pyodide.globals.set('_snippet_code', payload.code);
+              await pyodide.runPythonAsync(SNIPPET);
+              self.postMessage({
+                id,
+                ok: true,
+                data: {
+                  ok: Boolean(pyodide.globals.get('_snip_ok')),
+                  output: String(pyodide.globals.get('_snip_out') || '(無輸出)')
+                }
+              });
+            }
+          } catch (err) {
+            self.postMessage({ id, ok: false, error: String(err) });
+          }
+        };
+      `;
+    }
+
+    function spawnPyWorker() {
+      pyReady = false;
+      setPyStatusUI('loading', '載入 Python 3...');
+      updateRunButtonsState();
+      if (pyWorker) {
+        try { pyWorker.terminate(); } catch (e) {}
+        pyWorker = null;
+      }
       try {
-        await pyodide.runPythonAsync(pyTracer);
-        return JSON.parse(pyodide.globals.get('_opt_result_json'));
+        if (!pyWorkerUrl) {
+          const blob = new Blob([buildWorkerScript()], { type: 'application/javascript' });
+          pyWorkerUrl = URL.createObjectURL(blob);
+        }
+        pyWorker = new Worker(pyWorkerUrl);
+        pyWorker.onmessage = (ev) => {
+          const msg = ev.data;
+          if (msg.type === 'ready') {
+            pyReady = true;
+            setPyStatusUI('ready', 'Python 3 就緒 (防卡死)');
+            updateRunButtonsState();
+            return;
+          }
+          if (msg.type === 'init_error') {
+            fallbackToMainPyodide();
+            return;
+          }
+          if (activePending && msg.id === activePending.id) {
+            const p = activePending;
+            clearTimeout(p.timer);
+            activePending = null;
+            setExecutingUI(false);
+            if (msg.ok) p.resolve(msg.data);
+            else p.resolve(makeErrorResult(p.action, msg.error));
+          }
+        };
+        pyWorker.onerror = () => {
+          if (!pyReady) fallbackToMainPyodide();
+        };
       } catch (e) {
-        return { lines: [], steps: [], syntaxError: String(e), firstErrorStep: -1 };
+        fallbackToMainPyodide();
       }
     }
 
-    function renderOptMentorStep() {
-      const panel = document.getElementById('opt-panel');
-      if (!optTraceData) return;
-      panel.classList.remove('hidden');
+    async function fallbackToMainPyodide() {
+      useWorker = false;
+      if (pyWorker) {
+        try { pyWorker.terminate(); } catch (e) {}
+        pyWorker = null;
+      }
+      try {
+        setPyStatusUI('loading', '載入 Python 3...');
+        pyodideMain = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/' });
+        pyReady = true;
+        setPyStatusUI('ready', 'Python 3 就緒');
+        updateRunButtonsState();
+      } catch (err) {
+        setPyStatusUI('error', 'Python 載入失敗');
+        showToast('無法載入 Python 3 執行引擎，請檢查網路連線後重試。', 'error');
+      }
+    }
 
-      const errBanner = document.getElementById('opt-error-banner');
-      const jumpErrBtn = document.getElementById('btn-opt-jump-err');
-      const slider = document.getElementById('opt-slider');
-      const stepBadge = document.getElementById('opt-step-badge');
-      const stepLabel = document.getElementById('opt-step-label');
-      const codeView = document.getElementById('opt-code-view');
-      const framesView = document.getElementById('opt-frames-view');
-      const objectsView = document.getElementById('opt-objects-view');
-      const stdoutView = document.getElementById('opt-stdout-view');
-      const eventPill = document.getElementById('opt-event-pill');
+    function makeErrorResult(action, msg) {
+      if (action === 'runTests') return { syntaxError: msg, results: [] };
+      if (action === 'runOptTrace') return { lines: [], steps: [], syntaxError: msg, firstErrorStep: -1 };
+      return { ok: false, output: msg };
+    }
 
-      if (optTraceData.syntaxError) {
-        errBanner.classList.remove('hidden');
-        errBanner.textContent = 'SyntaxError / 編譯錯誤：' + optTraceData.syntaxError;
-        jumpErrBtn.classList.add('hidden');
-        stepBadge.textContent = '無法追蹤';
-        stepLabel.textContent = 'Step 0 / 0';
-        codeView.innerHTML = '<div class="p-3 text-xs text-red-700">程式碼有語法錯誤，請先修正再逐步追蹤。</div>';
-        framesView.innerHTML = '';
-        objectsView.innerHTML = '';
-        stdoutView.textContent = '(無輸出)';
+    function abortCurrentExecution(reasonMsg) {
+      if (!activePending) return;
+      const p = activePending;
+      clearTimeout(p.timer);
+      activePending = null;
+      if (pyWorker) {
+        try { pyWorker.terminate(); } catch (e) {}
+        pyWorker = null;
+      }
+      setExecutingUI(false);
+      p.resolve(makeErrorResult(p.action, reasonMsg));
+      showToast('已強制中止無窮迴圈，正在背景自動重啟 Python 引擎...', 'error');
+      spawnPyWorker();
+    }
+
+    function dispatchPythonTask(action, payload, timeoutMs = 4500) {
+      if (!pyReady) {
+        return Promise.resolve(makeErrorResult(action, 'Python 3 引擎尚未載入完成，請稍候幾秒再試。'));
+      }
+      if (useWorker && pyWorker) {
+        return new Promise((resolve) => {
+          const id = ++reqCounter;
+          setExecutingUI(true);
+          const timer = setTimeout(() => {
+            abortCurrentExecution('TimeoutError: 執行超過 4.5 秒已自動中止！請檢查是否寫出無窮迴圈（Infinite Loop，例如 while 條件永遠為 True 或忘記更新變數）。');
+          }, timeoutMs);
+          activePending = { id, resolve, timer, action };
+          pyWorker.postMessage({ id, action, payload });
+        });
+      }
+      // Fallback main-thread execution (still protected by Python sys.settrace guard)
+      return (async () => {
+        setExecutingUI(true);
+        try {
+          if (action === 'runTests') {
+            pyodideMain.globals.set('_runner_payload', JSON.stringify(payload));
+            await pyodideMain.runPythonAsync(PYTHON_RUNNER_CODE);
+            return JSON.parse(pyodideMain.globals.get('_runner_result'));
+          } else if (action === 'runOptTrace') {
+            pyodideMain.globals.set('_opt_payload', JSON.stringify(payload));
+            await pyodideMain.runPythonAsync(PYTHON_OPT_TRACER_CODE);
+            return JSON.parse(pyodideMain.globals.get('_opt_result_json'));
+          } else {
+            pyodideMain.globals.set('_snippet_code', payload.code);
+            await pyodideMain.runPythonAsync(PYTHON_SNIPPET_CODE);
+            return {
+              ok: Boolean(pyodideMain.globals.get('_snip_ok')),
+              output: String(pyodideMain.globals.get('_snip_out') || '(無輸出)')
+            };
+          }
+        } catch (e) {
+          return makeErrorResult(action, String(e));
+        } finally {
+          setExecutingUI(false);
+        }
+      })();
+    }
+
+    function runPythonTestSuite(userCode, tests) {
+      return dispatchPythonTask('runTests', { userCode, tests }, 4500);
+    }
+
+    function runSnippetInSandbox(code) {
+      return dispatchPythonTask('runSnippet', { code }, 4000);
+    }
+
+    function runOptMentorTrace(userCode, testCode) {
+      const combinedCode = userCode.replace(/\n+$/, '') + '\n\n# --- Test Case ---\n' + testCode.trim() + '\n';
+      return dispatchPythonTask('runOptTrace', { combined: combinedCode }, 5000);
+    }
+
+    // =========================================================================
+    // 4B. IDE CODE EDITOR ADAPTER (CodeMirror 5 + Custom Undo/Redo Fallback)
+    // =========================================================================
+    const fallbackHistory = { stack: [], idx: -1 };
+
+    function getEditorCode() {
+      if (cmEditor) return cmEditor.getValue();
+      return document.getElementById('code-editor').value;
+    }
+
+    function setEditorCode(code, resetHistory = false) {
+      if (cmEditor) {
+        cmEditor.setValue(code);
+        if (resetHistory) cmEditor.clearHistory();
+      } else {
+        const ta = document.getElementById('code-editor');
+        ta.value = code;
+        updateLineNumbers();
+        if (resetHistory) {
+          fallbackHistory.stack = [code];
+          fallbackHistory.idx = 0;
+        }
+      }
+    }
+
+    function pushFallbackHistory(val) {
+      if (fallbackHistory.stack[fallbackHistory.idx] === val) return;
+      fallbackHistory.stack = fallbackHistory.stack.slice(0, fallbackHistory.idx + 1);
+      fallbackHistory.stack.push(val);
+      if (fallbackHistory.stack.length > 100) fallbackHistory.stack.shift();
+      fallbackHistory.idx = fallbackHistory.stack.length - 1;
+    }
+
+    function editorUndo() {
+      if (cmEditor) { cmEditor.undo(); cmEditor.focus(); return; }
+      if (fallbackHistory.idx > 0) {
+        fallbackHistory.idx -= 1;
+        const ta = document.getElementById('code-editor');
+        ta.value = fallbackHistory.stack[fallbackHistory.idx];
+        qState[PROBLEMS[currentIndex].id].code = ta.value;
+        updateLineNumbers();
+        saveState();
+      }
+    }
+
+    function editorRedo() {
+      if (cmEditor) { cmEditor.redo(); cmEditor.focus(); return; }
+      if (fallbackHistory.idx < fallbackHistory.stack.length - 1) {
+        fallbackHistory.idx += 1;
+        const ta = document.getElementById('code-editor');
+        ta.value = fallbackHistory.stack[fallbackHistory.idx];
+        qState[PROBLEMS[currentIndex].id].code = ta.value;
+        updateLineNumbers();
+        saveState();
+      }
+    }
+
+    function editorToggleComment() {
+      if (cmEditor) {
+        cmEditor.execCommand('toggleComment');
+        cmEditor.focus();
+        return;
+      }
+      const ta = document.getElementById('code-editor');
+      const start = ta.selectionStart;
+      const val = ta.value;
+      const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+      const lineEndIdx = val.indexOf('\n', start);
+      const lineEnd = lineEndIdx === -1 ? val.length : lineEndIdx;
+      const line = val.substring(lineStart, lineEnd);
+      const newLine = /^\s*# ?/.test(line) ? line.replace(/^(\s*)# ?/, '$1') : line.replace(/^(\s*)/, '$1# ');
+      ta.value = val.substring(0, lineStart) + newLine + val.substring(lineEnd);
+      qState[PROBLEMS[currentIndex].id].code = ta.value;
+      pushFallbackHistory(ta.value);
+      updateLineNumbers();
+      saveState();
+    }
+
+    function editorDuplicateLine() {
+      if (cmEditor) {
+        const cur = cmEditor.getCursor();
+        const lineText = cmEditor.getLine(cur.line);
+        cmEditor.replaceRange('\n' + lineText, { line: cur.line, ch: lineText.length });
+        cmEditor.setCursor({ line: cur.line + 1, ch: cur.ch });
+        cmEditor.focus();
+        return;
+      }
+      const ta = document.getElementById('code-editor');
+      const start = ta.selectionStart;
+      const val = ta.value;
+      const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+      const lineEndIdx = val.indexOf('\n', start);
+      const lineEnd = lineEndIdx === -1 ? val.length : lineEndIdx;
+      const line = val.substring(lineStart, lineEnd);
+      ta.value = val.substring(0, lineEnd) + '\n' + line + val.substring(lineEnd);
+      ta.selectionStart = ta.selectionEnd = lineEnd + 1 + line.length;
+      qState[PROBLEMS[currentIndex].id].code = ta.value;
+      pushFallbackHistory(ta.value);
+      updateLineNumbers();
+      saveState();
+    }
+
+    function initCodeEditor() {
+      const ta = document.getElementById('code-editor');
+      if (typeof window.CodeMirror === 'function') {
+        document.getElementById('line-numbers').classList.add('hidden');
+        document.getElementById('fallback-editor-wrap').classList.remove('editor-wrapper');
+        cmEditor = CodeMirror.fromTextArea(ta, {
+          mode: { name: 'python', version: 3, singleLineStringErrors: false },
+          lineNumbers: true,
+          indentUnit: 4,
+          tabSize: 4,
+          indentWithTabs: false,
+          smartIndent: true,
+          autoCloseBrackets: true,
+          matchBrackets: true,
+          styleActiveLine: true,
+          lineWrapping: false,
+          extraKeys: {
+            'Tab': (cm) => {
+              if (cm.somethingSelected()) {
+                cm.indentSelection('add');
+              } else {
+                cm.replaceSelection('    ', 'end');
+              }
+            },
+            'Shift-Tab': (cm) => cm.indentSelection('subtract'),
+            'Ctrl-/': 'toggleComment',
+            'Cmd-/': 'toggleComment',
+            'Ctrl-D': () => editorDuplicateLine(),
+            'Cmd-D': () => editorDuplicateLine(),
+            'Ctrl-Enter': () => { if (pyReady && !isExecuting) executeEvaluation('precheck'); },
+            'Cmd-Enter': () => { if (pyReady && !isExecuting) executeEvaluation('precheck'); },
+            'Backspace': (cm) => {
+              if (cm.somethingSelected()) return CodeMirror.Pass;
+              const cur = cm.getCursor();
+              const before = cm.getLine(cur.line).slice(0, cur.ch);
+              if (cur.ch >= 4 && /^ +$/.test(before) && cur.ch % 4 === 0) {
+                cm.replaceRange('', { line: cur.line, ch: cur.ch - 4 }, cur);
+                return;
+              }
+              return CodeMirror.Pass;
+            }
+          }
+        });
+        cmEditor.on('change', () => {
+          const st = qState[PROBLEMS[currentIndex].id];
+          st.code = cmEditor.getValue();
+          if (st.compareOpen) renderRefComparePane();
+          saveState();
+        });
+      } else {
+        // Fallback textarea with custom Undo/Redo + smart colon indent
+        ta.addEventListener('input', () => {
+          qState[PROBLEMS[currentIndex].id].code = ta.value;
+          pushFallbackHistory(ta.value);
+          updateLineNumbers();
+          saveState();
+        });
+        ta.addEventListener('scroll', () => {
+          document.getElementById('line-numbers').scrollTop = ta.scrollTop;
+        });
+        ta.addEventListener('keydown', (e) => {
+          const mod = e.ctrlKey || e.metaKey;
+          if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); editorUndo(); return; }
+          if (mod && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); editorRedo(); return; }
+          if (mod && e.key === '/') { e.preventDefault(); editorToggleComment(); return; }
+          if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); editorDuplicateLine(); return; }
+          if (mod && e.key === 'Enter') { e.preventDefault(); if (pyReady && !isExecuting) executeEvaluation('precheck'); return; }
+          const start = ta.selectionStart, end = ta.selectionEnd, val = ta.value;
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            ta.value = val.substring(0, start) + '    ' + val.substring(end);
+            ta.selectionStart = ta.selectionEnd = start + 4;
+            pushFallbackHistory(ta.value);
+            updateLineNumbers();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+            const curLine = val.substring(lineStart, start);
+            let nextIndent = (curLine.match(/^(\s*)/) || ['', ''])[1];
+            if (curLine.replace(/#.*$/, '').trimEnd().endsWith(':')) nextIndent += '    ';
+            ta.value = val.substring(0, start) + '\n' + nextIndent + val.substring(end);
+            ta.selectionStart = ta.selectionEnd = start + 1 + nextIndent.length;
+            pushFallbackHistory(ta.value);
+            updateLineNumbers();
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 4C. SIDE-BY-SIDE SOLUTION COMPARE & DUAL OPT MENTOR VISUALIZER
+    // =========================================================================
+    let optTraceData = null;
+    let optStepIdx = 0;
+    let optRefTraceData = null;
+    let optRefStepIdx = 0;
+    let optShowRefPane = true;
+
+    function normalizePyCode(code) {
+      return String(code || '')
+        .split('\n')
+        .map(line => line.replace(/#.*$/, '').trimEnd())
+        .filter(line => line.trim() !== '')
+        .join('\n')
+        .trim();
+    }
+
+    function isCodeDifferentFromRef(userCode, refCode) {
+      return normalizePyCode(userCode) !== normalizePyCode(refCode);
+    }
+
+    function renderRefComparePane() {
+      const p = PROBLEMS[currentIndex];
+      const st = qState[p.id];
+      const grid = document.getElementById('code-compare-grid');
+      const pane = document.getElementById('ref-compare-pane');
+      const codeBox = document.getElementById('ref-compare-code');
+      const diffBadge = document.getElementById('ref-diff-badge');
+      const toggleLabel = document.getElementById('compare-toggle-label');
+
+      if (!st.compareOpen) {
+        pane.style.display = 'none';
+        grid.className = 'grid grid-cols-1 gap-3 items-stretch';
+        toggleLabel.textContent = st.passedAll ? '展開右側參考答案對照' : '並排對照參考答案';
+        if (cmEditor) setTimeout(() => cmEditor.refresh(), 20);
         return;
       }
 
-      const steps = optTraceData.steps;
+      pane.style.display = 'flex';
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch';
+      toggleLabel.textContent = '收起右側參考答案';
+
+      const userLines = getEditorCode().split('\n').map(l => l.trim());
+      const refLines = p.explanation.solution.split('\n');
+      const differs = isCodeDifferentFromRef(getEditorCode(), p.explanation.solution);
+
+      if (differs) {
+        diffBadge.textContent = '與你的寫法不同';
+        diffBadge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30';
+      } else {
+        diffBadge.textContent = '與你的寫法一致 ✓';
+        diffBadge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+      }
+
+      // Render reference solution with line numbers and subtle highlight on lines not present in user's code
+      codeBox.innerHTML = refLines.map((line, i) => {
+        const trimmed = line.trim();
+        const isUnique = trimmed && !userLines.includes(trimmed);
+        const rowBg = isUnique ? 'bg-amber-400/10 border-l-2 border-amber-400' : 'border-l-2 border-transparent';
+        return `<div class="flex ${rowBg} px-1.5"><span class="w-6 text-right pr-2.5 text-slate-500 select-none shrink-0">${i + 1}</span><span class="whitespace-pre text-slate-100">${escapeHtml(line || ' ')}</span></div>`;
+      }).join('');
+
+      if (cmEditor) setTimeout(() => cmEditor.refresh(), 20);
+    }
+
+    function renderTraceIntoElements(traceData, stepIdx, ids) {
+      const slider = document.getElementById(ids.slider);
+      const stepLabel = document.getElementById(ids.stepLabel);
+      const codeView = document.getElementById(ids.codeView);
+      const framesView = document.getElementById(ids.framesView);
+      const objectsView = document.getElementById(ids.objectsView);
+      const stdoutView = document.getElementById(ids.stdoutView);
+      const eventPill = document.getElementById(ids.eventPill);
+
+      const steps = traceData ? traceData.steps : [];
       const total = steps.length;
-      if (total === 0) {
-        stepBadge.textContent = 'Step 0 of 0';
+      if (!traceData || total === 0) {
         stepLabel.textContent = 'Step 0 / 0';
-        return;
+        return null;
       }
 
-      optStepIdx = Math.max(0, Math.min(optStepIdx, total - 1));
-      const cur = steps[optStepIdx];
+      const clamped = Math.max(0, Math.min(stepIdx, total - 1));
+      const cur = steps[clamped];
 
       slider.max = String(total - 1);
-      slider.value = String(optStepIdx);
-      stepBadge.textContent = `Step ${optStepIdx + 1} of ${total}`;
-      stepLabel.textContent = `Step ${optStepIdx + 1} / ${total}`;
+      slider.value = String(clamped);
+      stepLabel.textContent = `Step ${clamped + 1} / ${total}`;
       eventPill.textContent = cur.error ? 'EXCEPTION' : cur.event === 'return' ? `return ${cur.retVal || ''}` : 'line';
       eventPill.className = cur.error
         ? 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-700 border border-red-300'
         : 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600';
 
-      document.getElementById('opt-first').disabled = optStepIdx === 0;
-      document.getElementById('opt-prev').disabled = optStepIdx === 0;
-      document.getElementById('opt-next').disabled = optStepIdx === total - 1;
-      document.getElementById('opt-last').disabled = optStepIdx === total - 1;
+      document.getElementById(ids.first).disabled = clamped === 0;
+      document.getElementById(ids.prev).disabled = clamped === 0;
+      document.getElementById(ids.next).disabled = clamped === total - 1;
+      document.getElementById(ids.last).disabled = clamped === total - 1;
 
-      if (optTraceData.firstErrorStep !== -1) {
-        jumpErrBtn.classList.remove('hidden');
-        jumpErrBtn.textContent = `跳到出錯步驟 (Step ${optTraceData.firstErrorStep + 1})`;
-      } else {
-        jumpErrBtn.classList.add('hidden');
-      }
-
-      if (cur.error) {
-        errBanner.classList.remove('hidden');
-        errBanner.textContent = `第 ${cur.line} 行發生錯誤：${cur.error}`;
-      } else {
-        errBanner.classList.add('hidden');
-      }
-
-      // Render code lines with green/red OPT Mentor arrows
-      codeView.innerHTML = optTraceData.lines.map((lineText, idx) => {
+      codeView.innerHTML = traceData.lines.map((lineText, idx) => {
         const ln = idx + 1;
         let cls = 'opt-code-line';
         let arrow = '<span class="w-4 inline-block text-center shrink-0"></span>';
@@ -3135,112 +3789,190 @@ _opt_result_json = json.dumps(_opt_result_obj)
         return `<div class="${cls}"><span class="w-6 text-right pr-2 text-slate-400 select-none shrink-0">${ln}</span>${arrow}<span class="whitespace-pre text-slate-800">${escapeHtml(lineText || ' ')}</span></div>`;
       }).join('');
 
-      // Render Frames
       const objIndexMap = {};
       Object.keys(cur.objects).forEach((oid, i) => { objIndexMap[oid] = `#${i + 1}`; });
 
       framesView.innerHTML = cur.frames.map((fr, idx) => {
         const isTop = idx === cur.frames.length - 1;
         const rows = fr.vars.length === 0
-          ? '<div class="text-slate-400 italic text-[11px]">(無區域變數)</div>'
+          ? '<div class="text-slate-400 italic text-[10.5px]">(無區域變數)</div>'
           : fr.vars.map(v => {
               const valHtml = v.val.kind === 'prim'
                 ? `<span class="font-mono text-slate-900">${escapeHtml(v.val.repr)}</span>`
-                : `<span class="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">${escapeHtml(v.val.shortType)} ${objIndexMap[v.val.id] || ''}</span>`;
-              return `<div class="flex items-center justify-between gap-2 py-0.5 border-b border-slate-100 last:border-0"><span class="font-mono font-semibold text-slate-700">${escapeHtml(v.name)}</span>${valHtml}</div>`;
+                : `<span class="font-mono text-[10px] px-1 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">${escapeHtml(v.val.shortType)} ${objIndexMap[v.val.id] || ''}</span>`;
+              return `<div class="flex items-center justify-between gap-1.5 py-0.5 border-b border-slate-100 last:border-0"><span class="font-mono font-semibold text-slate-700">${escapeHtml(v.name)}</span>${valHtml}</div>`;
             }).join('');
         const retRow = (isTop && cur.retVal !== null)
-          ? `<div class="mt-1 pt-1 border-t border-emerald-200 text-emerald-700 font-mono font-semibold">Return value: ${escapeHtml(cur.retVal)}</div>`
+          ? `<div class="mt-1 pt-1 border-t border-emerald-200 text-emerald-700 font-mono font-semibold">Return: ${escapeHtml(cur.retVal)}</div>`
           : '';
-        return `<div class="rounded-md border ${isTop ? 'border-blue-300 bg-blue-50/30' : 'border-slate-200 bg-slate-50/40'} p-2"><div class="text-[11px] font-bold ${isTop ? 'text-blue-800' : 'text-slate-600'} mb-1">${escapeHtml(fr.name)} <span class="font-normal text-slate-400">(line ${fr.line})</span></div>${rows}${retRow}</div>`;
+        return `<div class="rounded-lg border ${isTop ? 'border-indigo-300 bg-indigo-50/40' : 'border-slate-200 bg-slate-50/50'} p-1.5"><div class="text-[10.5px] font-bold ${isTop ? 'text-indigo-800' : 'text-slate-600'} mb-1">${escapeHtml(fr.name)} <span class="font-normal text-slate-400">(L${fr.line})</span></div>${rows}${retRow}</div>`;
       }).join('');
 
-      // Render Objects
       const objEntries = Object.entries(cur.objects);
       if (objEntries.length === 0) {
-        objectsView.innerHTML = '<div class="text-slate-400 italic text-[11px]">(目前無容器／函數物件)</div>';
+        objectsView.innerHTML = '<div class="text-slate-400 italic text-[10.5px]">(無容器／物件)</div>';
       } else {
         objectsView.innerHTML = objEntries.map(([oid, obj]) => {
-          const tag = `<span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 mr-1">${objIndexMap[oid]}</span>`;
+          const tag = `<span class="text-[9.5px] font-mono font-bold px-1 py-0.5 rounded bg-slate-200 text-slate-700 mr-1">${objIndexMap[oid]}</span>`;
           if (obj.type === 'dict') {
             const rows = obj.entries.length === 0
               ? '<span class="text-slate-400 italic">{}</span>'
-              : obj.entries.map(([k, v]) => `<div class="flex justify-between gap-2 font-mono text-[11px] border-b border-slate-100 last:border-0 py-0.5"><span class="text-purple-700">${escapeHtml(k)}</span><span class="text-slate-800">→ ${escapeHtml(v)}</span></div>`).join('');
-            return `<div class="border border-slate-200 rounded-md p-2 bg-slate-50/50"><div class="text-[11px] font-bold text-slate-700 mb-1">${tag}dict</div>${rows}</div>`;
+              : obj.entries.map(([k, v]) => `<div class="flex justify-between gap-1.5 font-mono text-[10.5px] border-b border-slate-100 last:border-0 py-0.5"><span class="text-purple-700">${escapeHtml(k)}</span><span class="text-slate-800">→ ${escapeHtml(v)}</span></div>`).join('');
+            return `<div class="border border-slate-200 rounded-lg p-1.5 bg-slate-50/50"><div class="text-[10.5px] font-bold text-slate-700 mb-0.5">${tag}dict</div>${rows}</div>`;
           }
           if (obj.type === 'list' || obj.type === 'tuple' || obj.type === 'set') {
             const cells = obj.items.length === 0
               ? '<span class="text-slate-400 italic">(empty)</span>'
-              : `<div class="flex flex-wrap gap-1 mt-1">${obj.items.map((it, i) => `<span class="font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-white border border-slate-300">${obj.type !== 'set' ? `<span class="text-slate-400 mr-1">${i}:</span>` : ''}${escapeHtml(it)}</span>`).join('')}</div>`;
-            return `<div class="border border-slate-200 rounded-md p-2 bg-slate-50/50"><div class="text-[11px] font-bold text-slate-700">${tag}${escapeHtml(obj.type)}</div>${cells}</div>`;
+              : `<div class="flex flex-wrap gap-1 mt-1">${obj.items.map((it, i) => `<span class="font-mono text-[10px] px-1 py-0.5 rounded bg-white border border-slate-300">${obj.type !== 'set' ? `<span class="text-slate-400 mr-0.5">${i}:</span>` : ''}${escapeHtml(it)}</span>`).join('')}</div>`;
+            return `<div class="border border-slate-200 rounded-lg p-1.5 bg-slate-50/50"><div class="text-[10.5px] font-bold text-slate-700">${tag}${escapeHtml(obj.type)}</div>${cells}</div>`;
           }
-          return `<div class="border border-slate-200 rounded-md p-2 bg-slate-50/50"><div class="text-[11px] font-mono text-slate-700">${tag}${escapeHtml(obj.label)}</div></div>`;
+          return `<div class="border border-slate-200 rounded-lg p-1.5 bg-slate-50/50"><div class="text-[10.5px] font-mono text-slate-700">${tag}${escapeHtml(obj.label)}</div></div>`;
         }).join('');
       }
 
       stdoutView.textContent = cur.stdout ? cur.stdout : '(尚無輸出)';
+      return { clamped, total, cur };
     }
 
-    async function launchOptMentor(useCustomInput = false) {
+    function renderOptMentorStep() {
+      const panel = document.getElementById('opt-panel');
+      if (!optTraceData) return;
+      panel.classList.remove('hidden');
+
+      const errBanner = document.getElementById('opt-error-banner');
+      const jumpErrBtn = document.getElementById('btn-opt-jump-err');
+      const stepBadge = document.getElementById('opt-step-badge');
+      const diffBar = document.getElementById('opt-diff-bar');
+      const diffBarText = document.getElementById('opt-diff-bar-text');
+      const toggleRefBtn = document.getElementById('btn-opt-toggle-ref');
+      const dualGrid = document.getElementById('opt-dual-grid');
+      const refPane = document.getElementById('opt-ref-pane');
+
+      const hasRefDiff = Boolean(optRefTraceData && optRefTraceData.steps && optRefTraceData.steps.length > 0);
+      if (hasRefDiff) {
+        diffBar.classList.remove('hidden');
+        diffBarText.textContent = '你的程式碼與參考答案不同：已在右側並排展示「參考答案的 OPT Mentor 步驟」，方便對照每步變數變化。';
+        toggleRefBtn.classList.remove('hidden');
+        toggleRefBtn.textContent = optShowRefPane ? '隱藏右側參考對照' : '顯示右側參考對照';
+        if (optShowRefPane) {
+          refPane.style.display = 'block';
+          dualGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 items-start';
+        } else {
+          refPane.style.display = 'none';
+          dualGrid.className = 'grid grid-cols-1 gap-3.5 items-start';
+        }
+      } else {
+        diffBar.classList.remove('hidden');
+        diffBarText.textContent = '你的程式碼與參考答案完全一致。';
+        toggleRefBtn.classList.add('hidden');
+        refPane.style.display = 'none';
+        dualGrid.className = 'grid grid-cols-1 gap-3.5 items-start';
+      }
+
+      if (optTraceData.syntaxError) {
+        errBanner.classList.remove('hidden');
+        errBanner.textContent = optTraceData.syntaxError;
+        jumpErrBtn.classList.add('hidden');
+        stepBadge.textContent = '你的程式無法追蹤';
+        document.getElementById('opt-step-label').textContent = 'Step 0 / 0';
+        document.getElementById('opt-code-view').innerHTML = '<div class="p-3 text-xs text-red-700">你的程式碼有語法錯誤或無窮迴圈，可先看右側「參考答案 OPT Mentor」的執行流程！</div>';
+        document.getElementById('opt-frames-view').innerHTML = '';
+        document.getElementById('opt-objects-view').innerHTML = '';
+        document.getElementById('opt-stdout-view').textContent = '(無輸出)';
+      } else {
+        const res = renderTraceIntoElements(optTraceData, optStepIdx, {
+          slider: 'opt-slider', stepLabel: 'opt-step-label', codeView: 'opt-code-view',
+          framesView: 'opt-frames-view', objectsView: 'opt-objects-view', stdoutView: 'opt-stdout-view',
+          eventPill: 'opt-event-pill', first: 'opt-first', prev: 'opt-prev', next: 'opt-next', last: 'opt-last'
+        });
+        if (res) {
+          optStepIdx = res.clamped;
+          stepBadge.textContent = `你的步驟 ${res.clamped + 1} / ${res.total}`;
+          if (optTraceData.firstErrorStep !== -1) {
+            jumpErrBtn.classList.remove('hidden');
+            jumpErrBtn.textContent = `跳到出錯步驟 (Step ${optTraceData.firstErrorStep + 1})`;
+          } else {
+            jumpErrBtn.classList.add('hidden');
+          }
+          if (res.cur.error) {
+            errBanner.classList.remove('hidden');
+            errBanner.textContent = `第 ${res.cur.line} 行發生錯誤：${res.cur.error}`;
+          } else {
+            errBanner.classList.add('hidden');
+          }
+        }
+      }
+
+      if (hasRefDiff && optShowRefPane) {
+        const refRes = renderTraceIntoElements(optRefTraceData, optRefStepIdx, {
+          slider: 'opt-ref-slider', stepLabel: 'opt-ref-step-label', codeView: 'opt-ref-code-view',
+          framesView: 'opt-ref-frames-view', objectsView: 'opt-ref-objects-view', stdoutView: 'opt-ref-stdout-view',
+          eventPill: 'opt-ref-event-pill', first: 'opt-ref-first', prev: 'opt-ref-prev', next: 'opt-ref-next', last: 'opt-ref-last'
+        });
+        if (refRes) optRefStepIdx = refRes.clamped;
+      }
+    }
+
+    async function launchOptMentor(useCustomInput = false, autoTriggered = false) {
       const p = PROBLEMS[currentIndex];
       const st = qState[p.id];
-      st.code = document.getElementById('code-editor').value;
+      st.code = getEditorCode();
       saveState();
 
       const testInputEl = document.getElementById('opt-test-input');
-      if (!useCustomInput) {
-        testInputEl.value = p.publicTests[0].code;
-      }
+      if (!useCustomInput) testInputEl.value = p.publicTests[0].code;
       const testCode = testInputEl.value.trim() || p.publicTests[0].code;
 
-      const visBtn = document.getElementById('btn-visualize');
-      visBtn.disabled = true;
-      showToast('正在用 OPT Mentor 追蹤每一步執行狀態...');
+      showToast('正在用 OPT Mentor 追蹤執行步驟...');
       optTraceData = await runOptMentorTrace(st.code, testCode);
-      visBtn.disabled = !pyReady;
 
-      // If an error occurred, jump straight to the failing step so user sees where it crashed!
+      // If user code differs from reference solution, ALSO trace reference solution side-by-side!
+      if (isCodeDifferentFromRef(st.code, p.explanation.solution)) {
+        optRefTraceData = await runOptMentorTrace(p.explanation.solution, testCode);
+        optRefStepIdx = 0;
+        optShowRefPane = true;
+      } else {
+        optRefTraceData = null;
+        optRefStepIdx = 0;
+      }
+
       if (optTraceData.firstErrorStep !== -1) {
         optStepIdx = optTraceData.firstErrorStep;
-        showToast(`偵測到錯誤！已自動定位到出錯的第 ${optStepIdx + 1} 步。`, 'error');
+        showToast(`偵測到錯誤！已自動定位到出錯的第 ${optStepIdx + 1} 步，右側為參考答案對照。`, 'error');
       } else {
         optStepIdx = 0;
       }
       renderOptMentorStep();
-      document.getElementById('opt-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (!autoTriggered) document.getElementById('opt-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     // =========================================================================
     // 5. UI HELPERS & RENDERING
     // =========================================================================
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
       const colors = type === 'error'
-        ? 'bg-red-600 text-white'
+        ? 'bg-rose-600 text-white'
         : type === 'success'
         ? 'bg-emerald-600 text-white'
         : 'bg-slate-800 text-white';
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-lg shadow-lg text-xs font-medium ${colors} transition-opacity duration-300`;
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium ${colors} transition-opacity duration-300`;
       el.textContent = msg;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
         setTimeout(() => el.remove(), 300);
-      }, 2400);
+      }, 2600);
     }
 
     function topicBadgeClass(topic) {
       if (topic === 'Generator') return 'bg-purple-100 text-purple-800';
-      if (topic === 'Decorator') return 'bg-blue-100 text-blue-800';
+      if (topic === 'Decorator') return 'bg-indigo-100 text-indigo-800';
       if (topic === 'Object & File') return 'bg-amber-100 text-amber-800';
       if (topic === 'Recursion') return 'bg-rose-100 text-rose-800';
       if (topic === 'List, Dict & Set') return 'bg-emerald-100 text-emerald-800';
@@ -3265,6 +3997,48 @@ _opt_result_json = json.dumps(_opt_result_obj)
       return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
     }
 
+    function updateSidebarVisibility() {
+      const sidebar = document.getElementById('question-sidebar');
+      const main = document.getElementById('question-main');
+      const label = document.getElementById('sidebar-toggle-text');
+      if (sidebarHidden) {
+        sidebar.classList.add('hidden');
+        main.className = 'lg:col-span-12 space-y-4';
+        label.textContent = '展開題目清單';
+      } else {
+        sidebar.classList.remove('hidden');
+        main.className = 'lg:col-span-8 xl:col-span-9 space-y-4';
+        label.textContent = '隱藏題目清單';
+      }
+      if (cmEditor) setTimeout(() => cmEditor.refresh(), 20);
+    }
+
+    function updateHeaderScore() {
+      const totalPossible = PROBLEMS.reduce((acc, p) => acc + p.marks, 0);
+      const earned = PROBLEMS.reduce((acc, p) => acc + (qState[p.id].bestMark || 0), 0);
+      const solved = PROBLEMS.filter(p => qState[p.id].passedAll).length;
+      document.getElementById('total-score-text').textContent = `${earned.toFixed(1)} / ${totalPossible.toFixed(1)}`;
+      document.getElementById('solved-count-badge').textContent = `${solved} / ${PROBLEMS.length} 完成`;
+    }
+
+    function updateLineNumbers() {
+      if (cmEditor) return;
+      const editor = document.getElementById('code-editor');
+      const ln = document.getElementById('line-numbers');
+      const lines = editor.value.split('\n').length;
+      let txt = '';
+      for (let i = 1; i <= lines; i++) txt += i + '\n';
+      ln.textContent = txt;
+      ln.scrollTop = editor.scrollTop;
+    }
+
+    function updateRunButtonsState() {
+      const disabled = !pyReady || isExecuting;
+      document.getElementById('btn-precheck').disabled = disabled;
+      document.getElementById('btn-check').disabled = disabled;
+      document.getElementById('btn-visualize').disabled = disabled;
+    }
+
     function renderExamBar() {
       const nav = document.getElementById('exam-q-nav');
       nav.innerHTML = '';
@@ -3282,8 +4056,8 @@ _opt_result_json = json.dumps(_opt_result_obj)
         let style = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
         if (st.passedAll) style = 'bg-emerald-100 text-emerald-800 border-emerald-400';
         else if (st.bestMark > 0) style = 'bg-amber-100 text-amber-800 border-amber-400';
-        if (isCur) style += ' ring-2 ring-blue-500 font-bold';
-        btn.className = `px-2 py-1 text-[11px] rounded border transition ${style}`;
+        if (isCur) style += ' ring-2 ring-indigo-500 font-bold';
+        btn.className = `px-2 py-1 text-[11px] rounded-md border transition ${style}`;
         btn.textContent = `Q${idx + 1}`;
         btn.title = `${p.title} (${p.topic} · 難度:${p.difficulty} · ${m}分)`;
         btn.addEventListener('click', () => {
@@ -3301,16 +4075,14 @@ _opt_result_json = json.dumps(_opt_result_obj)
       const revBox = document.getElementById('exam-review-box');
       if (examFinished) {
         revBox.classList.remove('hidden');
-        const elapsedSec = 120 * 60 - examSecondsLeft;
-        const elapsedMin = Math.floor(elapsedSec / 60);
+        const elapsedMin = Math.floor((120 * 60 - examSecondsLeft) / 60);
         const solvedCnt = examQuestionIds.filter(id => qState[id].passedAll).length;
         document.getElementById('exam-review-stats').innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-lg p-2"><div class="text-slate-500">總分 (Grade)</div><div class="text-sm font-bold text-blue-700">${totalExamEarned.toFixed(2)} / 100.00</div></div>
-          <div class="bg-white border border-slate-200 rounded-lg p-2"><div class="text-slate-500">全對題數</div><div class="text-sm font-bold text-emerald-700">${solvedCnt} / ${examQuestionIds.length} 題</div></div>
-          <div class="bg-white border border-slate-200 rounded-lg p-2"><div class="text-slate-500">已用時間</div><div class="text-sm font-bold text-slate-800">${elapsedMin} 分鐘</div></div>
-          <div class="bg-white border border-slate-200 rounded-lg p-2"><div class="text-slate-500">解題詳解</div><div class="text-sm font-bold text-purple-700">已全部解鎖</div></div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-slate-500">總分 (Grade)</div><div class="text-sm font-bold text-indigo-700">${totalExamEarned.toFixed(2)} / 100.00</div></div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-slate-500">全對題數</div><div class="text-sm font-bold text-emerald-700">${solvedCnt} / ${examQuestionIds.length} 題</div></div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-slate-500">已用時間</div><div class="text-sm font-bold text-slate-800">${elapsedMin} 分鐘</div></div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-slate-500">解題詳解</div><div class="text-sm font-bold text-purple-700">已全部解鎖</div></div>
         `;
-        // Topic breakdown
         const byTopic = {};
         examQuestionIds.forEach(id => {
           const p = PROBLEMS.find(x => x.id === id);
@@ -3319,7 +4091,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
           if (qState[id].passedAll) byTopic[p.topic].ok += 1;
         });
         document.getElementById('exam-review-topics').innerHTML = Object.entries(byTopic).map(([tp, v]) =>
-          `<span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 font-medium">${escapeHtml(tp)}: ${v.ok}/${v.tot}</span>`
+          `<span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 font-medium">${escapeHtml(tp)}: ${v.ok}/${v.tot}</span>`
         ).join('');
       } else {
         revBox.classList.add('hidden');
@@ -3348,56 +4120,14 @@ _opt_result_json = json.dumps(_opt_result_obj)
       document.querySelectorAll('.exam-set-btn').forEach(b => {
         const isSel = b.getAttribute('data-exam') === key;
         b.className = isSel
-          ? 'exam-set-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600 text-white'
-          : 'exam-set-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50';
+          ? 'exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm'
+          : (b.getAttribute('data-exam') === 'R'
+            ? 'exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 border border-purple-300 text-purple-800 hover:bg-purple-100'
+            : 'exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50');
       });
       renderActiveQuestion();
       renderExamBar();
-      showToast(key === 'R' ? '已隨機抽出 12 題（低/中/高各 4 題，滿分 100 分）！' : `已載入 Mock Exam ${key}（12 題，滿分 100 分）！`, 'success');
-    }
-
-    function updateSidebarVisibility() {
-      const sidebar = document.getElementById('question-sidebar');
-      const main = document.getElementById('question-main');
-      const label = document.getElementById('sidebar-toggle-text');
-      if (sidebarHidden) {
-        sidebar.classList.add('hidden');
-        main.className = 'lg:col-span-12 space-y-4';
-        label.textContent = '展開題目清單';
-      } else {
-        sidebar.classList.remove('hidden');
-        main.className = 'lg:col-span-8 xl:col-span-9 space-y-4';
-        label.textContent = '隱藏題目清單';
-      }
-    }
-
-    function updateHeaderScore() {
-      const totalPossible = PROBLEMS.reduce((acc, p) => acc + p.marks, 0);
-      const earned = PROBLEMS.reduce((acc, p) => acc + (qState[p.id].bestMark || 0), 0);
-      const solved = PROBLEMS.filter(p => qState[p.id].passedAll).length;
-      document.getElementById('total-score-text').textContent = `${earned.toFixed(1)} / ${totalPossible.toFixed(1)}`;
-      document.getElementById('solved-count-badge').textContent = `${solved} / ${PROBLEMS.length} 完成`;
-    }
-
-    function updateLineNumbers() {
-      const editor = document.getElementById('code-editor');
-      const ln = document.getElementById('line-numbers');
-      const lines = editor.value.split('\n').length;
-      let html = '';
-      for (let i = 1; i <= lines; i++) {
-        html += i + '\n';
-      }
-      ln.textContent = html;
-      ln.scrollTop = editor.scrollTop;
-    }
-
-    function updateRunButtonsState() {
-      const preBtn = document.getElementById('btn-precheck');
-      const chkBtn = document.getElementById('btn-check');
-      const visBtn = document.getElementById('btn-visualize');
-      preBtn.disabled = !pyReady;
-      chkBtn.disabled = !pyReady;
-      if (visBtn) visBtn.disabled = !pyReady;
+      showToast(key === 'R' ? '已從 50 題庫隨機抽出 12 題（低/中/高各 4 題，滿分 100 分）！' : `已載入 Mock Exam ${key}（12 題，滿分 100 分）！`, 'success');
     }
 
     function renderQuestionList() {
@@ -3411,24 +4141,21 @@ _opt_result_json = json.dumps(_opt_result_obj)
         const isActive = idx === currentIndex;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `w-full text-left p-2.5 rounded-lg border transition flex items-start justify-between gap-2 ${
+        btn.className = `w-full text-left p-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
           isActive
-            ? 'bg-blue-50 border-blue-400 shadow-sm'
-            : 'bg-white border-slate-200 hover:bg-slate-50'
+            ? 'bg-indigo-50/90 border-indigo-400 shadow-xs'
+            : 'bg-white border-slate-200/80 hover:bg-slate-50 hover:border-slate-300'
         }`;
 
         let statusIcon = '<span class="w-4 h-4 rounded-full border border-slate-300 inline-block shrink-0 mt-0.5"></span>';
-        if (st.passedAll) {
-          statusIcon = '<span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>';
-        } else if (st.bestMark > 0) {
-          statusIcon = '<span class="w-4 h-4 rounded-full bg-amber-400 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-bold">~</span>';
-        }
+        if (st.passedAll) statusIcon = '<span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>';
+        else if (st.bestMark > 0) statusIcon = '<span class="w-4 h-4 rounded-full bg-amber-400 text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5 font-bold">~</span>';
 
         btn.innerHTML = `
           <div class="flex items-start gap-2 min-w-0">
             ${statusIcon}
             <div class="min-w-0">
-              <div class="text-xs font-bold text-slate-800 truncate">Q${p.number}. ${escapeHtml(p.title)}</div>
+              <div class="text-xs font-bold text-slate-800 truncate font-mono">Q${p.number}. ${escapeHtml(p.title)}</div>
               <div class="flex items-center gap-1 mt-1 flex-wrap">
                 <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${topicBadgeClass(p.topic)}">${escapeHtml(p.topic)}</span>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${diffBadgeClass(p.difficulty)}">${escapeHtml(p.difficulty)}</span>
@@ -3454,10 +4181,10 @@ _opt_result_json = json.dumps(_opt_result_obj)
       document.getElementById('q-number-label').textContent = `Question ${displayQNum}`;
       const badge = document.getElementById('q-topic-badge');
       badge.textContent = p.topic;
-      badge.className = `text-xs font-semibold px-2 py-0.5 rounded-full ${topicBadgeClass(p.topic)}`;
+      badge.className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${topicBadgeClass(p.topic)}`;
       const dBadge = document.getElementById('q-diff-badge');
       dBadge.textContent = `難度：${p.difficulty}`;
-      dBadge.className = `text-xs font-bold px-2 py-0.5 rounded-full ${diffBadgeClass(p.difficulty)}`;
+      dBadge.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${diffBadgeClass(p.difficulty)}`;
 
       document.getElementById('q-title').textContent = p.title;
       document.getElementById('q-prompt').innerHTML = p.promptHtml;
@@ -3471,19 +4198,11 @@ _opt_result_json = json.dumps(_opt_result_obj)
       }
 
       const statusEl = document.getElementById('q-status-text');
-      if (st.passedAll) {
-        statusEl.textContent = 'Correct';
-        statusEl.className = 'font-bold text-emerald-600';
-      } else if (st.lastRunMode === 'check') {
-        statusEl.textContent = 'Partially correct / Incorrect';
-        statusEl.className = 'font-semibold text-amber-600';
-      } else if (st.lastRunMode === 'precheck') {
-        statusEl.textContent = '已執行 Precheck';
-        statusEl.className = 'font-medium text-blue-600';
-      } else {
-        statusEl.textContent = '尚未作答';
-        statusEl.className = 'font-medium text-slate-500';
-      }
+      if (st.passedAll) { statusEl.textContent = 'Correct'; statusEl.className = 'font-bold text-emerald-600'; }
+      else if (st.lastRunMode === 'check') { statusEl.textContent = 'Partially correct / Incorrect'; statusEl.className = 'font-semibold text-amber-600'; }
+      else if (st.lastRunMode === 'precheck') { statusEl.textContent = '已執行 Precheck'; statusEl.className = 'font-medium text-indigo-600'; }
+      else { statusEl.textContent = '尚未作答'; statusEl.className = 'font-medium text-slate-500'; }
+
       const activeMaxMark = getActiveMarks(p);
       const activeEarned = p.marks > 0 ? (st.bestMark / p.marks) * activeMaxMark : 0;
       document.getElementById('q-mark-text').textContent = `Mark ${activeEarned.toFixed(2)} out of ${activeMaxMark.toFixed(2)}`;
@@ -3492,8 +4211,8 @@ _opt_result_json = json.dumps(_opt_result_obj)
       const penBadge = document.getElementById('penalty-badge');
       penBadge.textContent = `目前罰分：${penPct}%`;
       penBadge.className = penPct > 0
-        ? 'ml-2 text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800'
-        : 'ml-2 text-xs font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600';
+        ? 'font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800'
+        : 'font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
 
       const exTbody = document.getElementById('q-example-tbody');
       exTbody.innerHTML = '';
@@ -3506,9 +4225,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
         exTbody.appendChild(tr);
       });
 
-      const editor = document.getElementById('code-editor');
-      editor.value = st.code;
-      updateLineNumbers();
+      setEditorCode(st.code, true);
 
       if (activeView === 'exam') {
         document.getElementById('btn-prev').disabled = examCursor === 0;
@@ -3518,9 +4235,10 @@ _opt_result_json = json.dumps(_opt_result_obj)
         document.getElementById('btn-next').disabled = currentIndex === PROBLEMS.length - 1;
       }
 
-      const optPanel = document.getElementById('opt-panel');
-      if (optPanel) optPanel.classList.add('hidden');
+      document.getElementById('opt-panel').classList.add('hidden');
       optTraceData = null;
+      optRefTraceData = null;
+      renderRefComparePane();
       renderResultsPanel();
       renderExplanationPanel();
       updateHeaderScore();
@@ -3531,10 +4249,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
       const st = qState[p.id];
       const panel = document.getElementById('results-panel');
 
-      if (!st.lastResult) {
-        panel.classList.add('hidden');
-        return;
-      }
+      if (!st.lastResult) { panel.classList.add('hidden'); return; }
       panel.classList.remove('hidden');
 
       const res = st.lastResult;
@@ -3545,10 +4260,11 @@ _opt_result_json = json.dumps(_opt_result_obj)
       const hiddenToggleRow = document.getElementById('hidden-toggle-row');
 
       if (res.syntaxError) {
-        banner.className = 'rounded-lg px-4 py-3 text-sm font-semibold fail-banner';
-        banner.innerHTML = `<span>${st.lastRunMode === 'precheck' ? '[Precheck]' : '[Check]'} 語法錯誤 (Syntax Error)</span>`;
+        banner.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold fail-banner';
+        const isTimeout = String(res.syntaxError).includes('TimeoutError') || String(res.syntaxError).includes('無窮迴圈');
+        banner.innerHTML = `<span>${st.lastRunMode === 'precheck' ? '[Precheck]' : '[Check]'} ${isTimeout ? '執行超時 / 無窮迴圈保護已觸發' : '語法或執行錯誤'}</span>`;
         errBox.classList.remove('hidden');
-        document.getElementById('error-title').textContent = 'Syntax Error(s)';
+        document.getElementById('error-title').textContent = isTimeout ? 'Infinite Loop / Timeout Protection' : 'Syntax Error(s)';
         document.getElementById('error-traceback').textContent = res.syntaxError;
         tableWrap.classList.add('hidden');
         hiddenToggleRow.classList.add('hidden');
@@ -3563,7 +4279,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
       const allPassed = passedCount === totalTests;
 
       if (st.lastRunMode === 'precheck') {
-        banner.className = `rounded-lg px-4 py-3 text-sm font-semibold flex flex-wrap items-center justify-between gap-2 ${allPassed ? 'pass-banner' : 'warn-banner'}`;
+        banner.className = `rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2 ${allPassed ? 'pass-banner' : 'warn-banner'}`;
         banner.innerHTML = `
           <span>${allPassed ? 'Precheck 全部公開範例通過！可以按 Check 接受 Hidden Tests 評分。' : `Precheck 未通過（${passedCount}/${totalTests} 公開測資通過）`}</span>
           <span class="text-xs font-normal">Precheck 不扣罰分</span>
@@ -3574,7 +4290,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
         const factor = Math.max(0, 1 - penPct / 100);
         const rawMark = p.marks * (passedCount / totalTests);
         const finalMark = allPassed ? (p.marks * factor) : (rawMark * factor);
-        banner.className = `rounded-lg px-4 py-3 text-sm font-semibold flex flex-wrap items-center justify-between gap-2 ${allPassed ? 'pass-banner' : 'fail-banner'}`;
+        banner.className = `rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2 ${allPassed ? 'pass-banner' : 'fail-banner'}`;
         banner.innerHTML = `
           <span>${allPassed ? 'Passed all tests! (公開 + 隱藏測資全數通過)' : `Check 結果：通過 ${passedCount} / ${totalTests} 組測資`}</span>
           <span class="text-xs">本次得分：${finalMark.toFixed(2)} / ${p.marks.toFixed(2)}（罰分 ${penPct}%）</span>
@@ -3630,10 +4346,10 @@ _opt_result_json = json.dumps(_opt_result_obj)
 
       if (st.passedAll) {
         badge.textContent = '已完成！推薦檢視解說';
-        badge.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
       } else {
         badge.textContent = '卡關時可展開';
-        badge.className = 'text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-600';
+        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600';
       }
 
       if (st.explainOpen) {
@@ -3662,7 +4378,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
         btn.type = 'button';
         const active = cat === activeGuideCategory;
         btn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-          active ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
         }`;
         const count = cat === '全部' ? FUNCTION_GUIDE.length : FUNCTION_GUIDE.filter(x => x.category === cat).length;
         btn.textContent = `${cat} (${count})`;
@@ -3689,36 +4405,36 @@ _opt_result_json = json.dumps(_opt_result_obj)
       });
 
       if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">找不到符合「${escapeHtml(guideSearchQuery)}」的函數，試試搜尋 append、pop、del、replace 或 yield。</div>`;
+        grid.innerHTML = `<div class="col-span-full studio-card p-8 text-center text-sm text-slate-500">找不到符合「${escapeHtml(guideSearchQuery)}」的函數，試試搜尋 append、pop、try、raise 或 enumerate。</div>`;
         return;
       }
 
       grid.innerHTML = '';
       items.forEach((item, idx) => {
         const card = document.createElement('article');
-        card.className = 'bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3';
+        card.className = 'studio-card p-4 flex flex-col justify-between gap-2.5 hover:border-indigo-300 transition';
         const outId = `guide-out-${idx}`;
         card.innerHTML = `
           <div class="space-y-2.5">
             <div>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">${escapeHtml(item.category)}</span>
-              <h3 class="text-[13.5px] font-bold text-slate-900 mt-1">${escapeHtml(item.name)}</h3>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${escapeHtml(item.category)}</span>
+              <h3 class="text-[13.5px] font-bold text-slate-900 mt-1 font-mono">${escapeHtml(item.name)}</h3>
             </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 text-xs font-mono text-slate-800 overflow-x-auto">${escapeHtml(item.syntax)}</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-800 overflow-x-auto">${escapeHtml(item.syntax)}</div>
             <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(item.usage)}</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
-              <div class="bg-emerald-50/70 border border-emerald-200/70 rounded px-2 py-1 text-emerald-900"><strong>回傳：</strong>${escapeHtml(item.returns)}</div>
-              <div class="bg-amber-50/70 border border-amber-200/70 rounded px-2 py-1 text-amber-900"><strong>特性：</strong>${escapeHtml(item.mutability)}</div>
+              <div class="bg-emerald-50/70 border border-emerald-200/70 rounded-lg px-2 py-1 text-emerald-900"><strong>回傳：</strong>${escapeHtml(item.returns)}</div>
+              <div class="bg-amber-50/70 border border-amber-200/70 rounded-lg px-2 py-1 text-amber-900"><strong>特性：</strong>${escapeHtml(item.mutability)}</div>
             </div>
             <div>
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[11px] font-semibold text-slate-500">範例程式碼</span>
-                <button type="button" class="guide-run-btn px-2.5 py-1 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-[11px] font-semibold transition flex items-center gap-1">
+                <button type="button" class="guide-run-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-[11px] font-semibold transition flex items-center gap-1">
                   <span>▶ 試跑範例</span>
                 </button>
               </div>
-              <pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs overflow-x-auto leading-relaxed">${escapeHtml(item.example)}</pre>
-              <pre id="${outId}" class="hidden mt-2 bg-slate-100 border border-slate-300 rounded-lg p-2.5 text-xs text-slate-800 whitespace-pre-wrap"></pre>
+              <pre class="bg-slate-900 text-slate-100 rounded-xl p-3 text-xs overflow-x-auto leading-relaxed">${escapeHtml(item.example)}</pre>
+              <pre id="${outId}" class="hidden mt-2 bg-slate-100 border border-slate-300 rounded-xl p-2.5 text-xs text-slate-800 whitespace-pre-wrap"></pre>
             </div>
           </div>
         `;
@@ -3728,7 +4444,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
           outEl.classList.remove('hidden');
           outEl.textContent = '執行中...';
           const res = await runSnippetInSandbox(item.example);
-          outEl.className = `mt-2 border rounded-lg p-2.5 text-xs whitespace-pre-wrap ${
+          outEl.className = `mt-2 border rounded-xl p-2.5 text-xs whitespace-pre-wrap ${
             res.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'
           }`;
           outEl.textContent = `>>> 輸出結果：\n${res.output}`;
@@ -3743,19 +4459,10 @@ _opt_result_json = json.dumps(_opt_result_obj)
     async function executeEvaluation(mode) {
       const p = PROBLEMS[currentIndex];
       const st = qState[p.id];
-      const editor = document.getElementById('code-editor');
-      st.code = editor.value;
+      st.code = getEditorCode();
       saveState();
 
-      const preBtn = document.getElementById('btn-precheck');
-      const chkBtn = document.getElementById('btn-check');
-      preBtn.disabled = true;
-      chkBtn.disabled = true;
-
-      const tests = mode === 'precheck'
-        ? p.publicTests
-        : [...p.publicTests, ...p.hiddenTests];
-
+      const tests = mode === 'precheck' ? p.publicTests : [...p.publicTests, ...p.hiddenTests];
       const res = await runPythonTestSuite(st.code, tests);
       st.lastRunMode = mode;
       st.lastResult = res;
@@ -3768,7 +4475,8 @@ _opt_result_json = json.dumps(_opt_result_obj)
           st.passedAll = true;
           st.bestMark = Math.max(st.bestMark, earned);
           st.explainOpen = true;
-          showToast(`Question ${p.number} 全部測資通過！已自動展開中文詳解。`, 'success');
+          st.compareOpen = true;
+          showToast(`Question ${p.number} 全部測資通過！已在右側顯示參考答案方便對照。`, 'success');
         } else {
           const passedCount = res.syntaxError ? 0 : res.results.filter(r => r.passed).length;
           const totalCount = tests.length;
@@ -3781,15 +4489,16 @@ _opt_result_json = json.dumps(_opt_result_obj)
         saveState();
       } else {
         const allPubPassed = !res.syntaxError && res.results.every(r => r.passed);
-        if (allPubPassed) {
-          showToast('Precheck 公開範例全過（不扣分）！可按 Check 跑 Hidden Tests。', 'success');
-        }
+        if (allPubPassed) showToast('Precheck 公開範例全過（不扣分）！可按 Check 跑 Hidden Tests。', 'success');
       }
 
-      updateRunButtonsState();
+      const shouldAutoDualOpt = (mode === 'check' && st.passedAll && isCodeDifferentFromRef(st.code, p.explanation.solution));
       renderActiveQuestion();
       renderQuestionList();
       if (activeView === 'exam') renderExamBar();
+      if (shouldAutoDualOpt) {
+        await launchOptMentor(false, true);
+      }
     }
 
     function switchView(view) {
@@ -3801,8 +4510,8 @@ _opt_result_json = json.dumps(_opt_result_obj)
       const examBtn = document.getElementById('nav-exam-btn');
       const guideBtn = document.getElementById('nav-guide-btn');
 
-      const activeCls = 'px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition bg-white text-blue-700 shadow-sm flex items-center gap-1.5';
-      const idleCls = 'px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
+      const activeCls = 'px-3 py-1.5 text-xs sm:text-[13px] font-semibold rounded-lg transition bg-white text-indigo-700 shadow-sm flex items-center gap-1.5';
+      const idleCls = 'px-3 py-1.5 text-xs sm:text-[13px] font-semibold rounded-lg transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
       labBtn.className = view === 'lab' ? activeCls : idleCls;
       examBtn.className = view === 'exam' ? activeCls : idleCls;
       guideBtn.className = view === 'guide' ? activeCls : idleCls;
@@ -3835,6 +4544,44 @@ _opt_result_json = json.dumps(_opt_result_obj)
       document.getElementById('nav-exam-btn').addEventListener('click', () => switchView('exam'));
       document.getElementById('nav-guide-btn').addEventListener('click', () => switchView('guide'));
 
+      // Editor Toolbar
+      document.getElementById('tb-undo').addEventListener('click', editorUndo);
+      document.getElementById('tb-redo').addEventListener('click', editorRedo);
+      document.getElementById('tb-comment').addEventListener('click', editorToggleComment);
+      document.getElementById('tb-dup').addEventListener('click', editorDuplicateLine);
+      document.getElementById('tb-theme').addEventListener('click', () => {
+        editorDarkMode = !editorDarkMode;
+        const shell = document.getElementById('editor-shell');
+        shell.classList.toggle('dark-shell', editorDarkMode);
+        document.getElementById('tb-theme-label').textContent = editorDarkMode ? '淺色編輯器' : '深色編輯器';
+        if (cmEditor) cmEditor.refresh();
+      });
+
+      document.getElementById('btn-stop').addEventListener('click', () => {
+        abortCurrentExecution('KeyboardInterrupt: 你已手動停止程式執行。');
+      });
+
+      document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+        sidebarHidden = !sidebarHidden;
+        updateSidebarVisibility();
+      });
+
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTopic = btn.getAttribute('data-topic');
+          document.querySelectorAll('.topic-btn').forEach(b => {
+            b.className = 'topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
+          });
+          btn.className = 'topic-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white';
+          const firstMatch = PROBLEMS.findIndex(p => (activeTopic === 'all' || p.topic === activeTopic) && (activeDifficulty === 'all' || p.difficulty === activeDifficulty));
+          if (firstMatch !== -1) {
+            currentIndex = firstMatch;
+            renderActiveQuestion();
+          }
+          renderQuestionList();
+        });
+      });
+
       document.querySelectorAll('.diff-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeDifficulty = btn.getAttribute('data-diff');
@@ -3861,9 +4608,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
 
       document.getElementById('btn-exam-timer').addEventListener('click', () => {
         if (examRunning) {
-          clearInterval(examTimerId);
-          examTimerId = null;
-          examRunning = false;
+          clearInterval(examTimerId); examTimerId = null; examRunning = false;
         } else {
           if (examTimerId) clearInterval(examTimerId);
           examRunning = true;
@@ -3872,10 +4617,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
               examSecondsLeft -= 1;
               document.getElementById('exam-timer-display').textContent = formatTimer(examSecondsLeft);
             } else {
-              clearInterval(examTimerId);
-              examTimerId = null;
-              examRunning = false;
-              examFinished = true;
+              clearInterval(examTimerId); examTimerId = null; examRunning = false; examFinished = true;
               renderExamBar();
               showToast('模擬考時間到！已自動結算總分。', 'error');
             }
@@ -3886,8 +4628,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
 
       document.getElementById('btn-exam-finish').addEventListener('click', () => {
         if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
-        examRunning = false;
-        examFinished = true;
+        examRunning = false; examFinished = true;
         qState[PROBLEMS[currentIndex].id].explainOpen = true;
         renderExamBar();
         renderExplanationPanel();
@@ -3907,96 +4648,6 @@ _opt_result_json = json.dumps(_opt_result_obj)
         });
         saveState();
         startExamPreset(activeExamKey);
-      });
-
-      document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
-        sidebarHidden = !sidebarHidden;
-        updateSidebarVisibility();
-      });
-
-      document.querySelectorAll('.topic-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeTopic = btn.getAttribute('data-topic');
-          document.querySelectorAll('.topic-btn').forEach(b => {
-            b.className = 'topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
-          });
-          btn.className = 'topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-blue-600 text-white';
-          const firstMatch = PROBLEMS.findIndex(p => activeTopic === 'all' || p.topic === activeTopic);
-          if (firstMatch !== -1 && activeTopic !== 'all' && PROBLEMS[currentIndex].topic !== activeTopic) {
-            currentIndex = firstMatch;
-            renderActiveQuestion();
-          }
-          renderQuestionList();
-        });
-      });
-
-      const editor = document.getElementById('code-editor');
-      editor.addEventListener('input', () => {
-        qState[PROBLEMS[currentIndex].id].code = editor.value;
-        updateLineNumbers();
-        saveState();
-      });
-      editor.addEventListener('scroll', () => {
-        document.getElementById('line-numbers').scrollTop = editor.scrollTop;
-      });
-      editor.addEventListener('keydown', (e) => {
-        const start = editor.selectionStart;
-        const end = editor.selectionEnd;
-        const val = editor.value;
-
-        if (e.key === 'Tab') {
-          e.preventDefault();
-          if (e.shiftKey) {
-            // Unindent current line by up to 4 spaces
-            const lineStart = val.lastIndexOf('\n', start - 1) + 1;
-            const before = val.substring(lineStart, start);
-            const lineSlice = val.substring(lineStart);
-            const match = lineSlice.match(/^ {1,4}/);
-            if (match) {
-              const cut = match[0].length;
-              editor.value = val.substring(0, lineStart) + val.substring(lineStart + cut);
-              const newPos = Math.max(lineStart, start - cut);
-              editor.selectionStart = editor.selectionEnd = newPos;
-            }
-          } else {
-            editor.value = val.substring(0, start) + '    ' + val.substring(end);
-            editor.selectionStart = editor.selectionEnd = start + 4;
-          }
-          qState[PROBLEMS[currentIndex].id].code = editor.value;
-          updateLineNumbers();
-          saveState();
-        } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-          e.preventDefault();
-          if (pyReady) executeEvaluation('precheck');
-        } else if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
-          e.preventDefault();
-          const lineStart = val.lastIndexOf('\n', start - 1) + 1;
-          const currentLine = val.substring(lineStart, start);
-          const indentMatch = currentLine.match(/^(\s*)/);
-          let nextIndent = indentMatch ? indentMatch[1] : '';
-          // Strip inline comment before checking for trailing colon
-          const codeOnly = currentLine.replace(/#.*$/, '').trimEnd();
-          if (codeOnly.endsWith(':')) {
-            nextIndent += '    ';
-          }
-          const insert = '\n' + nextIndent;
-          editor.value = val.substring(0, start) + insert + val.substring(end);
-          editor.selectionStart = editor.selectionEnd = start + insert.length;
-          qState[PROBLEMS[currentIndex].id].code = editor.value;
-          updateLineNumbers();
-          saveState();
-        } else if (e.key === 'Backspace' && start === end && start >= 4) {
-          const lineStart = val.lastIndexOf('\n', start - 1) + 1;
-          const beforeCursor = val.substring(lineStart, start);
-          if (/^ +$/.test(beforeCursor) && beforeCursor.length % 4 === 0) {
-            e.preventDefault();
-            editor.value = val.substring(0, start - 4) + val.substring(end);
-            editor.selectionStart = editor.selectionEnd = start - 4;
-            qState[PROBLEMS[currentIndex].id].code = editor.value;
-            updateLineNumbers();
-            saveState();
-          }
-        }
       });
 
       document.getElementById('btn-precheck').addEventListener('click', () => executeEvaluation('precheck'));
@@ -4058,14 +4709,9 @@ _opt_result_json = json.dumps(_opt_result_obj)
         const p = PROBLEMS[currentIndex];
         const sol = p.explanation.solution;
         qState[p.id].code = sol;
-        document.getElementById('code-editor').value = sol;
-        updateLineNumbers();
+        setEditorCode(sol, false);
         saveState();
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(sol);
-          }
-        } catch (e) {}
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sol); } catch (e) {}
         showToast('已將參考寫法載入編輯器，你可以直接按 Check 驗證！', 'success');
       });
 
@@ -4088,6 +4734,39 @@ _opt_result_json = json.dumps(_opt_result_obj)
       document.getElementById('opt-prev').addEventListener('click', () => { if (optStepIdx > 0) { optStepIdx--; renderOptMentorStep(); } });
       document.getElementById('opt-next').addEventListener('click', () => { if (optTraceData && optStepIdx < optTraceData.steps.length - 1) { optStepIdx++; renderOptMentorStep(); } });
       document.getElementById('opt-last').addEventListener('click', () => { if (optTraceData && optTraceData.steps.length > 0) { optStepIdx = optTraceData.steps.length - 1; renderOptMentorStep(); } });
+      document.getElementById('btn-toggle-compare').addEventListener('click', () => {
+        const st = qState[PROBLEMS[currentIndex].id];
+        st.compareOpen = !st.compareOpen;
+        renderRefComparePane();
+      });
+      document.getElementById('btn-ref-close').addEventListener('click', () => {
+        qState[PROBLEMS[currentIndex].id].compareOpen = false;
+        renderRefComparePane();
+      });
+      document.getElementById('btn-ref-load').addEventListener('click', () => {
+        const p = PROBLEMS[currentIndex];
+        const sol = p.explanation.solution;
+        qState[p.id].code = sol;
+        setEditorCode(sol, false);
+        saveState();
+        renderRefComparePane();
+        showToast('已將參考答案載入左側編輯器。', 'success');
+      });
+      document.getElementById('btn-compare-opt').addEventListener('click', () => {
+        if (pyReady && !isExecuting) launchOptMentor(false);
+      });
+      document.getElementById('btn-opt-toggle-ref').addEventListener('click', () => {
+        optShowRefPane = !optShowRefPane;
+        renderOptMentorStep();
+      });
+      document.getElementById('opt-ref-slider').addEventListener('input', (e) => {
+        optRefStepIdx = Number(e.target.value) || 0;
+        renderOptMentorStep();
+      });
+      document.getElementById('opt-ref-first').addEventListener('click', () => { optRefStepIdx = 0; renderOptMentorStep(); });
+      document.getElementById('opt-ref-prev').addEventListener('click', () => { if (optRefStepIdx > 0) { optRefStepIdx--; renderOptMentorStep(); } });
+      document.getElementById('opt-ref-next').addEventListener('click', () => { if (optRefTraceData && optRefStepIdx < optRefTraceData.steps.length - 1) { optRefStepIdx++; renderOptMentorStep(); } });
+      document.getElementById('opt-ref-last').addEventListener('click', () => { if (optRefTraceData && optRefTraceData.steps.length > 0) { optRefStepIdx = optRefTraceData.steps.length - 1; renderOptMentorStep(); } });
 
       document.getElementById('guide-search').addEventListener('input', (e) => {
         guideSearchQuery = e.target.value;
@@ -4103,6 +4782,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
         window.lucide.createIcons();
       }
       loadSavedState();
+      initCodeEditor();
       wireEvents();
       updateSidebarVisibility();
       renderQuestionList();
@@ -4110,7 +4790,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
       renderGuideCategories();
       renderGuideGrid();
       updateRunButtonsState();
-      initPyodideEngine();
+      spawnPyWorker();
     });
   </script>
 </body>
