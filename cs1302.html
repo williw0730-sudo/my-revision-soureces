@@ -240,6 +240,182 @@
     .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
     .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
     .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  
+    /* =====================================================================
+       FULL-PAGE DARK MODE (matches the CodeMirror dark IDE palette)
+       ===================================================================== */
+    body.dark-mode {
+      background: linear-gradient(180deg, #0b1120 0%, #0f172a 55%, #111827 100%);
+      color: #e2e8f0;
+    }
+    body.dark-mode header {
+      background: rgba(15, 23, 42, 0.88) !important;
+      border-bottom-color: #1e293b !important;
+    }
+    body.dark-mode nav {
+      background: rgba(30, 41, 59, 0.9) !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .studio-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-color: #1e293b;
+      box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.55);
+    }
+    /* Surfaces */
+    body.dark-mode .bg-white,
+    body.dark-mode .bg-white\/85 { background-color: #0f172a !important; }
+    body.dark-mode .bg-slate-50,
+    body.dark-mode .bg-slate-50\/80,
+    body.dark-mode .bg-slate-50\/90,
+    body.dark-mode .bg-slate-50\/50 { background-color: #162033 !important; }
+    body.dark-mode .bg-slate-100,
+    body.dark-mode .bg-slate-100\/90 { background-color: #1e293b !important; }
+    body.dark-mode .bg-slate-200 { background-color: #334155 !important; }
+    body.dark-mode .hover\:bg-slate-50:hover,
+    body.dark-mode .hover\:bg-slate-100:hover,
+    body.dark-mode .hover\:bg-slate-100\/80:hover { background-color: #1e293b !important; }
+    body.dark-mode .hover\:bg-slate-200:hover { background-color: #334155 !important; }
+
+    /* Gradients & tinted surfaces */
+    body.dark-mode .from-slate-50 { --tw-gradient-from: #131c2e !important; --tw-gradient-to: rgba(19, 28, 46, 0) !important; }
+    body.dark-mode .to-indigo-50\/40 { --tw-gradient-to: rgba(49, 46, 129, 0.25) !important; }
+    body.dark-mode .from-indigo-50 { --tw-gradient-from: #172038 !important; }
+    body.dark-mode .from-indigo-50\/90 { --tw-gradient-from: rgba(30, 41, 59, 0.92) !important; }
+    body.dark-mode .via-blue-50 { --tw-gradient-via: #16223b !important; }
+    body.dark-mode .to-sky-50,
+    body.dark-mode .to-blue-50\/70 { --tw-gradient-to: #0f1b33 !important; }
+    body.dark-mode .from-purple-50 { --tw-gradient-from: #1f1735 !important; }
+    body.dark-mode .to-indigo-50\/70 { --tw-gradient-to: #172038 !important; }
+
+    body.dark-mode .bg-indigo-50,
+    body.dark-mode .bg-indigo-50\/80,
+    body.dark-mode .bg-indigo-50\/90,
+    body.dark-mode .bg-indigo-50\/40 { background-color: rgba(67, 56, 202, 0.22) !important; }
+    body.dark-mode .hover\:bg-indigo-100:hover { background-color: rgba(67, 56, 202, 0.35) !important; }
+    body.dark-mode .bg-purple-50,
+    body.dark-mode .bg-purple-50\/20 { background-color: rgba(126, 34, 206, 0.18) !important; }
+    body.dark-mode .hover\:bg-purple-100:hover { background-color: rgba(126, 34, 206, 0.3) !important; }
+    body.dark-mode .bg-emerald-50,
+    body.dark-mode .bg-emerald-50\/70,
+    body.dark-mode .bg-emerald-50\/30,
+    body.dark-mode .bg-emerald-50\/25 { background-color: rgba(16, 185, 129, 0.14) !important; }
+    body.dark-mode .hover\:bg-emerald-100:hover { background-color: rgba(16, 185, 129, 0.24) !important; }
+    body.dark-mode .bg-amber-50,
+    body.dark-mode .bg-amber-50\/80,
+    body.dark-mode .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.14) !important; }
+    body.dark-mode .hover\:bg-amber-100:hover { background-color: rgba(245, 158, 11, 0.24) !important; }
+    body.dark-mode .bg-rose-50,
+    body.dark-mode .bg-rose-50\/90,
+    body.dark-mode .bg-red-50,
+    body.dark-mode .bg-red-50\/40 { background-color: rgba(225, 29, 72, 0.14) !important; }
+    body.dark-mode .hover\:bg-rose-100:hover { background-color: rgba(225, 29, 72, 0.24) !important; }
+
+    /* Borders */
+    body.dark-mode .border-slate-100,
+    body.dark-mode .border-slate-200,
+    body.dark-mode .border-slate-200\/80,
+    body.dark-mode .border-slate-200\/70,
+    body.dark-mode .border-slate-300 { border-color: #334155 !important; }
+    body.dark-mode .border-indigo-200,
+    body.dark-mode .border-indigo-200\/90,
+    body.dark-mode .border-indigo-200\/70 { border-color: rgba(99, 102, 241, 0.45) !important; }
+    body.dark-mode .border-purple-200,
+    body.dark-mode .border-purple-200\/90,
+    body.dark-mode .border-purple-200\/80,
+    body.dark-mode .border-purple-200\/70,
+    body.dark-mode .border-purple-300 { border-color: rgba(168, 85, 247, 0.45) !important; }
+    body.dark-mode .border-emerald-200,
+    body.dark-mode .border-emerald-200\/70,
+    body.dark-mode .border-emerald-300 { border-color: rgba(52, 211, 153, 0.45) !important; }
+    body.dark-mode .border-amber-200,
+    body.dark-mode .border-amber-200\/90,
+    body.dark-mode .border-amber-300 { border-color: rgba(251, 191, 36, 0.4) !important; }
+    body.dark-mode .border-rose-200,
+    body.dark-mode .border-red-200 { border-color: rgba(251, 113, 133, 0.45) !important; }
+
+    /* Text colors */
+    body.dark-mode .text-slate-900 { color: #f8fafc !important; }
+    body.dark-mode .text-slate-800 { color: #e2e8f0 !important; }
+    body.dark-mode .text-slate-700 { color: #cbd5e1 !important; }
+    body.dark-mode .text-slate-600 { color: #94a3b8 !important; }
+    body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+    body.dark-mode .text-indigo-900,
+    body.dark-mode .text-indigo-800,
+    body.dark-mode .text-indigo-700 { color: #a5b4fc !important; }
+    body.dark-mode #btn-opt-toggle-user { color: #d8b4fe !important; }
+    body.dark-mode #btn-opt-toggle-user:hover { color: #f3e8ff !important; }
+    body.dark-mode #btn-opt-toggle-ref { color: #a5b4fc !important; }
+    body.dark-mode #btn-opt-toggle-ref:hover { color: #e0e7ff !important; }
+    body.dark-mode .text-purple-950,
+    body.dark-mode .text-purple-900,
+    body.dark-mode .text-purple-800,
+    body.dark-mode .text-purple-700 { color: #d8b4fe !important; }
+    body.dark-mode .text-emerald-900,
+    body.dark-mode .text-emerald-800,
+    body.dark-mode .text-emerald-700 { color: #6ee7b7 !important; }
+    body.dark-mode .text-amber-900,
+    body.dark-mode .text-amber-800,
+    body.dark-mode .text-amber-700 { color: #fcd34d !important; }
+    body.dark-mode .text-rose-900,
+    body.dark-mode .text-rose-800,
+    body.dark-mode .text-rose-700,
+    body.dark-mode .text-red-900,
+    body.dark-mode .text-red-800,
+    body.dark-mode .text-red-700 { color: #fda4af !important; }
+    body.dark-mode .text-rose-600 { color: #fb7185 !important; }
+    body.dark-mode .text-sky-800 { color: #7dd3fc !important; }
+    body.dark-mode .text-orange-800 { color: #fdba74 !important; }
+    body.dark-mode .text-cyan-800 { color: #67e8f9 !important; }
+
+    /* Topic & Difficulty badges in dark mode */
+    body.dark-mode .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.25) !important; }
+    body.dark-mode .bg-purple-100 { background-color: rgba(168, 85, 247, 0.25) !important; }
+    body.dark-mode .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.25) !important; }
+    body.dark-mode .bg-amber-100 { background-color: rgba(245, 158, 11, 0.25) !important; }
+    body.dark-mode .bg-rose-100,
+    body.dark-mode .bg-red-100 { background-color: rgba(244, 63, 94, 0.25) !important; }
+    body.dark-mode .bg-sky-100 { background-color: rgba(14, 165, 233, 0.25) !important; }
+    body.dark-mode .bg-orange-100 { background-color: rgba(249, 115, 22, 0.25) !important; }
+    body.dark-mode .bg-cyan-100 { background-color: rgba(6, 182, 212, 0.25) !important; }
+
+    /* CodeRunner tables & inline inputs */
+    body.dark-mode .coderunner-example-table,
+    body.dark-mode .coderunner-result-table {
+      border-color: #334155;
+      background-color: #0b1120;
+    }
+    body.dark-mode .coderunner-example-table th,
+    body.dark-mode .coderunner-result-table th {
+      background: #162033;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    body.dark-mode .coderunner-example-table td,
+    body.dark-mode .coderunner-result-table td {
+      border-color: #1e293b;
+      color: #e2e8f0;
+    }
+    body.dark-mode input[type="text"],
+    body.dark-mode textarea:not(.code-input) {
+      background-color: #0b1120 !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode kbd {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #cbd5e1 !important;
+    }
+    /* OPT Mentor trace lines & banners in dark mode */
+    body.dark-mode .opt-line-next { background: rgba(239, 68, 68, 0.2); border-left-color: #f87171; }
+    body.dark-mode .opt-line-prev { background: rgba(34, 197, 94, 0.18); border-left-color: #4ade80; }
+    body.dark-mode .opt-line-err  { background: rgba(220, 38, 38, 0.3); border-left-color: #ef4444; }
+    body.dark-mode .pass-banner { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.5); color: #6ee7b7; }
+    body.dark-mode .fail-banner { background: rgba(225, 29, 72, 0.2); border-color: rgba(251, 113, 133, 0.5); color: #fda4af; }
+    body.dark-mode .warn-banner { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.5); color: #fcd34d; }
+    body.dark-mode .scrollbar-thin::-webkit-scrollbar-thumb { background: #334155; }
+    body.dark-mode .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #475569; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -253,7 +429,7 @@
         </div>
         <div class="truncate">
           <h1 class="text-sm sm:text-[15px] font-extrabold text-slate-900 tracking-tight truncate">CS1302 Python Final Studio</h1>
-          <p class="text-[11px] text-slate-500 hidden md:block">50 題全英文分級題庫 · Mock Exam 模擬考 · 防卡死沙盒 · OPT Mentor</p>
+          <p id="site-subtitle" class="text-[11px] text-slate-500 hidden md:block">全英文分級題庫 · Mock Exam 模擬考 · 防卡死沙盒 · OPT Mentor</p>
         </div>
       </div>
 
@@ -273,11 +449,15 @@
         </button>
       </nav>
 
-      <!-- Score + Pyodide Worker Status -->
+      <!-- Page Theme Toggle + Score + Pyodide Worker Status -->
       <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-page-theme" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold transition" title="切換全頁深色／淺色主題">
+          <i id="page-theme-icon" data-lucide="moon" class="w-3.5 h-3.5 text-indigo-600"></i>
+          <span id="page-theme-label" class="hidden sm:inline">深色模式</span>
+        </button>
         <div id="score-pill" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200/70 text-xs font-semibold text-indigo-800">
           <i data-lucide="award" class="w-3.5 h-3.5 text-amber-500"></i>
-          <span id="total-score-text">0.0 / 420.0</span>
+          <span id="total-score-text">0.0 / 0.0</span>
         </div>
         <div id="py-status" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-medium">
           <span id="py-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
@@ -302,6 +482,9 @@
             <button type="button" data-exam="A" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm">Mock Exam A (100分)</button>
             <button type="button" data-exam="B" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mock Exam B (100分)</button>
             <button type="button" data-exam="C" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mock Exam C (100分)</button>
+            <button type="button" data-exam="D" title="仿 22A / 23A：公式題 + 一行集合題 + closure / generator / decorator / 遞迴" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mock Exam D · 仿 22A/23A (100分)</button>
+            <button type="button" data-exam="E" title="仿 24A：公式 + closure + *args + 字串 + 遞迴 + decorator" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mock Exam E · 仿 24A (100分)</button>
+            <button type="button" data-exam="F" title="針對 20A–24A 失分點：repeat decorator、generator send、lru_cache、divmod、sieve…" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100">Mock Exam F · 弱點補強 (100分)</button>
             <button type="button" data-exam="R" class="exam-set-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 border border-purple-300 text-purple-800 hover:bg-purple-100">從 50 題庫隨機抽卷 (100分)</button>
           </div>
         </div>
@@ -345,11 +528,16 @@
           <div class="flex items-center justify-between mb-2.5">
             <h2 class="text-[13px] font-bold text-slate-800 flex items-center gap-1.5">
               <i data-lucide="list-checks" class="w-4 h-4 text-indigo-600"></i>
-              <span>題目清單 (50 題)</span>
+              <span id="list-title-text">題目清單</span>
             </h2>
-            <span id="solved-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">0 / 50 完成</span>
+            <span id="solved-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">0 / 0 完成</span>
           </div>
 
+          <div class="flex items-center gap-1.5 mb-2">
+            <input id="question-search" type="text" placeholder="搜尋題目（名稱 / 主題 / 編號）" class="flex-1 min-w-0 px-2.5 py-1 text-[11.5px] border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 bg-white" />
+            <label class="flex items-center gap-1 text-[11px] text-slate-600 shrink-0 cursor-pointer select-none"><input id="only-unsolved" type="checkbox" class="accent-indigo-600" />只看未完成</label>
+          </div>
+          <button id="btn-next-unsolved" type="button" class="w-full mb-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">跳到下一個未完成的題目 →</button>
           <!-- Topic Filter Pills -->
           <div id="topic-filters" class="flex flex-wrap gap-1 mb-2.5">
             <button type="button" data-topic="all" class="topic-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white">全部 (50)</button>
@@ -360,6 +548,8 @@
             <button type="button" data-topic="List, Dict & Set" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">List/Dict/Set</button>
             <button type="button" data-topic="String" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">String</button>
             <button type="button" data-topic="Math & Loops" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Math &amp; Loops</button>
+            <button type="button" data-topic="Closure" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Closure</button>
+            <button type="button" data-topic="Formula" class="topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Formula</button>
           </div>
 
           <!-- Difficulty Filter Pills -->
@@ -570,8 +760,11 @@
 
             <!-- Match/Diff Status Bar -->
             <div id="opt-diff-bar" class="hidden rounded-lg px-3 py-1.5 text-[11.5px] font-medium flex flex-wrap items-center justify-between gap-2 bg-indigo-50/80 border border-indigo-200 text-indigo-900">
-              <span id="opt-diff-bar-text">偵測到你的程式碼與參考答案不同，已在右側並排展示「參考答案的 OPT Mentor 執行步驟」方便對照。</span>
-              <button id="btn-opt-toggle-ref" type="button" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 underline">隱藏右側參考對照</button>
+              <span id="opt-diff-bar-text">目前僅追蹤你的程式碼。</span>
+              <div class="flex items-center gap-3 shrink-0">
+                <button id="btn-opt-toggle-user" type="button" class="hidden text-[11px] font-semibold text-purple-700 hover:text-purple-900 underline">隱藏我的程式碼追蹤（只看參考答案）</button>
+                <button id="btn-opt-toggle-ref" type="button" class="hidden text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 underline">隱藏右側參考對照</button>
+              </div>
             </div>
 
             <!-- Dual OPT Mentor Wrapper: Single column if identical, Side-by-Side (12-col) if different -->
@@ -764,16 +957,19 @@
     <div class="studio-card p-4 space-y-3.5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-[15px] font-bold text-slate-900">Python 常用函數與方法速查（按用途分類，共 <span id="guide-count-total">56</span> 項）</h2>
+          <h2 class="text-[15px] font-bold text-slate-900">Python 常用函數與方法速查（按用途分類，共 <span id="guide-count-total">0</span> 項）</h2>
           <p class="text-xs text-slate-500 mt-0.5">涵蓋課本與考綱所有常用方法與語法，點「▶ 試跑範例」即可在獨立防卡死沙盒中即時驗證輸出。</p>
         </div>
         <div class="relative w-full sm:w-72">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="guide-search" type="text" placeholder="搜尋 append、pop、try、enumerate..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 bg-white" />
+          <input id="guide-search" type="text" placeholder="搜尋 append、pop、try，或「24A」「Quiz 7」找考過的..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 bg-white" />
         </div>
       </div>
 
-      <div id="guide-categories" class="flex flex-wrap gap-1.5"></div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="guide-categories" class="flex flex-wrap gap-1.5"></div>
+        <label class="flex items-center gap-1.5 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 cursor-pointer select-none"><input id="guide-seen-only" type="checkbox" class="accent-amber-600" />只看「考過」的項目</label>
+      </div>
     </div>
 
     <div id="guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
@@ -822,9 +1018,9 @@
         ],
         explanation: {
           steps: [
-            '因為裝飾器帶參數 <code>@clamp_return(0, 100)</code>，固定寫三層函數：外層收 <code>(low, high)</code>、中層 <code>decorator(f)</code> 收原函數、內層 <code>wrapper(*args, **kwargs)</code> 接實際參數。',
-            '在 <code>wrapper</code> 上方加 <code>@wraps(f)</code> 以保留 <code>__name__</code> 與 <code>__doc__</code>。',
-            '計算 <code>res = f(*args, **kwargs)</code> 後，用 <code>if/elif/else</code> 或 <code>max(low, min(high, res))</code> 夾限回傳。'
+            "因為裝飾器帶參數 <code>@clamp_return(0, 100)</code>，固定寫三層函數：外層收 <code>(low, high)</code>、中層 <code>decorator(f)</code> 收原函數、內層 <code>wrapper(*args, **kwargs)</code> 接實際參數。",
+            "在 <code>wrapper</code> 上方加 <code>@wraps(f)</code> 以保留 <code>__name__</code> 與 <code>__doc__</code>。",
+            "計算 <code>res = f(*args, **kwargs)</code> 後，依序用兩個 <code>if</code> 判斷：小於 <code>low</code> 回傳 <code>low</code>、大於 <code>high</code> 回傳 <code>high</code>，否則回傳 <code>res</code>。"
           ],
           solution: `from functools import wraps\n\ndef clamp_return(low, high):\n    def decorator(f):\n        @wraps(f)\n        def wrapper(*args, **kwargs):\n            res = f(*args, **kwargs)\n            if res < low:\n                return low\n            if res > high:\n                return high\n            return res\n        return wrapper\n    return decorator`,
           pitfalls: [
@@ -873,10 +1069,10 @@
         ],
         explanation: {
           steps: [
-            '在 <code>trace_depth(f)</code> 建立 <code>depth = 0</code> 與 <code>max_depth = 0</code>。',
-            '進入 <code>wrapper</code> 時宣告 <code>nonlocal depth, max_depth</code>，將 <code>depth += 1</code> 並更新 <code>max_depth = max(max_depth, depth)</code>。',
-            '呼叫 <code>res = f(*args, **kwargs)</code>，完成後將 <code>depth -= 1</code>。',
-            '當 <code>depth == 0</code> 代表最外層呼叫結束，印出 <code>f"Max depth: {max_depth}"</code> 並重置 <code>max_depth = 0</code>，最後回傳 <code>res</code>。'
+            "在 <code>trace_depth(f)</code> 建立 <code>depth = 0</code> 與 <code>max_depth = 0</code>。",
+            "進入 <code>wrapper</code> 時宣告 <code>nonlocal depth, max_depth</code>，將 <code>depth += 1</code>，若 <code>depth > max_depth</code> 就將 <code>max_depth</code> 更新為 <code>depth</code>。",
+            "呼叫 <code>res = f(*args, **kwargs)</code>，完成後將 <code>depth -= 1</code>。",
+            "當 <code>depth == 0</code> 代表最外層呼叫結束，印出 <code>f\"Max depth: {max_depth}\"</code> 並重置 <code>max_depth = 0</code>，最後回傳 <code>res</code>。"
           ],
           solution: `from functools import wraps\n\ndef trace_depth(f):\n    depth = 0\n    max_depth = 0\n    @wraps(f)\n    def wrapper(*args, **kwargs):\n        nonlocal depth, max_depth\n        depth += 1\n        if depth > max_depth:\n            max_depth = depth\n        res = f(*args, **kwargs)\n        depth -= 1\n        if depth == 0:\n            print(f"Max depth: {max_depth}")\n            max_depth = 0\n        return res\n    return wrapper`,
           pitfalls: [
@@ -1074,11 +1270,11 @@
         ],
         explanation: {
           steps: [
-            '設定計數器 <code>count = 0</code>，迴圈條件為 <code>while limit is None or count < limit:</code>。',
-            '先 <code>yield n</code> 再將 <code>count += 1</code>；若 <code>n == 1</code> 立刻 <code>break</code>。',
-            '依奇偶更新 <code>n = n // 2 if n % 2 == 0 else 3 * n + 1</code>。'
+            "設定計數器 <code>count = 0</code>，迴圈條件為 <code>while limit is None or count < limit:</code>。",
+            "先 <code>yield n</code> 再將 <code>count += 1</code>；若 <code>n == 1</code> 立刻 <code>break</code>。",
+            "用 <code>if / else</code> 依奇偶更新 <code>n</code>：偶數做 <code>n = n // 2</code>，奇數做 <code>n = 3 * n + 1</code>。"
           ],
-          solution: `def collatz_gen(n, limit=None):\n    count = 0\n    while limit is None or count < limit:\n        yield n\n        count += 1\n        if n == 1:\n            break\n        n = n // 2 if n % 2 == 0 else 3 * n + 1`,
+          solution: `def collatz_gen(n, limit=None):\n    count = 0\n    while limit is None or count < limit:\n        yield n\n        count += 1\n        if n == 1:\n            break\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n`,
           pitfalls: [
             '不能用 <code>if limit:</code>，因為 <code>limit=0</code> 會被當成 <code>False</code>（無上限）。',
             '必須使用 <code>yield</code> 回傳 generator，不能回傳 <code>list</code>。'
@@ -1273,11 +1469,11 @@
         ],
         explanation: {
           steps: [
-            '依序用 <code>isinstance</code> 判斷 <code>list</code>、<code>tuple</code>、<code>dict</code>，各自建立全新容器並對內部元素遞迴呼叫 <code>deep_replace</code>。',
-            '因為每層都新建容器，天然不會修改原物件。',
-            '葉節點必須用 <code>type(obj) is type(old) and obj == old</code> 才能避開 <code>True == 1</code> / <code>False == 0</code> 的陷阱。'
+            "依序用 <code>isinstance</code> 判斷 <code>list</code>、<code>tuple</code>、<code>dict</code>：先建立空容器，再用 <code>for</code> 迴圈逐一對內部元素遞迴呼叫 <code>deep_replace</code> 後放入新容器（<code>tuple</code> 最後轉成 <code>tuple(items)</code>）。",
+            "因為每層都新建容器，天然不會修改原物件。",
+            "葉節點必須用 <code>type(obj) is type(old) and obj == old</code> 才能避開 <code>True == 1</code> / <code>False == 0</code> 的陷阱。"
           ],
-          solution: `def deep_replace(obj, old, new):\n    if isinstance(obj, list):\n        return [deep_replace(x, old, new) for x in obj]\n    if isinstance(obj, tuple):\n        return tuple(deep_replace(x, old, new) for x in obj)\n    if isinstance(obj, dict):\n        return {k: deep_replace(v, old, new) for k, v in obj.items()}\n    if type(obj) is type(old) and obj == old:\n        return new\n    return obj`,
+          solution: `def deep_replace(obj, old, new):\n    if isinstance(obj, list):\n        result = []\n        for x in obj:\n            result.append(deep_replace(x, old, new))\n        return result\n    if isinstance(obj, tuple):\n        items = []\n        for x in obj:\n            items.append(deep_replace(x, old, new))\n        return tuple(items)\n    if isinstance(obj, dict):\n        result = {}\n        for k, v in obj.items():\n            result[k] = deep_replace(v, old, new)\n        return result\n    if type(obj) is type(old) and obj == old:\n        return new\n    return obj\n`,
           pitfalls: [
             '只寫 <code>obj == old</code> 會讓 <code>True</code> 被當成 <code>1</code> 替換掉。',
             '直接回傳原 list 或原地修改會導致原物件被 mutate 而失敗。'
@@ -1454,10 +1650,10 @@
         ],
         explanation: {
           steps: [
-            '若 <code>isinstance(data, (list, tuple))</code>，回傳 <code>sum(nested_sum(x) for x in data)</code>。',
-            '否則代表 <code>data</code> 是單一數字，直接 <code>return data</code>。'
+            "若 <code>isinstance(data, (list, tuple))</code>，先設 <code>total = 0</code>，用 <code>for x in data:</code> 逐一累加 <code>nested_sum(x)</code> 後回傳 <code>total</code>。",
+            "否則代表 <code>data</code> 是單一數字，直接 <code>return data</code>。"
           ],
-          solution: `def nested_sum(data):\n    if isinstance(data, (list, tuple)):\n        return sum(nested_sum(x) for x in data)\n    return data`,
+          solution: `def nested_sum(data):\n    if isinstance(data, (list, tuple)):\n        total = 0\n        for x in data:\n            total += nested_sum(x)\n        return total\n    return data\n`,
           pitfalls: [
             '忘記同時判斷 <code>tuple</code>（只寫 <code>isinstance(data, list)</code>）會在遇到 tuple 時報 <code>TypeError</code>。'
           ]
@@ -1583,10 +1779,11 @@
         ],
         explanation: {
           steps: [
-            '用 <code>zip(*mat)</code> 把每一列解包後按欄配對，會得到每一欄的 tuple。',
-            '再用 list comprehension <code>[list(col) for col in zip(*mat)]</code> 轉成 2D list；當 <code>mat</code> 為空時 <code>zip(*[])</code> 自然產生 <code>[]</code>。'
+            "先建立空列表 <code>result = []</code>，若 <code>mat</code> 為空直接回傳 <code>result</code>。",
+            "取得原矩陣的列數 <code>rows = len(mat)</code> 與欄數 <code>cols = len(mat[0])</code>。",
+            "外層用 <code>for j in range(cols):</code> 逐欄建立 <code>new_row = []</code>，內層用 <code>for i in range(rows):</code> 把 <code>mat[i][j]</code> 依序加入 <code>new_row</code>，最後把每一列加進 <code>result</code> 回傳。"
           ],
-          solution: `def matrix_transpose(mat):\n    return [list(col) for col in zip(*mat)]`,
+          solution: `def matrix_transpose(mat):\n    result = []\n    if not mat:\n        return result\n    rows = len(mat)\n    cols = len(mat[0])\n    for j in range(cols):\n        new_row = []\n        for i in range(rows):\n            new_row.append(mat[i][j])\n        result.append(new_row)\n    return result\n`,
           pitfalls: [
             '若寫雙層索引迴圈 <code>range(len(mat[0]))</code>，在 <code>mat == []</code> 時會觸發 <code>IndexError</code>，必須先特判空矩陣。'
           ]
@@ -1621,10 +1818,11 @@
         ],
         explanation: {
           steps: [
-            '先轉成集合 <code>set(a) ^ set(b)</code> 即可一次取得「只出現在其中一邊」的對稱差集。',
-            '再用 <code>sorted(...)</code> 轉成由小到大排列的 <code>list</code> 回傳。'
+            "先把 <code>a</code>、<code>b</code> 分別轉成集合 <code>set_a = set(a)</code> 與 <code>set_b = set(b)</code>。",
+            "用對稱差集 <code>only_one = set_a ^ set_b</code> 取出「只出現在其中一邊」的元素。",
+            "最後用 <code>result = sorted(only_one)</code> 轉成由小到大排列的 <code>list</code> 回傳。"
           ],
-          solution: `def symmetric_exclusive(a, b):\n    return sorted(set(a) ^ set(b))`,
+          solution: `def symmetric_exclusive(a, b):\n    set_a = set(a)\n    set_b = set(b)\n    only_one = set_a ^ set_b\n    result = sorted(only_one)\n    return result\n`,
           pitfalls: [
             '集合 <code>set</code> 本身無序，題目要求回傳 <code>sorted list</code>，直接回傳 <code>list(set(a) ^ set(b))</code> 順序可能不對。'
           ]
@@ -1664,11 +1862,11 @@
         ],
         explanation: {
           steps: [
-            '用字典統計每個元素的出現次數：<code>counts[x] = counts.get(x, 0) + 1</code>。',
-            '用 <code>sorted(counts.keys(), key=lambda x: (-counts[x], x))</code> 同時達成「次數由大到小（加負號）」與「同次數按值由小到大」。',
-            '取前 <code>k</code> 個切片 <code>[:k]</code> 回傳。'
+            "用字典統計每個元素的出現次數：<code>counts[x] = counts.get(x, 0) + 1</code>。",
+            "寫一個輔助函數 <code>def sort_key(x): return (-counts[x], x)</code>，再用 <code>ordered = sorted(counts, key=sort_key)</code> 同時達成「次數由大到小（加負號）」與「同次數按值由小到大」。",
+            "取前 <code>k</code> 個切片 <code>ordered[:k]</code> 回傳。"
           ],
-          solution: `def top_k_frequent(seq, k):\n    counts = {}\n    for x in seq:\n        counts[x] = counts.get(x, 0) + 1\n    return sorted(counts, key=lambda x: (-counts[x], x))[:k]`,
+          solution: `def top_k_frequent(seq, k):\n    counts = {}\n    for x in seq:\n        counts[x] = counts.get(x, 0) + 1\n\n    def sort_key(x):\n        return (-counts[x], x)\n\n    ordered = sorted(counts, key=sort_key)\n    return ordered[:k]\n`,
           pitfalls: [
             '如果用 <code>reverse=True</code> 來排次數，同次數的元素也會跟著變降序！改用負號 <code>(-counts[x], x)</code> 才能一降一升。'
           ]
@@ -1748,10 +1946,10 @@
         ],
         explanation: {
           steps: [
-            '寫一個小輔助表達式過濾出英數字並轉小寫：<code>sorted(c for c in s.lower() if c.isalnum())</code>。',
-            '直接比較兩邊排序後的字元列表是否相等即可。'
+            "寫一個輔助函數 <code>clean(s)</code>：建立空列表 <code>letters = []</code>，用 <code>for c in s.lower():</code> 走過每個小寫字元，遇到 <code>c.isalnum()</code> 就加入 <code>letters</code>，最後呼叫 <code>letters.sort()</code> 回傳。",
+            "直接比較 <code>clean(s1) == clean(s2)</code> 是否相等即可。"
           ],
-          solution: `def is_anagram(s1, s2):\n    clean = lambda s: sorted(c for c in s.lower() if c.isalnum())\n    return clean(s1) == clean(s2)`,
+          solution: `def is_anagram(s1, s2):\n    def clean(s):\n        letters = []\n        for c in s.lower():\n            if c.isalnum():\n                letters.append(c)\n        letters.sort()\n        return letters\n\n    return clean(s1) == clean(s2)\n`,
           pitfalls: [
             '不能用 <code>set(s1) == set(s2)</code>，因為集合會把重複字元去掉，導致 <code>"aab"</code> 與 <code>"abb"</code> 誤判為 True！'
           ]
@@ -1786,10 +1984,10 @@
         ],
         explanation: {
           steps: [
-            '把所有非數字字元替換成空格：<code>cleaned = "".join(c if c.isdigit() else " " for c in text)</code>。',
-            '呼叫 <code>cleaned.split()</code> 即可切出所有連續數字段落，再轉成 <code>int</code> 列表回傳。'
+            "建立空字串 <code>cleaned = \"\"</code>，用 <code>for c in text:</code> 逐字檢查：數字保留原字元，非數字替換成空格 <code>\" \"</code>。",
+            "建立空列表 <code>result = []</code>，用 <code>for token in cleaned.split():</code> 走過切出來的連續數字段落，逐一轉成 <code>int(token)</code> 加入 <code>result</code> 回傳。"
           ],
-          solution: `def extract_integers(text):\n    cleaned = "".join(c if c.isdigit() else " " for c in text)\n    return [int(tok) for tok in cleaned.split()]`,
+          solution: `def extract_integers(text):\n    cleaned = ""\n    for c in text:\n        if c.isdigit():\n            cleaned += c\n        else:\n            cleaned += " "\n    result = []\n    for token in cleaned.split():\n        result.append(int(token))\n    return result\n`,
           pitfalls: [
             '如果用手動迴圈組數字，忘記在迴圈結束後處理結尾的數字（如 <code>"42-100+5"</code> 最後的 <code>5</code>）會漏掉最後一個數。'
           ]
@@ -2128,11 +2326,11 @@
         ],
         explanation: {
           steps: [
-            '寫一個內部遞迴函數 <code>helper(idx)</code>：當 <code>idx == len(items)</code> 回傳 <code>[()]</code>。',
-            '先算出不含當前元素的子集 <code>rest = helper(idx + 1)</code>，再加上含當前元素的 <code>[(items[idx],) + sub for sub in rest]</code>。',
-            '最後用 <code>sorted(res, key=lambda t: (len(t), t))</code> 排序回傳。'
+            "寫一個內部遞迴函數 <code>helper(i)</code>：當 <code>i == len(items)</code> 回傳 <code>[()]</code>。",
+            "先算出不含當前元素的子集 <code>rest = helper(i + 1)</code>，再建立 <code>with_item = []</code>，用 <code>for sub in rest:</code> 把 <code>(items[i],) + sub</code> 逐一加入，最後回傳 <code>rest + with_item</code>。",
+            "寫輔助函數 <code>def sort_key(t): return (len(t), t)</code>，再用 <code>sorted(helper(0), key=sort_key)</code> 排序回傳。"
           ],
-          solution: `def generate_subsets(items):\n    def helper(i):\n        if i == len(items):\n            return [()]\n        rest = helper(i + 1)\n        return rest + [(items[i],) + sub for sub in rest]\n    return sorted(helper(0), key=lambda t: (len(t), t))`,
+          solution: `def generate_subsets(items):\n    def helper(i):\n        if i == len(items):\n            return [()]\n        rest = helper(i + 1)\n        with_item = []\n        for sub in rest:\n            with_item.append((items[i],) + sub)\n        return rest + with_item\n\n    def sort_key(t):\n        return (len(t), t)\n\n    return sorted(helper(0), key=sort_key)\n`,
           pitfalls: [
             'Base case <code>items == []</code> 必須回傳 <code>[()]</code>（包含一個空 tuple 的列表），而不是 <code>[]</code>，否則所有結果都會是空的！'
           ]
@@ -2163,8 +2361,11 @@
         publicTests: [{ code: `print(digit_root(9875))\nprint(digit_root(0))\nprint(digit_root(7))`, expected: `2\n0\n7`, mode: 'stdout' }],
         hiddenTests: [{ label: '大整數與 9 的倍數', code: `assert digit_root(999999) == 9\nassert digit_root(123456789) == 9\nassert digit_root(10) == 1`, expected: '', mode: 'assert' }],
         explanation: {
-          steps: ['當 <code>n >= 10</code> 時反覆把各位數加總：<code>n = sum(int(d) for d in str(n))</code>，最後回傳 <code>n</code>。'],
-          solution: `def digit_root(n):\n    while n >= 10:\n        n = sum(int(d) for d in str(n))\n    return n`,
+          steps: [
+            "用 <code>while n >= 10:</code> 持續縮減，直到剩下個位數。",
+            "每輪先設 <code>total = 0</code>，用 <code>for d in str(n):</code> 逐位轉成 <code>int(d)</code> 累加到 <code>total</code>，再更新 <code>n = total</code>，跳出迴圈後回傳 <code>n</code>。"
+          ],
+          solution: `def digit_root(n):\n    while n >= 10:\n        total = 0\n        for d in str(n):\n            total += int(d)\n        n = total\n    return n\n`,
           pitfalls: ['注意 <code>n == 0</code> 應回傳 <code>0</code>，而 <code>9</code> 的正倍數應回傳 <code>9</code>。']
         }
       },
@@ -2177,8 +2378,11 @@
         publicTests: [{ code: `from math import isclose\nassert isclose(euclidean_distance((0, 0), (3, 4)), 5.0)\nassert isclose(euclidean_distance([1, 2, 3], [1, 2, 3]), 0.0)\nprint('OK')`, expected: `OK`, mode: 'stdout' }],
         hiddenTests: [{ label: '高維度與負座標', code: `from math import isclose\nassert isclose(euclidean_distance((-1, -2, -3), (2, 2, -3)), 5.0)\nassert isclose(euclidean_distance((), ()), 0.0)`, expected: '', mode: 'assert' }],
         explanation: {
-          steps: ['用 <code>zip(p, q)</code> 配對各維度座標，將差值平方加總後開根號 <code>** 0.5</code>。'],
-          solution: `def euclidean_distance(p, q):\n    return sum((a - b) ** 2 for a, b in zip(p, q)) ** 0.5`,
+          steps: [
+            "先設 <code>total = 0</code>，用 <code>for a, b in zip(p, q):</code> 逐維配對各座標，把差值平方 <code>(a - b) ** 2</code> 累加到 <code>total</code>。",
+            "迴圈結束後回傳 <code>total ** 0.5</code> 開根號。"
+          ],
+          solution: `def euclidean_distance(p, q):\n    total = 0\n    for a, b in zip(p, q):\n        total += (a - b) ** 2\n    return total ** 0.5\n`,
           pitfalls: ['空座標組時 <code>sum([])</code> 為 <code>0</code>，<code>0 ** 0.5</code> 正好回傳 <code>0.0</code>。']
         }
       },
@@ -2219,8 +2423,11 @@
         publicTests: [{ code: `print(snake_to_camel('my_var_name'))\nprint(snake_to_camel('__hello__world_'))`, expected: `myVarName\nhelloWorld`, mode: 'stdout' }],
         hiddenTests: [{ label: '空字串、純底線與單字', code: `assert snake_to_camel('') == ''\nassert snake_to_camel('___') == ''\nassert snake_to_camel('TOTAL') == 'total'`, expected: '', mode: 'assert' }],
         explanation: {
-          steps: ['用 <code>parts = [p for p in s.split("_") if p]</code> 切開並過濾空段。', '若 <code>parts</code> 為空回傳 <code>""</code>，否則首段 <code>.lower()</code> 加上其餘各段 <code>.capitalize()</code>。'],
-          solution: `def snake_to_camel(s):\n    parts = [p for p in s.split('_') if p]\n    if not parts:\n        return ''\n    return parts[0].lower() + ''.join(p.capitalize() for p in parts[1:])`,
+          steps: [
+            "建立空列表 <code>parts = []</code>，用 <code>for p in s.split('_'):</code> 走過切開的每一段，非空才加入 <code>parts</code>。",
+            "若 <code>parts</code> 為空回傳 <code>\"\"</code>；否則先設 <code>result = parts[0].lower()</code>，再用 <code>for p in parts[1:]:</code> 依序接上 <code>p.capitalize()</code> 後回傳。"
+          ],
+          solution: `def snake_to_camel(s):\n    parts = []\n    for p in s.split('_'):\n        if p:\n            parts.append(p)\n    if not parts:\n        return ''\n    result = parts[0].lower()\n    for p in parts[1:]:\n        result += p.capitalize()\n    return result\n`,
           pitfalls: ['忘記過濾空字串會在遇到雙底線 <code>__</code> 或首尾底線時出錯。']
         }
       },
@@ -2233,8 +2440,11 @@
         publicTests: [{ code: `print(longest_word('Python makes coding super fun'))\nprint(longest_word('cat dog fox'))`, expected: `Python\ncat`, mode: 'stdout' }],
         hiddenTests: [{ label: '空白字串與換行分隔', code: `assert longest_word('   \\n\\t ') == ''\nassert longest_word('a\\nbb\\ncc\\nd') == 'bb'`, expected: '', mode: 'assert' }],
         explanation: {
-          steps: ['先用 <code>words = text.split()</code> 切詞；若為空回傳 <code>""</code>，否則用 <code>max(words, key=len)</code> 回傳第一個最長字。'],
-          solution: `def longest_word(text):\n    words = text.split()\n    return max(words, key=len) if words else ''`,
+          steps: [
+            "先用 <code>words = text.split()</code> 切詞，若為空直接回傳 <code>\"\"</code>。",
+            "設 <code>best = words[0]</code> 當目前最長字，用 <code>for w in words[1:]:</code> 逐一比較；只有嚴格大於 <code>len(w) > len(best)</code> 時才更新 <code>best = w</code>（同長度自然保留第一個），最後回傳 <code>best</code>。"
+          ],
+          solution: `def longest_word(text):\n    words = text.split()\n    if not words:\n        return ''\n    best = words[0]\n    for w in words[1:]:\n        if len(w) > len(best):\n            best = w\n    return best\n`,
           pitfalls: ['若對空列表呼叫 <code>max([])</code> 會報 <code>ValueError</code>，必須先判斷 <code>if words</code>。']
         }
       },
@@ -2290,7 +2500,7 @@
         hiddenTests: [{ label: '空 list、k=0 與 k > len(lst)', code: `assert rotate_list([], 3) == []\nassert rotate_list([1, 2, 3], 0) == [1, 2, 3]\nassert rotate_list([1, 2, 3], 7) == [3, 1, 2]`, expected: '', mode: 'assert' }],
         explanation: {
           steps: ['若 <code>not lst</code> 回傳 <code>[]</code>；否則計算 <code>k %= len(lst)</code>，當 <code>k == 0</code> 回傳 <code>lst.copy()</code>，否則回傳 <code>lst[-k:] + lst[:-k]</code>。'],
-          solution: `def rotate_list(lst, k):\n    if not lst:\n        return []\n    k %= len(lst)\n    return lst.copy() if k == 0 else lst[-k:] + lst[:-k]`,
+          solution: `def rotate_list(lst, k):\n    if not lst:\n        return []\n    k %= len(lst)\n    if k == 0:\n        return lst.copy()\n    return lst[-k:] + lst[:-k]\n`,
           pitfalls: ['當 <code>k == 0</code> 時 <code>lst[-0:] + lst[:-0]</code> 會變成 <code>lst[0:] + lst[:0]</code>（剛好正確），但明確寫 <code>if k == 0: return lst.copy()</code> 最安全；同時空列表必須先特判避免除以 0！']
         }
       },
@@ -2346,7 +2556,7 @@
         hiddenTests: [{ label: 'a < b 與互質數', code: `assert recursive_gcd(18, 48) == 6\nassert recursive_gcd(0, 9) == 9\nassert recursive_gcd(17, 13) == 1`, expected: '', mode: 'assert' }],
         explanation: {
           steps: ['Base case 為 <code>b == 0</code> 時回傳 <code>a</code>；遞迴呼叫 <code>recursive_gcd(b, a % b)</code>。'],
-          solution: `def recursive_gcd(a, b):\n    return a if b == 0 else recursive_gcd(b, a % b)`,
+          solution: `def recursive_gcd(a, b):\n    if b == 0:\n        return a\n    return recursive_gcd(b, a % b)\n`,
           pitfalls: ['當 <code>a < b</code> 時第一輪 <code>a % b == a</code> 會自動交換 <code>(b, a)</code>，不需額外判斷大小。']
         }
       },
@@ -2418,6 +2628,1345 @@
           steps: ['在 <code>once(f)</code> 內建立 <code>called = False</code> 與 <code>result = None</code>。', '在 <code>wrapper</code> 中檢查 <code>if not called:</code> 才執行 <code>result = f(*args, **kwargs)</code> 並將 <code>called = True</code>，最後回傳 <code>result</code>。'],
           solution: `from functools import wraps\n\ndef once(f):\n    called = False\n    result = None\n    @wraps(f)\n    def wrapper(*args, **kwargs):\n        nonlocal called, result\n        if not called:\n            result = f(*args, **kwargs)\n            called = True\n        return result\n    return wrapper`,
           pitfalls: ['千萬不要用 <code>if result is None:</code> 來判斷是否已執行過，否則當原函數回傳 <code>None</code> 時每次都會重新執行！']
+        }
+      },
+      // ==================== NEW (exam-style additions: Closure / Formula / ...) ====================
+      {
+        "id": "q51",
+        "number": 51,
+        "topic": "Closure",
+        "difficulty": "低",
+        "marks": 8,
+        "title": "make_counter(step=1)",
+        "promptHtml": "<p>Define a function <code class=\"text-rose-600 font-semibold\">make_counter(step=1)<\/code> that returns <strong>two functions<\/strong> <code>(up, down)<\/code> sharing one private count that starts from <code>0<\/code>:<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>Calling <code>up()<\/code> increases the count by <code>step<\/code> and <strong>prints<\/strong> the new count.<\/li><li>Calling <code>down()<\/code> decreases the count by <code>step<\/code> and <strong>prints<\/strong> the new count.<\/li><li>Both functions return <code>None<\/code>. Different calls of <code>make_counter<\/code> must NOT share their counts.<\/li><\/ul>",
+        "hint": "把 count 放在 make_counter 裡面，up / down 兩個內層函數都用 nonlocal count 去修改同一個變數，最後 return up, down。",
+        "starter": "def make_counter(step=1):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "up, down = make_counter()\nup()\nup()\ndown()\nup()",
+            "expected": "1\n2\n1\n2",
+            "mode": "stdout"
+          },
+          {
+            "code": "up, down = make_counter(5)\nup()\nup()\ndown()",
+            "expected": "5\n10\n5",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "兩個 counter 互相獨立 & 回傳 None",
+            "code": "import io, contextlib\nu1, d1 = make_counter(2)\nu2, d2 = make_counter(3)\nbuf = io.StringIO()\nwith contextlib.redirect_stdout(buf):\n    assert u1() is None\n    u2(); u1(); d2()\nassert buf.getvalue() == '2\\n3\\n4\\n0\\n'",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "一開始就 down 會變負數",
+            "code": "import io, contextlib\nu, d = make_counter(4)\nbuf = io.StringIO()\nwith contextlib.redirect_stdout(buf):\n    d(); d(); u()\nassert buf.getvalue() == '-4\\n-8\\n-4\\n'",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "用 <code>count = 0<\/code> 當作 <strong>closure 變數<\/strong>，放在 <code>make_counter<\/code> 的區域範圍內，每次呼叫 <code>make_counter<\/code> 都會建立一份新的 count。",
+            "內層 <code>up<\/code> / <code>down<\/code> 先寫 <code>nonlocal count<\/code> 再改值，否則 <code>count += step<\/code> 會被當成區域變數而出現 UnboundLocalError。",
+            "最後 <code>return up, down<\/code>（回傳函數本身，不是呼叫結果）。"
+          ],
+          "solution": "def make_counter(step=1):\n    count = 0\n\n    def up():\n        nonlocal count\n        count += step\n        print(count)\n\n    def down():\n        nonlocal count\n        count -= step\n        print(count)\n\n    return up, down\n",
+          "pitfalls": [
+            "忘記 <code>nonlocal<\/code>：<code>count += step<\/code> 會在內層建立新的區域變數，直接報 UnboundLocalError。",
+            "把 count 寫成全域變數 → 兩個 counter 會共用，hidden test 會抓到。",
+            "題目要求 <strong>print<\/strong> 新的 count（和 22A 一樣），不是 return。"
+          ]
+        }
+      },
+      {
+        "id": "q52",
+        "number": 52,
+        "topic": "Closure",
+        "difficulty": "低",
+        "marks": 7,
+        "title": "make_running_max()",
+        "promptHtml": "<p>Define a function <code class=\"text-rose-600 font-semibold\">make_running_max()<\/code> that returns a function <code>f(x)<\/code>.<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>Each call <code>f(x)<\/code> <strong>returns<\/strong> the largest number among all arguments passed to <code>f<\/code> so far, including the current <code>x<\/code>.<\/li><li>The first call simply returns its own argument. Different calls of <code>make_running_max<\/code> are independent.<\/li><\/ul>",
+        "hint": "不要用 0 當初始值（全是負數時會錯）；用 None 表示「還沒有任何資料」。",
+        "starter": "def make_running_max():\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "f = make_running_max()\nprint(f(3))\nprint(f(1))\nprint(f(7))\nprint(f(5))",
+            "expected": "3\n3\n7\n7",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "全是負數（初始值不能是 0）",
+            "code": "f = make_running_max()\nassert f(-5) == -5\nassert f(-9) == -5\nassert f(-1) == -1",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "多個 instance 獨立 & 浮點數",
+            "code": "a = make_running_max()\nb = make_running_max()\nassert a(1.5) == 1.5\nassert b(-2) == -2\nassert a(1.0) == 1.5\nassert b(0) == 0",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "用 <code>best = None<\/code> 表示還沒收到任何值。",
+            "內層函數 <code>f(x)<\/code> 用 <code>nonlocal best<\/code>；若 <code>best is None or x &gt; best<\/code> 就更新。",
+            "每次都 <code>return best<\/code>。"
+          ],
+          "solution": "def make_running_max():\n    best = None\n\n    def f(x):\n        nonlocal best\n        if best is None or x > best:\n            best = x\n        return best\n\n    return f\n",
+          "pitfalls": [
+            "初始值設成 0 或 <code>float(\"-inf\")<\/code> 以外的固定值：負數輸入會得到錯誤答案。",
+            "少寫 <code>nonlocal best<\/code> 會導致 UnboundLocalError。"
+          ]
+        }
+      },
+      {
+        "id": "q53",
+        "number": 53,
+        "topic": "Closure",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "make_streak(target)",
+        "promptHtml": "<p>Define a function <code class=\"text-rose-600 font-semibold\">make_streak(target)<\/code> that returns a function <code>hit(x)<\/code> such that:<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>If <code>x == target<\/code>, the current streak increases by 1; otherwise the streak is reset to <code>0<\/code>.<\/li><li>Each call returns the <strong>current streak length<\/strong> (an <code>int<\/code>). The streak starts from 0.<\/li><\/ul>",
+        "hint": "和 make_accumulator 一樣的 closure 結構，只是更新規則是「相等就 +1，不相等就歸零」。",
+        "starter": "def make_streak(target):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "s = make_streak('a')\nprint([s(c) for c in 'aabaaa'])",
+            "expected": "[1, 2, 0, 1, 2, 3]",
+            "mode": "stdout"
+          },
+          {
+            "code": "s = make_streak(0)\nprint(s(0), s(1), s(0), s(0))",
+            "expected": "1 0 1 2",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "兩個 streak 互相獨立",
+            "code": "a = make_streak(1)\nb = make_streak(2)\nassert [a(1), a(1), b(2), a(3), b(2), b(2)] == [1, 2, 1, 0, 2, 3]",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "一開始就不相等",
+            "code": "s = make_streak('x')\nassert s('y') == 0\nassert s('x') == 1",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "在外層建立 <code>streak = 0<\/code>。",
+            "內層 <code>hit(x)<\/code>：<code>if x == target: streak += 1<\/code>，<code>else: streak = 0<\/code>。",
+            "最後 <code>return streak<\/code>，並在外層 <code>return hit<\/code>。"
+          ],
+          "solution": "def make_streak(target):\n    streak = 0\n\n    def hit(x):\n        nonlocal streak\n        if x == target:\n            streak += 1\n        else:\n            streak = 0\n        return streak\n\n    return hit\n",
+          "pitfalls": [
+            "忘記在不相等時歸零（只做 +1）。",
+            "把 <code>return hit(...)<\/code> 寫成呼叫結果，而不是回傳函數本身。"
+          ]
+        }
+      },
+      {
+        "id": "q54",
+        "number": 54,
+        "topic": "Closure",
+        "difficulty": "中",
+        "marks": 9,
+        "title": "make_history()",
+        "promptHtml": "<p>Define a function <code class=\"text-rose-600 font-semibold\">make_history()<\/code> that returns three functions <code>(record, undo, items)<\/code> sharing one private list:<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li><code>record(x)<\/code> appends <code>x<\/code> and returns the number of stored items.<\/li><li><code>undo()<\/code> removes and returns the most recently recorded item, or <code>None<\/code> if nothing is stored.<\/li><li><code>items()<\/code> returns a <strong>new list<\/strong> (a copy) of the stored items in recorded order. Modifying the returned list must not affect the history.<\/li><\/ul>",
+        "hint": "undo 回傳 None 要用「是否為空」判斷，不能用 if item 判斷（0、空字串也是合法資料）。",
+        "starter": "def make_history():\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "record, undo, items = make_history()\nprint(record('a'))\nprint(record('b'))\nprint(items())\nprint(undo())\nprint(items())\nprint(undo(), undo())",
+            "expected": "1\n2\n['a', 'b']\nb\n['a']\na None",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "items() 回傳的是複本",
+            "code": "record, undo, items = make_history()\nrecord(1); record(2)\nlst = items()\nlst.append(99)\nassert items() == [1, 2]",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "0 / 空字串也是合法資料",
+            "code": "record, undo, items = make_history()\nrecord(0); record('')\nassert undo() == ''\nassert undo() == 0\nassert undo() is None\nassert items() == []",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "兩份 history 互相獨立",
+            "code": "r1, u1, i1 = make_history()\nr2, u2, i2 = make_history()\nr1('x')\nassert i2() == [] and u2() is None\nassert i1() == ['x']",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "外層建立 <code>data = []<\/code>，三個內層函數共用它；因為只是 <strong>mutate<\/strong> 這個 list（append / pop），不需要 <code>nonlocal<\/code>。",
+            "<code>undo<\/code> 先檢查 <code>len(data) == 0<\/code>，空的就 <code>return None<\/code>，否則 <code>return data.pop()<\/code>。",
+            "<code>items<\/code> 回傳 <code>list(data)<\/code> 或 <code>data[:]<\/code>，避免把內部 list 直接交給外部。"
+          ],
+          "solution": "def make_history():\n    data = []\n\n    def record(x):\n        data.append(x)\n        return len(data)\n\n    def undo():\n        if len(data) == 0:\n            return None\n        return data.pop()\n\n    def items():\n        return list(data)\n\n    return record, undo, items\n",
+          "pitfalls": [
+            "<code>items()<\/code> 直接 <code>return data<\/code>：外部修改會污染內部狀態。",
+            "用 <code>if data[-1]<\/code> 判斷空：資料是 0 或 \"\" 時會誤判。",
+            "只有「重新賦值」才需要 nonlocal；原地 append / pop 不需要。"
+          ]
+        }
+      },
+      {
+        "id": "q55",
+        "number": 55,
+        "topic": "Closure",
+        "difficulty": "低",
+        "marks": 7,
+        "title": "ellipse(a, b, cx=0, cy=0)",
+        "promptHtml": "<p>A point <code>(x, y)<\/code> is inside (or on) an ellipse centred at <code>(cx, cy)<\/code> with semi-axes <code>a<\/code> and <code>b<\/code> if<\/p>\n<p class=\"font-mono text-xs bg-slate-50 border border-slate-200 rounded px-3 py-2 inline-block\">((x - cx) / a)**2 + ((y - cy) / b)**2 &lt;= 1<\/p>\n<p>Define <code class=\"text-rose-600 font-semibold\">ellipse(a, b, cx=0, cy=0)<\/code> that returns a function <code>inside(x, y)<\/code> returning a <code>bool<\/code> (similar to the <code>ellipsoid<\/code> question in Mock Exam 24A).<\/p>",
+        "hint": "ellipse 把 a, b, cx, cy 固定下來（closure），inside 只負責接收 x, y 並回傳比較結果。",
+        "starter": "def ellipse(a, b, cx=0, cy=0):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "inside = ellipse(5, 8)\nprint(inside(0, 0))\nprint(inside(5, 0))\nprint(inside(5, 8))",
+            "expected": "True\nTrue\nFalse",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "平移中心 & keyword arguments",
+            "code": "inside = ellipse(2, 1, cx=10, cy=-3)\nassert inside(10, -3)\nassert inside(12, -3)\nassert not inside(10, -1.5)\nassert inside(10, -3.5)",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "回傳型別為 bool 且邊界含等號",
+            "code": "inside = ellipse(1.5, 2.5)\nassert inside(1.5, 0) is True\nassert inside(0, -2.5) is True\nassert inside(1.5, 0.001) is False",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "外層函數接收 <code>a, b, cx, cy<\/code>；內層 <code>inside(x, y)<\/code> 直接讀取它們（只讀取不需 nonlocal）。",
+            "用 <code>&lt;=<\/code> 讓邊界上的點也算在內。",
+            "<code>return inside<\/code>（不加括號）。"
+          ],
+          "solution": "def ellipse(a, b, cx=0, cy=0):\n    def inside(x, y):\n        dx = (x - cx) / a\n        dy = (y - cy) / b\n        return dx ** 2 + dy ** 2 <= 1\n    return inside\n",
+          "pitfalls": [
+            "用 <code>&lt;<\/code> 而不是 <code>&lt;=<\/code>：邊界點會被判成 False。",
+            "忘記減去中心 (cx, cy)。"
+          ]
+        }
+      },
+      {
+        "id": "q56",
+        "number": 56,
+        "topic": "Formula",
+        "difficulty": "低",
+        "marks": 8,
+        "title": "precision_recall(tp, fp, fn)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">precision_recall(tp: int, fp: int, fn: int) -&gt; tuple<\/code> that returns <code>(precision, recall)<\/code> where<\/p>\n<p class=\"font-mono text-xs bg-slate-50 border border-slate-200 rounded px-3 py-2 inline-block\">precision = tp / (tp + fp),&nbsp;&nbsp; recall = tp / (tp + fn)<\/p>\n<p>If a denominator is <code>0<\/code>, the corresponding metric is <code>0.0<\/code> (do not raise <code>ZeroDivisionError<\/code>).<\/p>",
+        "hint": "分別用 if 檢查分母是否為 0：為 0 就把該指標設成 0.0，否則才做除法。",
+        "starter": "def precision_recall(tp: int, fp: int, fn: int) -> tuple:\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "p, r = precision_recall(8, 2, 4)\nprint(f'{p:.4f} {r:.4f}')\nprint(precision_recall(0, 0, 0))\nprint(precision_recall(0, 3, 0))",
+            "expected": "0.8000 0.6667\n(0.0, 0.0)\n(0.0, 0.0)",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "完美與一半",
+            "code": "assert precision_recall(5, 0, 5) == (1.0, 0.5)\nassert precision_recall(3, 0, 0) == (1.0, 1.0)",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "回傳 tuple 且分母為 0 時只影響該指標",
+            "code": "r = precision_recall(0, 0, 4)\nassert isinstance(r, tuple) and r == (0.0, 0.0)\nr = precision_recall(2, 0, 0)\nassert r == (1.0, 1.0)\nassert precision_recall(0, 5, 0) == (0.0, 0.0)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "分別計算 precision 與 recall，各自檢查分母是否為 0。",
+            "最後 <code>return p, r<\/code>（自動組成 tuple）。"
+          ],
+          "solution": "def precision_recall(tp: int, fp: int, fn: int) -> tuple:\n    if tp + fp == 0:\n        precision = 0.0\n    else:\n        precision = tp / (tp + fp)\n    if tp + fn == 0:\n        recall = 0.0\n    else:\n        recall = tp / (tp + fn)\n    return precision, recall\n",
+          "pitfalls": [
+            "忘記處理分母為 0 → ZeroDivisionError。",
+            "用 <code>//<\/code> 做整數除法會得到 0。"
+          ]
+        }
+      },
+      {
+        "id": "q57",
+        "number": 57,
+        "topic": "Formula",
+        "difficulty": "低",
+        "marks": 7,
+        "title": "normal_pdf(x, mu=0.0, sigma=1.0)",
+        "promptHtml": "<p>The normal (Gaussian) probability density is<\/p>\n<p class=\"font-mono text-xs bg-slate-50 border border-slate-200 rounded px-3 py-2 inline-block\">f(x) = 1 / (sigma * sqrt(2 * pi)) * exp(-0.5 * ((x - mu) / sigma)**2)<\/p>\n<p>Define <code class=\"text-rose-600 font-semibold\">normal_pdf(x, mu=0.0, sigma=1.0)<\/code> returning <code>f(x)<\/code>. Use <code>pi<\/code>, <code>sqrt<\/code> and <code>exp<\/code> from the <code>math<\/code> module. <code>mu<\/code> and <code>sigma<\/code> are optional arguments.<\/p>",
+        "hint": "from math import exp, pi, sqrt；注意括號：1 / (sigma * sqrt(2 * pi)) 的分母要整段包起來。",
+        "starter": "from math import exp, pi, sqrt\n\n\ndef normal_pdf(x, mu=0.0, sigma=1.0):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(f'{normal_pdf(0):.6f}')\nprint(f'{normal_pdf(1, 0, 2):.6f}')\nprint(f'{normal_pdf(3, mu=1, sigma=0.5):.6f}')",
+            "expected": "0.398942\n0.176033\n0.000268",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "對稱性與峰值",
+            "code": "from math import isclose\nassert isclose(normal_pdf(1.7), normal_pdf(-1.7))\nassert isclose(normal_pdf(5, 5, 3), 1 / (3 * (2 * 3.141592653589793) ** 0.5))\nassert normal_pdf(0) > normal_pdf(0.1)",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "極端值不應丟例外",
+            "code": "assert normal_pdf(100) == 0.0\nassert normal_pdf(0, sigma=0.01) > 39",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "先算出前面的常數係數 <code>coefficient = 1 / (sigma * sqrt(2 * pi))</code>，再算標準化值 <code>z = (x - mu) / sigma</code>。",
+            "最後回傳 <code>coefficient * exp(-0.5 * z ** 2)</code>。",
+            "預設參數 <code>mu=0.0, sigma=1.0</code> 讓 <code>normal_pdf(0)</code> 能直接呼叫。"
+          ],
+          "solution": "from math import exp, pi, sqrt\n\n\ndef normal_pdf(x, mu=0.0, sigma=1.0):\n    coefficient = 1 / (sigma * sqrt(2 * pi))\n    z = (x - mu) / sigma\n    return coefficient * exp(-0.5 * z ** 2)\n",
+          "pitfalls": [
+            "寫成 <code>1 / sigma * sqrt(2 * pi)<\/code> 少一組括號（變成乘以 sqrt 而不是除以）。",
+            "<code>exp(-0.5 * (x - mu) / sigma ** 2)<\/code>：平方的位置錯誤。"
+          ]
+        }
+      },
+      {
+        "id": "q58",
+        "number": 58,
+        "topic": "Formula",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "entropy(p)",
+        "promptHtml": "<p>The Shannon entropy (in bits) of a probability distribution <code>p = [p0, p1, ...]<\/code> is<\/p>\n<p class=\"font-mono text-xs bg-slate-50 border border-slate-200 rounded px-3 py-2 inline-block\">H = - sum( p_k * log2(p_k) )<\/p>\n<p>Define <code class=\"text-rose-600 font-semibold\">entropy(p)<\/code> that returns <code>H<\/code>. By convention, terms with <code>p_k == 0<\/code> contribute <code>0<\/code>. Use <code>log2<\/code> from the <code>math<\/code> module.<\/p>",
+        "hint": "用 for 迴圈逐項累加，並先用 if q > 0 跳過機率為 0 的項（log2(0) 會觸發 ValueError）。",
+        "starter": "from math import log2\n\n\ndef entropy(p):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(f'{entropy([0.5, 0.5]):.3f}')\nprint(f'{entropy([0.25] * 4):.3f}')\nprint(f'{entropy([0.9, 0.1]):.3f}')",
+            "expected": "1.000\n2.000\n0.469",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "含 0 機率與確定事件",
+            "code": "from math import isclose\nassert isclose(entropy([1.0, 0.0, 0.0]), 0.0, abs_tol=1e-12)\nassert isclose(entropy([0.5, 0.0, 0.5]), 1.0)\nassert isclose(entropy([]), 0.0, abs_tol=1e-12)",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "均勻分佈 = log2(n)",
+            "code": "from math import isclose, log2\nfor n in (2, 3, 8, 10):\n    assert isclose(entropy([1 / n] * n), log2(n))",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "先設 <code>total = 0.0</code>，用 <code>for q in p:</code> 走過每個機率，只對 <code>q &gt; 0</code> 的項目累加 <code>q * log2(1 / q)</code>。",
+            "使用 <code>log2(1 / q)</code> 等價於 <code>-log2(q)</code>，可避免整體結果出現 <code>-0.0</code>。",
+            "若 <code>p</code> 為空 list，迴圈不會執行，直接回傳初始值 <code>0.0</code>。"
+          ],
+          "solution": "from math import log2\n\n\ndef entropy(p):\n    total = 0.0\n    for q in p:\n        if q > 0:\n            total += q * log2(1 / q)\n    return total\n",
+          "pitfalls": [
+            "直接算 <code>q * log2(q)<\/code> 遇到 q = 0 → ValueError: math domain error。",
+            "<code>-sum(q * log2(q) ...)<\/code> 在 q = 1 時會得到 <code>-0.0<\/code>，print 出來是 \"-0.000\"；題目用 isclose 檢查，但印出時要小心。"
+          ]
+        }
+      },
+      {
+        "id": "q59",
+        "number": 59,
+        "topic": "Formula",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "softmax(xs)",
+        "promptHtml": "<p>The softmax of a list <code>xs<\/code> is the list whose <code>i<\/code>-th entry is <code>exp(xs[i]) / sum(exp(x) for x in xs)<\/code>.<\/p>\n<p>Define <code class=\"text-rose-600 font-semibold\">softmax(xs)<\/code> returning a <strong>new list<\/strong> of floats. To avoid overflow for large inputs, use the equivalent form with <code>m = max(xs)<\/code>:<\/p>\n<p class=\"font-mono text-xs bg-slate-50 border border-slate-200 rounded px-3 py-2 inline-block\">softmax(xs)[i] = exp(xs[i] - m) / sum(exp(x - m) for x in xs)<\/p>\n<p>If <code>xs<\/code> is empty, return <code>[]<\/code>. Do not mutate <code>xs<\/code>.<\/p>",
+        "hint": "和 23A 的 logsumexp 同一招：先減去最大值 m 再取 exp，exp(1000) 會 OverflowError。",
+        "starter": "from math import exp\n\n\ndef softmax(xs):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print([f'{v:.4f}' for v in softmax([1.0, 2.0, 3.0])])\nprint(f'{sum(softmax([1000, 1001])):.4f}')",
+            "expected": "['0.0900', '0.2447', '0.6652']\n1.0000",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "均勻 / 空 list / 不改動輸入",
+            "code": "from math import isclose\nxs = [0, 0, 0, 0]\nout = softmax(xs)\nassert all(isclose(v, 0.25) for v in out)\nassert softmax([]) == []\nys = [3, 1]\nsoftmax(ys)\nassert ys == [3, 1]",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "極端值",
+            "code": "from math import isclose\nout = softmax([-1000, 0])\nassert isclose(out[0], 0.0, abs_tol=1e-12) and isclose(out[1], 1.0)\nout = softmax([1000, 1000, 1000])\nassert all(isclose(v, 1 / 3) for v in out)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "空 list 先 <code>return []</code>（避免 <code>max([])</code> 出現 ValueError）。",
+            "先找最大值 <code>m = max(xs)</code>，建立 <code>exps = []</code> 並用 <code>for x in xs:</code> 逐一放入 <code>exp(x - m)</code>，再算總和 <code>total = sum(exps)</code>。",
+            "建立 <code>result = []</code>，用 <code>for e in exps:</code> 逐一放入 <code>e / total</code> 後回傳。"
+          ],
+          "solution": "from math import exp\n\n\ndef softmax(xs):\n    if not xs:\n        return []\n    m = max(xs)\n    exps = []\n    for x in xs:\n        exps.append(exp(x - m))\n    total = sum(exps)\n    result = []\n    for e in exps:\n        result.append(e / total)\n    return result\n",
+          "pitfalls": [
+            "直接 <code>exp(x)<\/code>：x ≥ 710 就會 OverflowError。",
+            "忘記處理空輸入。"
+          ]
+        }
+      },
+      {
+        "id": "q60",
+        "number": 60,
+        "topic": "Formula",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "loan_payment(principal, annual_rate, years, per_year=12)",
+        "promptHtml": "<p>The periodic payment for a fixed-rate loan is<\/p>\n<p class=\"font-mono text-xs bg-slate-50 border border-slate-200 rounded px-3 py-2 inline-block\">M = P * i / (1 - (1 + i)**(-N)),&nbsp;&nbsp; i = annual_rate / per_year,&nbsp;&nbsp; N = years * per_year<\/p>\n<p>Define <code class=\"text-rose-600 font-semibold\">loan_payment(principal, annual_rate, years, per_year=12)<\/code> that returns <code>M<\/code>. When <code>annual_rate == 0<\/code> the formula divides by zero, so return <code>principal / N<\/code> instead.<\/p>",
+        "hint": "先算 i 與 N；annual_rate == 0 要特判；per_year 是 optional argument。",
+        "starter": "def loan_payment(principal, annual_rate, years, per_year=12):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(f'{loan_payment(100000, 0.06, 30):.2f}')\nprint(f'{loan_payment(1200, 0, 1):.2f}')\nprint(f'{loan_payment(5000, 0.12, 1, per_year=4):.2f}')",
+            "expected": "599.55\n100.00\n1345.14",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "數值檢查",
+            "code": "from math import isclose\nassert isclose(loan_payment(250000, 0.045, 15), 1912.4, rel_tol=1e-4)\nassert isclose(loan_payment(1000, 0.1, 2, 1), 576.190476, rel_tol=1e-6)",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "利率為 0（含浮點 0.0）",
+            "code": "from math import isclose\nassert isclose(loan_payment(600, 0.0, 0.5), 100.0)\nassert isclose(loan_payment(9000, 0, 5, per_year=1), 1800.0)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "先算 <code>i = annual_rate / per_year</code>、<code>n = years * per_year</code>。",
+            "若 <code>annual_rate == 0</code> 直接 <code>return principal / n</code>。",
+            "否則套公式：<code>principal * i / (1 - (1 + i) ** (-n))</code>。"
+          ],
+          "solution": "def loan_payment(principal, annual_rate, years, per_year=12):\n    i = annual_rate / per_year\n    n = years * per_year\n    if annual_rate == 0:\n        return principal / n\n    return principal * i / (1 - (1 + i) ** (-n))\n",
+          "pitfalls": [
+            "利率為 0 時分母 <code>1 - 1 = 0<\/code> → ZeroDivisionError。",
+            "<code>(1 + i) ** -n<\/code> 沒加括號時，<code>1 - (1 + i) ** -n<\/code> 仍可行，但 <code>-n<\/code> 若寫成 <code>- n ** ...<\/code> 優先順序容易錯。"
+          ]
+        }
+      },
+      {
+        "id": "q61",
+        "number": 61,
+        "topic": "Formula",
+        "difficulty": "低",
+        "marks": 7,
+        "title": "binary_profile(n)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">binary_profile(n)<\/code> that takes a non-negative integer <code>n<\/code> and returns a tuple <code>(ones, length, is_palindrome)<\/code> describing its binary representation (without the <code>0b<\/code> prefix):<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li><code>ones<\/code>: the number of <code>1<\/code> bits.<\/li><li><code>length<\/code>: the number of binary digits (<code>0<\/code> is written as <code>\"0\"<\/code>, so its length is 1).<\/li><li><code>is_palindrome<\/code>: whether the binary string reads the same forwards and backwards.<\/li><\/ul>",
+        "hint": "bin(n)[2:] 去掉 0b 前綴；字串反轉用 [::-1]；.count(\"1\") 數 1 的個數。",
+        "starter": "def binary_profile(n):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(binary_profile(5))\nprint(binary_profile(10))\nprint(binary_profile(0))",
+            "expected": "(2, 3, True)\n(2, 4, False)\n(0, 1, True)",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "各種長度",
+            "code": "assert binary_profile(255) == (8, 8, True)\nassert binary_profile(1) == (1, 1, True)\nassert binary_profile(6) == (2, 3, False)\nassert binary_profile(2 ** 20) == (1, 21, False)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "<code>b = bin(n)[2:]<\/code> 得到二進位字串。",
+            "<code>b.count(\"1\")<\/code>、<code>len(b)<\/code>、<code>b == b[::-1]<\/code> 分別對應三個值。"
+          ],
+          "solution": "def binary_profile(n):\n    b = bin(n)[2:]\n    ones = b.count(\"1\")\n    length = len(b)\n    is_palindrome = (b == b[::-1])\n    return ones, length, is_palindrome\n",
+          "pitfalls": [
+            "忘記 <code>[2:]<\/code> 去掉 \"0b\"，導致長度多 2、回文判斷錯誤。",
+            "手動除以 2 迴圈時，n = 0 要特判（長度應為 1）。"
+          ]
+        }
+      },
+      {
+        "id": "q62",
+        "number": 62,
+        "topic": "Formula",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "geometric_mean(*nums)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">geometric_mean(*nums)<\/code> that takes any number of <strong>positive<\/strong> numbers and returns their geometric mean, i.e. the <code>n<\/code>-th root of their product. If no argument is given, return <code>None<\/code>.<\/p>\n<p>To avoid overflow with huge numbers, compute it as <code>exp( (log(x1) + ... + log(xn)) / n )<\/code> using <code>exp<\/code> and <code>log<\/code> from <code>math<\/code>.<\/p>",
+        "hint": "*nums 是 tuple；len(nums) == 0 → None；其餘用 sum(log(x) for x in nums) / len(nums)。",
+        "starter": "from math import exp, log\n\n\ndef geometric_mean(*nums):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(f'{geometric_mean(2, 8):.4f}')\nprint(f'{geometric_mean(1, 10, 100):.4f}')\nprint(geometric_mean())",
+            "expected": "4.0000\n10.0000\nNone",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "單一參數與浮點數",
+            "code": "from math import isclose\nassert isclose(geometric_mean(7), 7)\nassert isclose(geometric_mean(0.5, 2), 1.0)",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "極大數不可 overflow",
+            "code": "from math import isclose\nassert isclose(geometric_mean(1e200, 1e200, 1e200), 1e200)\nassert isclose(geometric_mean(1e-200, 1e-200), 1e-200)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "沒有參數時 <code>nums == ()</code>，先 <code>return None</code>。",
+            "先設 <code>total = 0.0</code>，用 <code>for x in nums:</code> 逐一累加 <code>log(x)</code>，最後除以 <code>len(nums)</code> 再用 <code>exp(...)</code> 還原。"
+          ],
+          "solution": "from math import exp, log\n\n\ndef geometric_mean(*nums):\n    if not nums:\n        return None\n    total = 0.0\n    for x in nums:\n        total += log(x)\n    return exp(total / len(nums))\n",
+          "pitfalls": [
+            "先把所有數相乘再開 n 次方：1e200 * 1e200 會變成 <code>inf<\/code>。",
+            "忘記 <code>*<\/code>，把參數寫成 <code>nums<\/code> 後呼叫 <code>geometric_mean(2, 8)<\/code> 會 TypeError。"
+          ]
+        }
+      },
+      {
+        "id": "q63",
+        "number": 63,
+        "topic": "List, Dict & Set",
+        "difficulty": "低",
+        "marks": 7,
+        "title": "count_before_type(seq, types)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">count_before_type(seq, types)<\/code> that takes a sequence <code>seq<\/code> and a type (or a tuple of types) <code>types<\/code>, and returns the <strong>number of elements before the first element that is an instance of <code>types<\/code><\/strong>.<\/p>\n<p>If no element matches, return <code>len(seq)<\/code>. (This generalises <code>get_num<\/code> from Mock Exam 20A.)<\/p>",
+        "hint": "isinstance(x, types) 本身就接受單一型別或 tuple of types；找到第一個符合的就 return 目前的計數。",
+        "starter": "def count_before_type(seq, types):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(count_before_type([10, 20, 30, (10, 20), 40], tuple))\nprint(count_before_type(['a', 1, 2.5, 'b'], (float,)))\nprint(count_before_type([1, 2, 3], str))",
+            "expected": "3\n2\n3",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "空序列、第一個就符合、bool 也是 int",
+            "code": "assert count_before_type([], int) == 0\nassert count_before_type(['x', 1], str) == 0\nassert count_before_type([True, 2], int) == 0\nassert count_before_type([1.5, 'a', 2], (str, int)) == 1",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "tuple / str 也是 sequence",
+            "code": "assert count_before_type((1, 2, 'z', 4), str) == 2\nassert count_before_type('abc', int) == 3",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "用 <code>count = 0<\/code> 記錄已經走過幾個元素。",
+            "迴圈逐一檢查：<code>isinstance(item, types)<\/code> 為真就立刻 <code>return count<\/code>。",
+            "整個迴圈結束都沒找到，代表沒有符合者，<code>return count<\/code>（此時 count 等於 len(seq)）。"
+          ],
+          "solution": "def count_before_type(seq, types):\n    count = 0\n    for item in seq:\n        if isinstance(item, types):\n            return count\n        count += 1\n    return count\n",
+          "pitfalls": [
+            "用 <code>type(item) == types<\/code> 無法處理 tuple of types，也不支援子類別。",
+            "<code>isinstance(True, int)<\/code> 為 True，這是 Python 的特性，不是 bug。"
+          ]
+        }
+      },
+      {
+        "id": "q64",
+        "number": 64,
+        "topic": "List, Dict & Set",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "any_shared(a, b)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">any_shared(a, b)<\/code> where <code>a<\/code> and <code>b<\/code> can each be a <code>list<\/code>, <code>tuple<\/code>, <code>set<\/code> or <code>dict<\/code>. Return <code>True<\/code> if <strong>at least one<\/strong> item of <code>a<\/code> (the keys, if <code>a<\/code> is a dict) is also in <code>b<\/code> (the keys, if <code>b<\/code> is a dict); otherwise <code>False<\/code>.<\/p>\n<p>Note that <code>a<\/code> may be entirely contained in <code>b<\/code>, in which case the answer is still <code>True<\/code>.<\/p>",
+        "hint": "只要找到一個共同元素就可以 return True；整個迴圈跑完都沒找到才 return False。x in b 對 list / tuple / set / dict(看 key) 都能用。",
+        "starter": "def any_shared(a, b):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(any_shared(['a', 'b', 'c'], ('c', 1, 2, 3)))\nprint(any_shared({'a', 'b'}, {1: 'x', 2: 'y'}))\nprint(any_shared([1, 2], {1: 'z'}))",
+            "expected": "True\nFalse\nTrue",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "a 完全包含在 b 裡面（常見錯誤）",
+            "code": "assert any_shared([1, 2], [1, 2, 3]) is True\nassert any_shared('a', 'a') is True\nassert any_shared({1: 'a', 2: 'b'}, [1, 2]) is True",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "空集合、dict 只比 key",
+            "code": "assert any_shared([], [1]) is False\nassert any_shared([1], []) is False\nassert any_shared({'k': 'v'}, ['v']) is False\nassert any_shared(range(9, 15), dict.fromkeys(range(10), 0)) is True",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "逐一走過 <code>a<\/code>（dict 迴圈拿到的就是 key）。",
+            "<code>if item in b:<\/code> 成立就馬上 <code>return True<\/code>。",
+            "迴圈結束都沒有 → <code>return False<\/code>。"
+          ],
+          "solution": "def any_shared(a, b):\n    for item in a:\n        if item in b:\n            return True\n    return False\n",
+          "pitfalls": [
+            "用「共同元素個數 == len(a) 就回傳 False」這類寫法，會把 a ⊆ b 的情況判錯。",
+            "把 dict 轉成 list 會得到 key，但 <code>.values()<\/code> 才是值，題目只比 key。"
+          ]
+        }
+      },
+      {
+        "id": "q65",
+        "number": 65,
+        "topic": "List, Dict & Set",
+        "difficulty": "高",
+        "marks": 9,
+        "title": "same_items(l1, l2)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">same_items(l1, l2)<\/code> that returns <code>True<\/code> if the lists <code>l1<\/code> and <code>l2<\/code> contain the same items with the same multiplicities, ignoring order.<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>Items are compared with <code>==<\/code>; they may be <strong>unhashable<\/strong> (lists, dicts, sets) and may not be sortable.<\/li><li>Duplicates matter: <code>[1, 1, 2]<\/code> and <code>[1, 2, 2]<\/code> are NOT the same.<\/li><li>Do not mutate <code>l1<\/code> or <code>l2<\/code>.<\/li><\/ul>",
+        "hint": "不能 sort 也不能放進 set；複製 l2，對 l1 的每個元素在複製品中 remove 一個，找不到就 False。",
+        "starter": "def same_items(l1, l2):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(same_items([{}, [], set(), 0], [0, [], set(), {}]))\nprint(same_items([1, 1, 2], [1, 2, 2]))\nprint(same_items([1, 1], [1]))",
+            "expected": "True\nFalse\nFalse",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "重複元素與巢狀 list",
+            "code": "assert same_items([[1], [1], [2]], [[2], [1], [1]]) is True\nassert same_items([[1], [2], [2]], [[1], [1], [2]]) is False\nassert same_items([], []) is True",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "不可 mutate 輸入",
+            "code": "a = [3, [1], 3]\nb = [[1], 3, 3]\nassert same_items(a, b) is True\nassert a == [3, [1], 3] and b == [[1], 3, 3]",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "長度不同必定不相等，先 <code>return False<\/code>。",
+            "<code>remaining = list(l2)<\/code> 複製一份，避免改動原本的 l2。",
+            "對 l1 每個元素 <code>x<\/code>：若 <code>x<\/code> 在 remaining 中就 <code>remaining.remove(x)<\/code>（只移除一個），否則 <code>return False<\/code>。",
+            "全部配對成功 → <code>return True<\/code>。"
+          ],
+          "solution": "def same_items(l1, l2):\n    if len(l1) != len(l2):\n        return False\n    remaining = list(l2)\n    for x in l1:\n        if x in remaining:\n            remaining.remove(x)\n        else:\n            return False\n    return True\n",
+          "pitfalls": [
+            "只檢查「l1 的每個元素都在 l2 裡」+ 長度相同：<code>[1,1,2]<\/code> vs <code>[1,2,2]<\/code> 會被誤判成 True（Mock 23A 的測資沒抓到這個漏洞，但真正的 hidden tests 可能會）。",
+            "用 <code>sorted()<\/code> 或 <code>set()<\/code>：遇到 list / dict 這類 unhashable、不可比較的元素會 TypeError。"
+          ]
+        }
+      },
+      {
+        "id": "q66",
+        "number": 66,
+        "topic": "List, Dict & Set",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "is_union_closed(F)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">is_union_closed(F)<\/code> where <code>F<\/code> is a list of sets. Return <code>True<\/code> if for <strong>every pair<\/strong> <code>A, B<\/code> in <code>F<\/code> (the two may be the same set) the union <code>A | B<\/code> is also in <code>F<\/code>; otherwise <code>False<\/code>. An empty <code>F<\/code> is closed.<\/p>\n<p>(A stricter version of the <code>is_lattice<\/code> idea in Mock Exam 23A: checking only the union of <em>all<\/em> sets is not enough.)<\/p>",
+        "hint": "用雙層 for 檢查每一對 (A, B)；任何一對的聯集不在 F 裡就 return False。",
+        "starter": "def is_union_closed(F):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(is_union_closed([set(), {1}, {1, 2}]))\nprint(is_union_closed([set(), {1}, {2}]))\nprint(is_union_closed([{1}]))",
+            "expected": "True\nFalse\nTrue",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "只檢查全部聯集不夠",
+            "code": "assert is_union_closed([set(), {1}, {2}, {1, 2, 3}]) is False\nassert is_union_closed([{1, 2}, {2, 3}, {1, 2, 3}]) is True",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "空 F",
+            "code": "assert is_union_closed([]) is True",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "外層迴圈取 A，內層迴圈取 B，計算 <code>union = A | B<\/code>。",
+            "<code>if union not in F: return False<\/code>。",
+            "所有配對都通過 → <code>return True<\/code>。"
+          ],
+          "solution": "def is_union_closed(F):\n    for A in F:\n        for B in F:\n            union = A | B\n            if union not in F:\n                return False\n    return True\n",
+          "pitfalls": [
+            "只算「所有集合的總聯集是否在 F 裡」：<code>[set(), {1}, {2}, {1,2,3}]<\/code> 的總聯集 {1,2,3} 在 F 中，但 {1}|{2} = {1,2} 不在 → 應為 False。",
+            "<code>A | B<\/code> 回傳新集合，不會改動 A、B；用 <code>A |= B<\/code> 就會改動 A！"
+          ]
+        }
+      },
+      {
+        "id": "q67",
+        "number": 67,
+        "topic": "List, Dict & Set",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "dict_diff(d1, d2)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">dict_diff(d1, d2)<\/code> that returns a new dictionary describing how <code>d1<\/code> and <code>d2<\/code> differ. For every key that appears in at least one dictionary and whose values are not equal (or that is missing in one of them), the result maps the key to the tuple <code>(value_in_d1, value_in_d2)<\/code>, using <code>None<\/code> for a missing side.<\/p>\n<p>You may assume no dictionary stores <code>None<\/code> as a value. Keys with equal values must not appear in the result.<\/p>",
+        "hint": "先走過 d1 的 key，再走過 d2 中「不在 d1」的 key；用 d.get(k) 取值，缺少時自然是 None。",
+        "starter": "def dict_diff(d1, d2):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "d1 = {'a': 1, 'b': 2, 'c': 3}\nd2 = {'b': 2, 'c': 30, 'd': 4}\nprint(sorted(dict_diff(d1, d2).items()))",
+            "expected": "[('a', (1, None)), ('c', (3, 30)), ('d', (None, 4))]",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "完全相同與空 dict",
+            "code": "assert dict_diff({'x': 1}, {'x': 1}) == {}\nassert dict_diff({}, {}) == {}\nassert dict_diff({}, {'k': 'v'}) == {'k': (None, 'v')}",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "不改動輸入、型別",
+            "code": "a = {1: 'a', 2: 'b'}\nb = {2: 'B'}\nr = dict_diff(a, b)\nassert r == {1: ('a', None), 2: ('b', 'B')}\nassert a == {1: 'a', 2: 'b'} and b == {2: 'B'}\nassert isinstance(r, dict)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "建立空 dict <code>result<\/code>。",
+            "走過 <code>d1<\/code> 的每個 key：取 <code>v1 = d1.get(k)<\/code>、<code>v2 = d2.get(k)<\/code>，不相等就記錄 <code>result[k] = (v1, v2)<\/code>。",
+            "再走過 <code>d2<\/code> 中「不在 d1」的 key，記錄 <code>(None, v2)<\/code>。"
+          ],
+          "solution": "def dict_diff(d1, d2):\n    result = {}\n    for k in d1:\n        v1 = d1.get(k)\n        v2 = d2.get(k)\n        if v1 != v2:\n            result[k] = (v1, v2)\n    for k in d2:\n        if k not in d1:\n            result[k] = (None, d2[k])\n    return result\n",
+          "pitfalls": [
+            "只走過 d1：會漏掉只存在於 d2 的 key。",
+            "用 <code>d2[k]<\/code> 取值會在 key 不存在時 KeyError，改用 <code>.get(k)<\/code>。"
+          ]
+        }
+      },
+      {
+        "id": "q68",
+        "number": 68,
+        "topic": "List, Dict & Set",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "flexible_max(*args)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">flexible_max(*args)<\/code> that behaves like the built-in <code>max<\/code>:<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>If <strong>exactly one<\/strong> argument is given and it is iterable (use <code>Iterable<\/code> from <code>collections.abc<\/code> with <code>isinstance<\/code>), return the maximum item of that iterable.<\/li><li>Otherwise return the maximum of all the arguments.<\/li><li>If there is nothing to compare (no argument, or an empty iterable), return <code>None<\/code>.<\/li><\/ul>\n<p>This is the same idea as <code>product<\/code> in Mock Exam 24A, but it must work for <em>any<\/em> iterable (tuple, set, range, string, generator), not just lists.<\/p>",
+        "hint": "from collections.abc import Iterable；len(args) == 1 且 isinstance(args[0], Iterable) 時，把 args 換成 args[0] 的內容（tuple(...)）。",
+        "starter": "from collections.abc import Iterable\n\n\ndef flexible_max(*args):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(flexible_max([3, 9, 2]))\nprint(flexible_max(3, 9, 2))\nprint(flexible_max())\nprint(flexible_max([]))\nprint(flexible_max('hello'))",
+            "expected": "9\n9\nNone\nNone\no",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "各種 iterable",
+            "code": "assert flexible_max((x for x in range(5))) == 4\nassert flexible_max({4, 8, 1}) == 8\nassert flexible_max(range(3, 7)) == 6\nassert flexible_max((2.5, 1)) == 2.5",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "單一非 iterable 與多個序列參數",
+            "code": "assert flexible_max(7) == 7\nassert flexible_max([1, 2], [3]) == [3]\nassert flexible_max('ab', 'cd') == 'cd'\nassert flexible_max(iter([])) is None",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "判斷「只有一個參數而且可迭代」：<code>len(args) == 1 and isinstance(args[0], Iterable)<\/code>。",
+            "成立就用 <code>items = tuple(args[0])<\/code>（generator 也能一次展開），否則 <code>items = args<\/code>。",
+            "<code>items<\/code> 為空 → <code>return None<\/code>；否則 <code>return max(items)<\/code>。"
+          ],
+          "solution": "from collections.abc import Iterable\n\n\ndef flexible_max(*args):\n    if len(args) == 1 and isinstance(args[0], Iterable):\n        items = tuple(args[0])\n    else:\n        items = args\n    if len(items) == 0:\n        return None\n    return max(items)\n",
+          "pitfalls": [
+            "只用 <code>isinstance(x, list)<\/code> 判斷：tuple、set、generator 都會漏掉（Mock 24A 只測 list 所以不易發現）。",
+            "兩個以上的參數即使是 list，也要「互相比較」，不要展開。",
+            "generator 只能走一次，要先轉成 tuple 再判斷是否為空。"
+          ]
+        }
+      },
+      {
+        "id": "q69",
+        "number": 69,
+        "topic": "String",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "parse_csv(text)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">parse_csv(text)<\/code> where <code>text<\/code> is comma-separated text. The first non-blank line is the header; every following non-blank line is a record.<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>Return a <code>list<\/code> of dictionaries (one per record) whose keys are the header names.<\/li><li>Strip leading / trailing spaces of every header and value.<\/li><li>A value made only of digits, optionally with a leading <code>-<\/code>, must be converted to <code>int<\/code>; every other value stays a string.<\/li><li>Blank lines are ignored. If there is no record, return <code>[]<\/code>.<\/li><\/ul>\n<p>(A more general version of <code>name_directory<\/code> in Mock Exam 20A.)<\/p>",
+        "hint": "splitlines() 切行、split(\",\") 切欄位、strip() 去空白；判斷整數：v.isdigit() 或 (v 以 \"-\" 開頭且 v[1:].isdigit())。",
+        "starter": "def parse_csv(text):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "text = 'name, age, city\\nAnn, 30, HK\\nBob, 25, SZ'\nfor row in parse_csv(text):\n    print(row)",
+            "expected": "{'name': 'Ann', 'age': 30, 'city': 'HK'}\n{'name': 'Bob', 'age': 25, 'city': 'SZ'}",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "空行、尾端換行、負數、含空格的值",
+            "code": "text = '\\n a , b \\n\\n x y , -5 \\n 3.5 ,  7\\n\\n'\nassert parse_csv(text) == [{'a': 'x y', 'b': -5}, {'a': '3.5', 'b': 7}]",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "只有 header 或空字串",
+            "code": "assert parse_csv('a,b') == []\nassert parse_csv('') == []\nassert parse_csv('x\\n1\\n2') == [{'x': 1}, {'x': 2}]",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "先用 <code>splitlines()<\/code> 切行，跳過 <code>strip()<\/code> 後為空的行，收集成 <code>lines<\/code>。",
+            "第一行 split 後逐一 strip 成 <code>keys<\/code>。",
+            "其餘每行 split、strip 後，對每個值判斷是不是整數，再用 <code>zip(keys, values)<\/code> 的結果逐一放進 dict。"
+          ],
+          "solution": "def parse_csv(text):\n    lines = []\n    for line in text.splitlines():\n        if line.strip() != \"\":\n            lines.append(line)\n    if len(lines) == 0:\n        return []\n\n    keys = []\n    for name in lines[0].split(\",\"):\n        keys.append(name.strip())\n\n    rows = []\n    for line in lines[1:]:\n        row = {}\n        values = line.split(\",\")\n        for key, raw in zip(keys, values):\n            v = raw.strip()\n            if v.isdigit():\n                row[key] = int(v)\n            elif v[:1] == \"-\" and v[1:].isdigit():\n                row[key] = int(v)\n            else:\n                row[key] = v\n        rows.append(row)\n    return rows\n",
+          "pitfalls": [
+            "用 <code>split()<\/code>（不帶參數）切欄位：值裡面有空格（如 \"x y\"）會被拆開。",
+            "<code>\"3.5\".isdigit()<\/code> 為 False，所以浮點字串保持字串，符合題意。",
+            "<code>\"-5\".isdigit()<\/code> 也是 False，要另外處理負號。"
+          ]
+        }
+      },
+      {
+        "id": "q70",
+        "number": 70,
+        "topic": "String",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "smallest_period(s)",
+        "promptHtml": "<p>For any non-empty string <code>s<\/code> there exist a prefix <code>p<\/code>, a positive integer <code>i<\/code> and an index <code>j<\/code> with <code>0 &lt;= j &lt; len(p)<\/code> such that<\/p>\n<p class=\"font-mono text-xs bg-slate-50 border border-slate-200 rounded px-3 py-2 inline-block\">s == p * i + p[:j]<\/p>\n<p>Define <code class=\"text-rose-600 font-semibold\">smallest_period(s)<\/code> that returns the tuple <code>(len(p), i, j)<\/code> for the <strong>shortest<\/strong> possible <code>p<\/code>. Hint: use <code>divmod<\/code>. (A variant of Mock Exam 24A Q10.)<\/p>",
+        "hint": "從 k = 1 開始試 p = s[:k]；i, j = divmod(len(s), k)；檢查 p * i + p[:j] == s，第一個成立的 k 就是答案（k = len(s) 一定成立）。",
+        "starter": "def smallest_period(s):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(smallest_period('aaaa'))\nprint(smallest_period('01010'))\nprint(smallest_period('abcdef'))\nprint(smallest_period('abcab'))",
+            "expected": "(1, 4, 0)\n(2, 2, 1)\n(6, 1, 0)\n(3, 1, 2)",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "完整重複、單字元、不完整重複",
+            "code": "assert smallest_period('abababab') == (2, 4, 0)\nassert smallest_period('a') == (1, 1, 0)\nassert smallest_period('abcabcabcab') == (3, 3, 2)\nassert smallest_period('aabaab') == (3, 2, 0)",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "較長字串",
+            "code": "s = 'xyz' * 30 + 'xy'\nassert smallest_period(s) == (3, 30, 2)\nassert smallest_period('ab' * 40) == (2, 40, 0)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "從 <code>k = 1<\/code> 到 <code>len(s)<\/code> 逐一嘗試週期長度。",
+            "<code>p = s[:k]<\/code>，<code>i, j = divmod(len(s), k)<\/code>（i 是完整重複次數，j 是剩下的長度）。",
+            "若 <code>p * i + p[:j] == s<\/code> 就 <code>return (k, i, j)<\/code>。k 由小到大，所以第一個成立的就是最短。"
+          ],
+          "solution": "def smallest_period(s):\n    n = len(s)\n    for k in range(1, n + 1):\n        p = s[:k]\n        i, j = divmod(n, k)\n        rebuilt = p * i + p[:j]\n        if rebuilt == s:\n            return (k, i, j)\n",
+          "pitfalls": [
+            "忘記 <code>+ p[:j]<\/code>（尾端不完整的部分），像 \"01010\" 就會失敗。",
+            "<code>range(1, n)<\/code> 少了 n：<code>\"abcdef\"<\/code> 這類無重複的字串會沒有回傳值（None）。"
+          ]
+        }
+      },
+      {
+        "id": "q71",
+        "number": 71,
+        "topic": "Recursion",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "pascal(row, col)",
+        "promptHtml": "<p>Define a recursive function <code class=\"text-rose-600 font-semibold\">pascal(row, col)<\/code> returning the entry in row <code>row<\/code>, column <code>col<\/code> of Pascal's triangle (both counted from 0):<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>If <code>col &lt; 0<\/code> or <code>col &gt; row<\/code> (this includes negative <code>row<\/code>), return <code>0<\/code>.<\/li><li>If <code>col == 0<\/code> or <code>col == row<\/code>, return <code>1<\/code>.<\/li><li>Otherwise it equals <code>pascal(row-1, col-1) + pascal(row-1, col)<\/code>.<\/li><\/ul>\n<p>It must be efficient for <code>row<\/code> up to 60: decorate it with <code>lru_cache(maxsize=None)<\/code> from <code>functools<\/code>. (Same technique as <code>binomial<\/code> in Mock Exam 21A.)<\/p>",
+        "hint": "先處理 0 的情況（越界），再處理 1 的情況（邊界），最後才遞迴；@lru_cache(maxsize=None) 放在 def 上方。",
+        "starter": "from functools import lru_cache\n\n\n# YOUR CODE HERE\ndef pascal(row, col):\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print([pascal(4, k) for k in range(-1, 6)])\nprint(pascal(50, 25))\nprint(pascal(-1, 0))",
+            "expected": "[0, 1, 4, 6, 4, 1, 0]\n126410606437752\n0",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "與 math.comb 對照",
+            "code": "from math import comb\nfor n in (0, 1, 2, 10, 30, 60):\n    for k in range(0, n + 1, max(1, n // 5)):\n        assert pascal(n, k) == comb(n, k)\nassert pascal(60, 30) == 118264581564861424",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "越界",
+            "code": "assert pascal(5, 6) == 0\nassert pascal(5, -3) == 0\nassert pascal(0, 0) == 1\nassert pascal(-5, -5) == 0",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "base case 一：越界（<code>col &lt; 0 or col &gt; row<\/code>）→ 0。這一步必須在 base case 二「之前」，否則 <code>pascal(-1, 0)<\/code> 會因 col == 0 誤回 1。",
+            "base case 二：<code>col == 0 or col == row<\/code> → 1。",
+            "遞迴式 <code>pascal(row-1, col-1) + pascal(row-1, col)<\/code>；加上 <code>@lru_cache(maxsize=None)<\/code> 避免重複計算（否則 row = 50 要算 2^50 次）。"
+          ],
+          "solution": "from functools import lru_cache\n\n\n@lru_cache(maxsize=None)\ndef pascal(row, col):\n    if col < 0 or col > row:\n        return 0\n    if col == 0 or col == row:\n        return 1\n    left = pascal(row - 1, col - 1)\n    right = pascal(row - 1, col)\n    return left + right\n",
+          "pitfalls": [
+            "忘記 <code>@lru_cache<\/code>：測資 pascal(50, 25) 會超時。",
+            "base case 的順序錯誤：<code>pascal(-1, 0)<\/code> 應該是 0。",
+            "21A 失分的原因之一：函數只寫了 def 那行就交卷。先寫出 base case 再慢慢補，至少能拿到部分分數。"
+          ]
+        }
+      },
+      {
+        "id": "q72",
+        "number": 72,
+        "topic": "Recursion",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "count_move_sequences(n, moves)",
+        "promptHtml": "<p>In a game a player can score any amount listed in the tuple <code>moves<\/code> (positive integers) in a single move. Define <code class=\"text-rose-600 font-semibold\">count_move_sequences(n, moves)<\/code> that returns the number of different <strong>sequences<\/strong> of moves whose total score is exactly <code>n<\/code>. For <code>n == 0<\/code> the answer is <code>1<\/code> (the empty sequence).<\/p>\n<p>It must handle e.g. <code>count_move_sequences(30, (1, 2))<\/code> quickly, so remember previous results (<code>lru_cache<\/code> or a dictionary). This is the general form of <code>count_scoring_ways<\/code> in CE-Quiz 6.<\/p>",
+        "hint": "ways(r) = 所有 m in moves 的 ways(r - m) 加總；r == 0 → 1；r < 0 → 0；內層函數加 @lru_cache。",
+        "starter": "from functools import lru_cache\n\n\ndef count_move_sequences(n, moves):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(count_move_sequences(13, (3, 5, 10)))\nprint(count_move_sequences(12, (3, 5, 10)))\nprint(count_move_sequences(0, (2,)))\nprint(count_move_sequences(7, (2,)))\nprint(count_move_sequences(30, (1, 2)))",
+            "expected": "5\n1\n1\n0\n1346269",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "各種 moves",
+            "code": "assert count_move_sequences(1, (3, 5, 10)) == 0\nassert count_move_sequences(11, (3, 5, 10)) == 3\nassert count_move_sequences(25, (1,)) == 1\nassert count_move_sequences(6, (1, 2, 3)) == 24",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "效率",
+            "code": "assert count_move_sequences(35, (1, 2)) == 14930352",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "定義內層遞迴函數 <code>ways(r)<\/code>：還差 r 分的方法數。",
+            "base cases：<code>r == 0<\/code> → 1；<code>r &lt; 0<\/code> → 0。",
+            "遞迴：對每個 <code>m in moves<\/code> 累加 <code>ways(r - m)<\/code>。",
+            "在內層函數上加 <code>@lru_cache(maxsize=None)<\/code>（n 與 moves 都固定，所以只需對 r 做快取）。"
+          ],
+          "solution": "from functools import lru_cache\n\n\ndef count_move_sequences(n, moves):\n    @lru_cache(maxsize=None)\n    def ways(r):\n        if r == 0:\n            return 1\n        if r < 0:\n            return 0\n        total = 0\n        for m in moves:\n            total += ways(r - m)\n        return total\n\n    return ways(n)\n",
+          "pitfalls": [
+            "直接對外層函數加 lru_cache：moves 是 tuple 可以雜湊沒問題，但若傳入 list 會 TypeError。",
+            "沒有快取：n = 30、moves = (1, 2) 就要呼叫上百萬次。"
+          ]
+        }
+      },
+      {
+        "id": "q73",
+        "number": 73,
+        "topic": "Recursion",
+        "difficulty": "低",
+        "marks": 7,
+        "title": "is_ascending_digits(n)",
+        "promptHtml": "<p>Define a recursive function <code class=\"text-rose-600 font-semibold\">is_ascending_digits(n)<\/code> that returns <code>True<\/code> if the digits of the non-negative integer <code>n<\/code>, read from left to right, are <strong>strictly increasing<\/strong>. A single-digit number is ascending.<\/p>\n<p>Do not convert <code>n<\/code> to a string; use <code>n % 10<\/code> (last digit) and <code>n // 10<\/code> (the rest). This is similar to <code>is_jumping<\/code> in Mock Exam 22A.<\/p>",
+        "hint": "base case：n < 10 → True。否則比較最後一位 n % 10 與倒數第二位 n // 10 % 10，若不是「前一位 < 後一位」就 False，成立再遞迴檢查 n // 10。",
+        "starter": "def is_ascending_digits(n):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(is_ascending_digits(1359))\nprint(is_ascending_digits(1339))\nprint(is_ascending_digits(5))\nprint(is_ascending_digits(21))",
+            "expected": "True\nFalse\nTrue\nFalse",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "邊界",
+            "code": "assert is_ascending_digits(0) is True\nassert is_ascending_digits(10) is False\nassert is_ascending_digits(123456789) is True\nassert is_ascending_digits(98765) is False\nassert is_ascending_digits(12234) is False",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "base case：<code>n &lt; 10<\/code> → <code>True<\/code>。",
+            "取 <code>last = n % 10<\/code>、<code>prev = n // 10 % 10<\/code>。",
+            "如果 <code>prev &gt;= last<\/code> → <code>False<\/code>；否則回傳 <code>is_ascending_digits(n // 10)<\/code>。"
+          ],
+          "solution": "def is_ascending_digits(n):\n    if n < 10:\n        return True\n    last = n % 10\n    prev = n // 10 % 10\n    if prev >= last:\n        return False\n    return is_ascending_digits(n // 10)\n",
+          "pitfalls": [
+            "用 <code>&lt;=<\/code> 判斷會把 1339 這類「相等」的情況誤判為 ascending（題目要求 strictly）。",
+            "忘記 base case 會無限遞迴。"
+          ]
+        }
+      },
+      {
+        "id": "q74",
+        "number": 74,
+        "topic": "Generator",
+        "difficulty": "高",
+        "marks": 10,
+        "title": "approx_e(tolerance)",
+        "promptHtml": "<p>The number e can be approximated by the partial sums <code>S_k = 1/0! + 1/1! + ... + 1/k!<\/code>. Define a <strong>generator<\/strong> <code class=\"text-rose-600 font-semibold\">approx_e(tolerance)<\/code> such that:<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>It starts from <code>S_0 = 1<\/code> and moves on to <code>S_1, S_2, ...<\/code>.<\/li><li>It only yields <code>S_k<\/code> (for k &ge; 1) when the change <code>S_k - S_(k-1)<\/code> is strictly smaller than <code>tolerance<\/code>; after the first such value it yields every following partial sum.<\/li><li>It accepts a new tolerance via <code>send(new_tolerance)<\/code>: a non-<code>None<\/code> value replaces the tolerance, and the generator keeps going until the change is smaller than the <em>new<\/em> tolerance before yielding again. You may assume the new tolerance is smaller than the last change.<\/li><\/ul>\n<p>(Same structure as <code>approx_pi<\/code> in Mock Exam 21A, which is a good one to practise because <code>send()<\/code> is easy to get wrong.)<\/p>",
+        "hint": "yield 表達式的回傳值就是 send() 送進來的值：new_tol = yield s；next() 送進來的是 None。tolerance 更新後，繼續 while True 迴圈即可。",
+        "starter": "def approx_e(tolerance):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "g = approx_e(0.1)\nprint(f'{next(g):.6f}')\nprint(f'{next(g):.6f}')\nprint(f'{g.send(0.001):.6f}')\nprint(f'{next(g):.6f}')",
+            "expected": "2.708333\n2.716667\n2.718254\n2.718279",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "精度與遞增",
+            "code": "import math\ng = approx_e(1e-9)\nfirst = next(g)\nassert abs(first - math.e) < 1e-8\nsecond = next(g)\nassert second > first\nassert abs(second - math.e) < 1e-9",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "大 tolerance 與 send 後繼續",
+            "code": "from math import factorial\ng = approx_e(5)\nassert next(g) == 2.0\nassert abs(next(g) - 2.5) < 1e-12\ng2 = approx_e(0.5)\nnext(g2)\nv = g2.send(0.01)\nexpected = 0.0\nfor k in range(6):\n    expected += 1 / factorial(k)\nassert abs(v - expected) < 1e-12",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "維護 <code>total<\/code>（目前的 S_k）、<code>term<\/code>（1/k!，也就是這一步的變化量）與 <code>k<\/code>。",
+            "每一輪：<code>k += 1<\/code>、<code>term /= k<\/code>、<code>total += term<\/code>。",
+            "當 <code>term &lt; tolerance<\/code> 時執行 <code>new_tol = yield total<\/code>；若 <code>new_tol is not None<\/code> 就更新 <code>tolerance<\/code>。",
+            "因為 term 不斷變小，一旦滿足條件之後每一輪都會 yield（符合題意「之後每個值都 yield」）；send 了更小的 tolerance 後，會先繼續累加直到再次滿足。"
+          ],
+          "solution": "def approx_e(tolerance):\n    total = 1.0\n    term = 1.0\n    k = 0\n    while True:\n        k += 1\n        term = term / k\n        total = total + term\n        if term < tolerance:\n            new_tol = yield total\n            if new_tol is not None:\n                tolerance = new_tol\n",
+          "pitfalls": [
+            "寫成 <code>tolerance = yield total<\/code>：next() 會把 tolerance 設成 None，下一輪比較就 TypeError。",
+            "用 <code>return<\/code> 而不是 <code>yield<\/code>，或用 <code>print<\/code> 輸出（Final review 特別提醒：要求 generator 就必須 yield）。",
+            "send() 的值是「下一次 yield 出來的值」的觸發：第一次呼叫必須是 next()（或 send(None)）。"
+          ]
+        }
+      },
+      {
+        "id": "q75",
+        "number": 75,
+        "topic": "Generator",
+        "difficulty": "低",
+        "marks": 7,
+        "title": "running_total(iterable)",
+        "promptHtml": "<p>Define a <strong>generator function<\/strong> <code class=\"text-rose-600 font-semibold\">running_total(iterable)<\/code> that yields the running (cumulative) totals of the numbers in <code>iterable<\/code>, one by one: the first yielded value is the first number, the second is the sum of the first two, and so on.<\/p>\n<p>It must be lazy: it should work on an infinite iterable such as <code>itertools.count(1)<\/code>.<\/p>",
+        "hint": "用 total = 0 累加；每加一個數就 yield total；千萬不要先把整個 iterable 轉成 list。",
+        "starter": "def running_total(iterable):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "print(list(running_total([1, 2, 3, 4])))\nprint(list(running_total([])))\ng = running_total(range(3))\nprint(next(g), next(g), next(g))",
+            "expected": "[1, 3, 6, 10]\n[]\n0 1 3",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "lazy 與型別",
+            "code": "import itertools, types\ng = running_total(itertools.count(1))\nassert [next(g) for _ in range(5)] == [1, 3, 6, 10, 15]\nassert isinstance(running_total([1]), types.GeneratorType)",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "浮點數與負數",
+            "code": "from math import isclose\nout = list(running_total([0.5, -1, 2.25]))\nassert len(out) == 3 and isclose(out[0], 0.5) and isclose(out[1], -0.5) and isclose(out[2], 1.75)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "<code>total = 0<\/code>。",
+            "<code>for x in iterable:<\/code> 累加 <code>total += x<\/code> 後 <code>yield total<\/code>。"
+          ],
+          "solution": "def running_total(iterable):\n    total = 0\n    for x in iterable:\n        total += x\n        yield total\n",
+          "pitfalls": [
+            "<code>return<\/code> 一個 list 不是 generator，無法用於無限序列。",
+            "先 yield 再累加：第一個值會變成 0。"
+          ]
+        }
+      },
+      {
+        "id": "q76",
+        "number": 76,
+        "topic": "Decorator",
+        "difficulty": "中",
+        "marks": 9,
+        "title": "repeat(n)",
+        "promptHtml": "<p>Write a function <code class=\"text-rose-600 font-semibold\">repeat(n)<\/code> that takes a positive integer <code>n<\/code> and returns a decorator. A function <code>f<\/code> decorated by <code>repeat(n)<\/code> calls <code>f(*args, **kwargs)<\/code> <strong>n times in a row<\/strong> and then returns only the value of the <strong>last<\/strong> call.<\/p>\n<p>Preserve the metadata (<code>__name__<\/code>, <code>__doc__<\/code>) of <code>f<\/code> with <code>functools.wraps<\/code>. (Mock Exam 20A Q15 — worth practising: the structure is always three nested <code>def<\/code> layers.)<\/p>",
+        "hint": "三層：repeat(n) → decorator(f) → wrapper(*args, **kwargs)。wrapper 內用 for 迴圈呼叫 n 次，保存最後一次的結果。",
+        "starter": "from functools import wraps\n\n\ndef repeat(n):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "@repeat(n=3)\ndef say_hello():\n    print('Hello, World!')\n\nprint(say_hello())",
+            "expected": "Hello, World!\nHello, World!\nHello, World!\nNone",
+            "mode": "stdout"
+          },
+          {
+            "code": "calls = []\n\n@repeat(2)\ndef add(x, y=0):\n    calls.append(x + y)\n    return len(calls)\n\nprint(add(1, y=2), calls)",
+            "expected": "2 [3, 3]",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "回傳最後一次的結果",
+            "code": "counter = {'n': 0}\n\n@repeat(4)\ndef tick():\n    counter['n'] += 1\n    return counter['n']\n\nassert tick() == 4\nassert tick() == 8",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "保留 metadata、n = 1",
+            "code": "@repeat(1)\ndef greet(name):\n    \"\"\"Say hi.\"\"\"\n    return 'hi ' + name\n\nassert greet('Ann') == 'hi Ann'\nassert greet.__name__ == 'greet'\nassert greet.__doc__ == 'Say hi.'",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "最外層 <code>repeat(n)<\/code> 接收參數 n，回傳 <code>decorator<\/code>。",
+            "中層 <code>decorator(f)<\/code> 接收被裝飾的函數，並回傳 <code>wrapper<\/code>，在 wrapper 上加 <code>@wraps(f)<\/code>。",
+            "內層 <code>wrapper(*args, **kwargs)<\/code>：用 <code>result = None<\/code> 加上 <code>for _ in range(n)<\/code> 呼叫 <code>f<\/code>，最後 <code>return result<\/code>。"
+          ],
+          "solution": "from functools import wraps\n\n\ndef repeat(n):\n    def decorator(f):\n        @wraps(f)\n        def wrapper(*args, **kwargs):\n            result = None\n            for _ in range(n):\n                result = f(*args, **kwargs)\n            return result\n        return wrapper\n    return decorator\n",
+          "pitfalls": [
+            "只寫兩層：<code>@repeat(3)<\/code> 會先執行 <code>repeat(3)<\/code> 再用結果去裝飾函數，所以一定要有「回傳 decorator 的外層」。",
+            "在 wrapper 裡 <code>return f(...)<\/code> 放在迴圈裡面：第一次就返回了。",
+            "20A 當時交卷時只寫到 <code>def<\/code> 一個字就語法錯誤 → 0 分。寧可先寫出骨架再填內容。"
+          ]
+        }
+      },
+      {
+        "id": "q77",
+        "number": 77,
+        "topic": "Decorator",
+        "difficulty": "高",
+        "marks": 10,
+        "title": "stream_results(f)",
+        "promptHtml": "<p>Implement a decorator <code class=\"text-rose-600 font-semibold\">stream_results(f)<\/code> for a (possibly recursive) function <code>f<\/code>. The decorated function must, when called with <code>(*args, **kwargs)<\/code>, return a <strong>generator<\/strong> that yields the return values of <em>all<\/em> calls to <code>f<\/code> made during that execution (the outermost call and every recursive call), in the order in which the calls <strong>returned<\/strong>.<\/p>\n<p>Inside <code>f<\/code>, recursive calls refer to the decorated name, so they must keep returning ordinary values. The decorator must work again after an earlier call raised an exception. (A variant of <code>to_generator<\/code> from Mock Exam 24A, where partial marks were lost.)<\/p>",
+        "hint": "用 nonlocal 變數 results（None 表示目前沒有最外層呼叫）。results is None → 這是最外層：建立 list、呼叫 f、用 try/finally 重設為 None，再回傳 generator；否則是遞迴呼叫：呼叫 f、append、回傳原值。",
+        "starter": "from functools import wraps\n\n\ndef stream_results(f):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "@stream_results\ndef factorial(n):\n    if n > 1:\n        return n * factorial(n - 1)\n    return 1\n\nprint(list(factorial(1)))\nprint(list(factorial(4)))\nprint(type(factorial(3)).__name__)",
+            "expected": "[1]\n[1, 2, 6, 24]\ngenerator",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "fibonacci 的回傳順序",
+            "code": "@stream_results\ndef fib(n):\n    if n > 1:\n        return fib(n - 1) + fib(n - 2)\n    return n\n\nassert list(fib(3)) == [1, 0, 1, 1, 2]\nassert list(fib(0)) == [0]",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "出錯後仍可再次使用 / 可重複呼叫",
+            "code": "@stream_results\ndef risky(n):\n    if n < 0:\n        raise ValueError('neg')\n    if n > 0:\n        return risky(n - 1) + 1\n    return 0\n\ntry:\n    risky(-1)\n    assert False\nexcept ValueError:\n    pass\nassert list(risky(2)) == [0, 1, 2]\nassert list(risky(2)) == [0, 1, 2]",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "用 <code>results = None</code> 當狀態：None 代表「目前不在任何呼叫之中」。",
+            "遞迴呼叫（<code>results is not None</code>）：<code>value = f(...)</code>、<code>results.append(value)</code>、回傳 <code>value</code>。",
+            "最外層：<code>results = []</code>；<code>try:</code> 呼叫 <code>f</code> 並 append，再用 <code>collected = results</code> 存下參考；<code>finally:</code> 一定把 <code>results</code> 還原為 None（避免例外造成狀態殘留）。",
+            "最後定義內層 generator function <code>gen()</code>，用 <code>for item in collected: yield item</code> 逐一產出收集到的值並回傳 <code>gen()</code>。"
+          ],
+          "solution": "from functools import wraps\n\n\ndef stream_results(f):\n    results = None\n\n    @wraps(f)\n    def wrapper(*args, **kwargs):\n        nonlocal results\n        if results is not None:\n            value = f(*args, **kwargs)\n            results.append(value)\n            return value\n\n        results = []\n        try:\n            value = f(*args, **kwargs)\n            results.append(value)\n            collected = results\n        finally:\n            results = None\n\n        def gen():\n            for item in collected:\n                yield item\n\n        return gen()\n\n    return wrapper\n",
+          "pitfalls": [
+            "忘記用 <code>try/finally<\/code> 還原狀態：f 丟出例外後，下一次呼叫會被當成「遞迴呼叫」而回傳錯誤型別（24A 失分的原因之一）。",
+            "最外層和遞迴呼叫的回傳型別不同：最外層回傳 generator，遞迴呼叫要回傳普通數值，否則 <code>n * factorial(n-1)<\/code> 會 TypeError。",
+            "順序是「呼叫回傳的順序」，所以內層（較深）的結果先 append。"
+          ]
+        }
+      },
+      {
+        "id": "q78",
+        "number": 78,
+        "topic": "Object & File",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "read_nonblank_lines(filename)",
+        "promptHtml": "<p>Write a <strong>generator function<\/strong> <code class=\"text-rose-600 font-semibold\">read_nonblank_lines(filename)<\/code> that reads the text file at path <code>filename<\/code> and yields its lines one at a time with leading and trailing whitespace removed, <strong>skipping<\/strong> lines that are empty after stripping.<\/p>\n<p>Read the file line by line (iterate over the file object inside a <code>with<\/code> block). This is a variant of <code>read_lines<\/code> in CE-Quiz 7.<\/p>",
+        "hint": "with open(filename) as f: for line in f: ... 用 strip() 之後再判斷是否為空字串。",
+        "starter": "def read_nonblank_lines(filename):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "from pathlib import Path\nPath('notes.txt').write_text('alpha\\n\\n  beta  \\n\\t\\ngamma')\nprint(list(read_nonblank_lines('notes.txt')))",
+            "expected": "['alpha', 'beta', 'gamma']",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "空檔案與全是空白行",
+            "code": "from pathlib import Path\nPath('e1.txt').write_text('')\nassert list(read_nonblank_lines('e1.txt')) == []\nPath('e2.txt').write_text('\\n  \\n\\t\\n')\nassert list(read_nonblank_lines('e2.txt')) == []",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "是 generator 且保留內部空白",
+            "code": "import types\nfrom pathlib import Path\nPath('g.txt').write_text('a  b\\n\\n c d \\n')\ng = read_nonblank_lines('g.txt')\nassert isinstance(g, types.GeneratorType)\nassert next(g) == 'a  b'\nassert next(g) == 'c d'",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "<code>with open(filename) as f:<\/code> 保證離開時自動關閉檔案。",
+            "<code>for line in f:<\/code> 逐行讀取（檔案物件本身可迭代）。",
+            "<code>text = line.strip()<\/code>；<code>if text != \"\":<\/code> 才 <code>yield text<\/code>。"
+          ],
+          "solution": "def read_nonblank_lines(filename):\n    with open(filename) as f:\n        for line in f:\n            text = line.strip()\n            if text != \"\":\n                yield text\n",
+          "pitfalls": [
+            "用 <code>return<\/code> 回傳 list：題目要的是 generator。",
+            "只用 <code>rstrip(\"\\n\")<\/code> 無法處理只有空白或 tab 的行。"
+          ]
+        }
+      },
+      {
+        "id": "q79",
+        "number": 79,
+        "topic": "Object & File",
+        "difficulty": "中",
+        "marks": 8,
+        "title": "number_lines_inplace(filename, start=1)",
+        "promptHtml": "<p>Define <code class=\"text-rose-600 font-semibold\">number_lines_inplace(filename, start=1)<\/code> that rewrites the existing text file <code>filename<\/code> in place. Every line is prefixed by its line number (counting from <code>start<\/code>), a colon and a space, e.g. <code>\"1: First\"<\/code>.<\/p>\n<ul class=\"list-disc list-inside space-y-1\"><li>The new content is the numbered lines joined by <code>\"\\n\"<\/code> with <strong>no trailing newline<\/strong>.<\/li><li>An empty file stays empty. The function returns <code>None<\/code>.<\/li><\/ul>\n<p>(Similar to <code>add_line_numbers_inplace<\/code> in CE-Quiz 7.)<\/p>",
+        "hint": "先用 with open(filename) 讀完所有行並關閉，再用 with open(filename, \"w\") 寫回；splitlines() 可去掉換行符號；enumerate(lines, start) 可指定起始編號。",
+        "starter": "def number_lines_inplace(filename, start=1):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "from pathlib import Path\nPath('data.txt').write_text('First\\nSecond\\nThird')\nnumber_lines_inplace('data.txt')\nprint(Path('data.txt').read_text())\nnumber_lines_inplace('data.txt', start=10)\nwith open('data.txt') as f:\n    print(f.read())",
+            "expected": "1: First\n2: Second\n3: Third\n10: 1: First\n11: 2: Second\n12: 3: Third",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "尾端換行與空檔案",
+            "code": "from pathlib import Path\nPath('t1.txt').write_text('a\\nb\\n')\nassert number_lines_inplace('t1.txt') is None\nassert Path('t1.txt').read_text() == '1: a\\n2: b'\nPath('t2.txt').write_text('')\nnumber_lines_inplace('t2.txt')\nassert Path('t2.txt').read_text() == ''",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "start 參數與空白行",
+            "code": "from pathlib import Path\nPath('t3.txt').write_text('x\\n\\ny')\nnumber_lines_inplace('t3.txt', 5)\nassert Path('t3.txt').read_text() == '5: x\\n6: \\n7: y'",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "先 <code>with open(filename)<\/code> 讀入全部內容並用 <code>splitlines()<\/code> 變成行的 list（先關檔再寫檔，避免同時讀寫同一檔案）。",
+            "用 <code>for number, line in enumerate(lines, start)<\/code> 建立新的行並放進 <code>new_lines<\/code>。",
+            "再用 <code>with open(filename, \"w\")<\/code> 寫回 <code>\"\\n\".join(new_lines)<\/code>。"
+          ],
+          "solution": "def number_lines_inplace(filename, start=1):\n    with open(filename) as f:\n        lines = f.read().splitlines()\n\n    new_lines = []\n    for number, line in enumerate(lines, start):\n        new_lines.append(f\"{number}: {line}\")\n\n    with open(filename, \"w\") as f:\n        f.write(\"\\n\".join(new_lines))\n",
+          "pitfalls": [
+            "以 <code>\"w\"<\/code> 模式打開檔案的瞬間內容就被清空：必須先讀完再開來寫。",
+            "用 <code>readlines()<\/code> 會保留 <code>\\n<\/code>，加上 join 之後會出現多餘的空行。"
+          ]
+        }
+      },
+      {
+        "id": "q80",
+        "number": 80,
+        "topic": "Math & Loops",
+        "difficulty": "高",
+        "marks": 9,
+        "title": "goldbach_pairs(n)",
+        "promptHtml": "<p>A <em>Goldbach pair<\/em> for a positive integer <code>n<\/code> is a tuple <code>(x, y)<\/code> where <code>x<\/code> and <code>y<\/code> are prime numbers, <code>x &lt;= y<\/code> and <code>x + y == n<\/code>. Define <code class=\"text-rose-600 font-semibold\">goldbach_pairs(n: int) -&gt; list<\/code> that returns the list of all such tuples in ascending order of <code>x<\/code>.<\/p>\n<p>Hint: use the <strong>Sieve of Eratosthenes<\/strong> to find all primes smaller than or equal to <code>n<\/code> once, instead of testing each number separately. (Mock Exam 24A Q11; in this studio the tests use <code>n &le; 3000<\/code> because of the loop guard.)<\/p>",
+        "hint": "sieve：is_prime = [True] * (n + 1)，把 0、1 設 False；對每個 p 從 2 到 sqrt(n)，若 is_prime[p] 就把 p*p, p*p+p, ... 標記為 False。之後 x 從 2 到 n // 2，若 is_prime[x] 且 is_prime[n - x] 就加入結果。",
+        "starter": "def goldbach_pairs(n):\n    # YOUR CODE HERE\n    pass\n",
+        "publicTests": [
+          {
+            "code": "for n in (2, 4, 6, 8, 10):\n    print(goldbach_pairs(n))",
+            "expected": "[]\n[(2, 2)]\n[(3, 3)]\n[(3, 5)]\n[(3, 7), (5, 5)]",
+            "mode": "stdout"
+          }
+        ],
+        "hiddenTests": [
+          {
+            "label": "小數字與奇數",
+            "code": "assert goldbach_pairs(1) == []\nassert goldbach_pairs(3) == []\nassert goldbach_pairs(5) == [(2, 3)]\nassert goldbach_pairs(9) == [(2, 7)]\nassert goldbach_pairs(100) == [(3, 97), (11, 89), (17, 83), (29, 71), (41, 59), (47, 53)]",
+            "expected": "",
+            "mode": "assert"
+          },
+          {
+            "label": "較大的 n（需要 sieve）",
+            "code": "r = goldbach_pairs(3000)\nassert len(r) == 104\nassert r[0] == (29, 2971)\nassert r[-1] == (1489, 1511)",
+            "expected": "",
+            "mode": "assert"
+          }
+        ],
+        "explanation": {
+          "steps": [
+            "先建立 <code>is_prime = [True] * (n + 1)<\/code>，把 0 和 1 設成 False（n 太小時要小心索引）。",
+            "對 <code>p<\/code> 從 2 開始、<code>p * p &lt;= n<\/code> 時：若 <code>is_prime[p]<\/code>，就把 <code>p*p, p*p+p, ...<\/code> 全部標成 False。",
+            "再對 <code>x<\/code> 從 2 到 <code>n // 2<\/code>：若 <code>is_prime[x]<\/code> 且 <code>is_prime[n - x]<\/code> 就加入 <code>(x, n - x)<\/code>。x 遞增所以結果自然是升序。"
+          ],
+          "solution": "def goldbach_pairs(n):\n    pairs = []\n    if n < 4:\n        return pairs\n\n    is_prime = [True] * (n + 1)\n    is_prime[0] = False\n    is_prime[1] = False\n    p = 2\n    while p * p <= n:\n        if is_prime[p]:\n            for multiple in range(p * p, n + 1, p):\n                is_prime[multiple] = False\n        p += 1\n\n    for x in range(2, n // 2 + 1):\n        if is_prime[x] and is_prime[n - x]:\n            pairs.append((x, n - x))\n    return pairs\n",
+          "pitfalls": [
+            "24A 當時只寫了 <code>result<\/code> 一個字就交卷（0 分）。先把「窮舉 x + 判斷質數」的簡單版本寫出來，至少能通過小測資。",
+            "對每個數都用 trial division 判斷質數：n 到 10^6 會超時，這就是題目提示用 sieve 的原因。",
+            "<code>n // 2 + 1<\/code> 作為 range 上界，才會包含 x == y 的情況（如 (5, 5)）。"
+          ]
         }
       }
     ];
@@ -2962,15 +4511,277 @@
     let sidebarHidden = false;
     let activeGuideCategory = '全部';
     let guideSearchQuery = '';
+    let guideSeenOnly = false;
+    let questionSearch = '';
+    let onlyUnsolved = false;
+    let pageDarkMode = false;
     let editorDarkMode = false;
+
+    function applyEditorTheme(dark) {
+      editorDarkMode = Boolean(dark);
+      const shell = document.getElementById('editor-shell');
+      if (shell) shell.classList.toggle('dark-shell', editorDarkMode);
+      const lbl = document.getElementById('tb-theme-label');
+      if (lbl) lbl.textContent = editorDarkMode ? '淺色編輯器' : '深色編輯器';
+      if (cmEditor) cmEditor.refresh();
+    }
+
+    function applyPageTheme(dark, syncEditor = true) {
+      pageDarkMode = Boolean(dark);
+      document.body.classList.toggle('dark-mode', pageDarkMode);
+      const lbl = document.getElementById('page-theme-label');
+      if (lbl) lbl.textContent = pageDarkMode ? '淺色模式' : '深色模式';
+      const icon = document.getElementById('page-theme-icon');
+      if (icon) {
+        icon.setAttribute('data-lucide', pageDarkMode ? 'sun' : 'moon');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+      if (syncEditor) applyEditorTheme(pageDarkMode);
+      try { localStorage.setItem('cs1302_page_theme', pageDarkMode ? 'dark' : 'light'); } catch (e) {}
+    }
     let cmEditor = null;
     let isExecuting = false;
 
     // Mock Exam State
+    // ---- Guide additions (exam-driven): new entries + 「考過」 tags ----
+    const GUIDE_BASE_ORDER = [...new Set(FUNCTION_GUIDE.map(i => i.category))];
+    const GUIDE_NEW_ENTRIES = [
+      {
+        "category": "觀念速記（選擇題）",
+        "name": "可變 (mutable) vs 不可變 (immutable) 總表",
+        "syntax": "immutable: int float bool str tuple range frozenset None  |  mutable: list dict set",
+        "returns": "（觀念整理）",
+        "mutability": "immutable：改了就是新物件；mutable：可原地修改",
+        "usage": "Mock 21A Q1 是整題的「選型別」題，要連「表達式結果的型別」一起判斷：{i for i in range(0)} 是 set、(lambda: \"a\")() 是 str、(1, 2) * 2 是 tuple、sorted([3,2,1]) 是 list、[3,2,1].sort() 是 NoneType、(lambda: (yield \"a\"))() 是 generator，而 global x 是「語句」不是表達式。不可變指的是「物件不能原地修改」，變數仍可重新指向新物件；tuple 裡面若放 list，那個 list 仍然可以被修改。",
+        "example": "print(type({i for i in range(0)}).__name__)\nprint(type((lambda: \"a\")()).__name__)\nprint(type((1, 2) * 2).__name__)\nprint(type(sorted([3, 2, 1])).__name__)\nprint(type([3, 2, 1].sort()).__name__)\nprint(type((lambda: (yield \"a\"))()).__name__)\nt = (1, [2, 3])\nt[1].append(4)\nprint(\"tuple 內的 list 可以改:\", t)\ntry:\n    t[0] = 9\nexcept TypeError as e:\n    print(\"TypeError:\", e)",
+        "seen": "21A Q1"
+      },
+      {
+        "category": "觀念速記（選擇題）",
+        "name": "with 語句與 context manager（__enter__ / __exit__）",
+        "syntax": "with open(path) as f:   # f 是 context manager",
+        "returns": "file object",
+        "mutability": "離開 with 區塊後自動關閉檔案",
+        "usage": "context manager = 擁有 __enter__ 與 __exit__ 兩個方法的物件；with 負責「進入時初始化、離開時收尾」，file object 離開 with 會自動 close。沒有正確關檔，視作業系統而定可能造成 data loss（資料還留在緩衝區沒寫入）。file object 本身可迭代，for line in f 就能逐行讀取；對 f 執行 del f 並不會刪除檔案；open(\"x.txt\") 預設是唯讀模式，不能直接 write。",
+        "example": "with open(\"cm_demo.txt\", \"w\") as f:\n    f.write(\"hello\\nworld\")\nprint(\"with 之後 closed =\", f.closed)\nprint(hasattr(f, \"__enter__\"), hasattr(f, \"__exit__\"))\ng = open(\"cm_demo.txt\")\nprint(\"逐行讀:\", [line.rstrip() for line in g])\ng.close()\nprint(\"手動 close 後 closed =\", g.closed)\ntry:\n    open(\"cm_demo.txt\").write(\"x\")\nexcept Exception as e:\n    print(type(e).__name__)",
+        "seen": "20A Q2 · 21A Q2"
+      },
+      {
+        "category": "觀念速記（選擇題）",
+        "name": "import 的幾種寫法與名稱衝突",
+        "syntax": "import math  |  from math import sqrt  |  from math import sqrt as root  |  from math import *",
+        "returns": "（匯入的名稱）",
+        "mutability": "後匯入的同名名稱會覆蓋先前的名稱",
+        "usage": "from module import * 會一次匯入大量名稱，容易發生 name collision（20A Q3）；import pandas as pd 只有在 pd 這個名字「之前已被你定義」時才會覆蓋它。在搜尋路徑（例如目前資料夾）放一個 abc.py 就建立了 module abc。print 是內建函數（built-in），不需要 import。不知道 module 裡有什麼 → help(module)；不知道怎麼用 → help(module.function_name)。",
+        "example": "import math\nfrom math import sqrt as root\nprint(math.sqrt(16), root(25))\npi = 3\nprint(\"自己的 pi =\", pi)\nfrom math import pi\nprint(\"匯入之後 pi =\", round(pi, 4))\nprint(\"print 屬於:\", print.__module__)",
+        "seen": "20A Q3 · Final review"
+      },
+      {
+        "category": "觀念速記（選擇題）",
+        "name": "函數觀念：參數、回傳值、docstring、預設值",
+        "syntax": "def f(a, b=0, *args, **kwargs):\n    \"\"\"docstring\"\"\"",
+        "returns": "None（沒有 return 時）",
+        "mutability": "預設值只在 def 當下建立一次（不要用 [] 當預設值）",
+        "usage": "函數可以沒有輸入參數、可以沒有 return（此時回傳 None）、可以依輸入回傳不同值；docstring 是給使用者看的說明，help(f) 會顯示它。參數有兩種分類方式：positional / keyword（呼叫時怎麼傳），required / optional（定義時有沒有預設值）。Final review 要求會分辨這幾個概念。",
+        "example": "def greet(name, punct=\"!\"):\n    \"\"\"Return a greeting.\"\"\"\n    return \"Hi \" + name + punct\n\ndef no_return():\n    pass\n\nprint(greet(\"Ann\"))\nprint(greet(\"Ann\", punct=\"?\"))\nprint(greet(punct=\".\", name=\"Bob\"))\nprint(no_return())\nprint(greet.__doc__)",
+        "seen": "20A Q1 · Final review"
+      },
+      {
+        "category": "觀念速記（選擇題）",
+        "name": "不要用內建名稱當變數名（list / set / dict / str / sum / max...）",
+        "syntax": "set = {}   # 危險！之後 set(...) 會壞",
+        "returns": "（觀念整理）",
+        "mutability": "用 del 名稱 可以讓內建名稱回來",
+        "usage": "變數名規則：字母或 _ 開頭、後面接字母 / 數字 / _，且不能是 keyword。內建名稱（list、set、dict、str、sum、max、min、id、type、input...）雖然可以被當成變數名，但蓋掉之後，同一個範圍內就無法再使用原本的內建功能。你的 Live Python 截圖（compress_runs）就把 dict 命名為 set，之後如果還想用 set(...) 就會出錯。",
+        "example": "set = {}\ntry:\n    set([1, 2, 2])\nexcept TypeError as e:\n    print(\"TypeError:\", e)\ndel set\nprint(set([1, 2, 2]))",
+        "seen": "Live Python Programming Mode"
+      },
+      {
+        "category": "觀念速記（選擇題）",
+        "name": "遞迴 / generator / decorator / closure 的定義速記",
+        "syntax": "recursion · generator · decorator · closure",
+        "returns": "（觀念整理）",
+        "mutability": "—",
+        "usage": "Mock 21A Q2 的填空： recursion 是呼叫自己的函數，每次遞迴必須更接近 base case，而且一定可以改寫成 iteration；decorator 接收一個函數並回傳 inner function（形成 closure），即使原函數的名稱被取代也能呼叫它；generator 一次產生一個值，可以由 generator expression 或含 yield expression 的函數產生，沒有下一個值時會丟出 exception（StopIteration）；context manager 搭配 with 語句。",
+        "example": "def fact(n):                 # recursion\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\ndef gen(n):                  # generator\n    for i in range(n):\n        yield i\n\ndef deco(f):                 # decorator + closure\n    def inner(*a, **k):\n        print(\"calling\", f.__name__)\n        return f(*a, **k)\n    return inner\n\nfact = deco(fact)\nprint(fact(3), list(gen(3)))",
+        "seen": "21A Q2"
+      },
+      {
+        "category": "Object、檔案與數學工具",
+        "name": "math 常數與函數：sqrt / log2 / pi / e / inf",
+        "syntax": "from math import sqrt, log2, pi, e, inf",
+        "returns": "float",
+        "mutability": "無副作用",
+        "usage": "公式題（sigmoid 用 e、entropy 用 log2、normal pdf 用 pi 與 sqrt）幾乎每份 Mock 都有。math.log(x, base) 可指定底；開根號也可以用 x ** 0.5；math.inf 等同 float(\"inf\")。log(0) 會 ValueError，exp(1000) 會 OverflowError，這兩個是公式題最常見的陷阱（所以才需要 log-sum-exp 的穩定寫法）。",
+        "example": "from math import sqrt, log2, pi, e, inf, exp, log\nprint(round(sqrt(2), 4), log2(8), round(pi, 4), round(e, 4))\nprint(log(100, 10), 9 ** 0.5)\nprint(inf > 10 ** 308, -inf < 0, float(\"inf\") == inf)\nfor bad in (lambda: log(0), lambda: exp(1000), lambda: sqrt(-1)):\n    try:\n        bad()\n    except (ValueError, OverflowError) as err:\n        print(type(err).__name__, \"-\", err)",
+        "seen": "22A Q3 · Q10 · 23A Q2 · Q4 · 21A Q4"
+      },
+      {
+        "category": "Object、檔案與數學工具",
+        "name": "math.isclose(a, b, rel_tol, abs_tol)",
+        "syntax": "isclose(a, b, rel_tol=1e-09, abs_tol=0.0)",
+        "returns": "bool",
+        "mutability": "無副作用",
+        "usage": "浮點數不要用 == 比較。rel_tol 是相對誤差；和 0 比較時相對誤差沒有意義，必須給 abs_tol（isclose(1e-10, 0) 預設是 False！）。24A Q4 的 quadrant 要求「以 1e-9 的 absolute tolerance 判斷是否在軸上」就是這個用法；22A 的測資也常用 abs_tol=1e-5, rel_tol=1e-5。",
+        "example": "from math import isclose\nprint(0.1 + 0.2 == 0.3, isclose(0.1 + 0.2, 0.3))\nprint(isclose(1e-10, 0), isclose(1e-10, 0, abs_tol=1e-9))\nprint(isclose(1000.0, 1000.5, rel_tol=1e-3))",
+        "seen": "24A Q4 · 22A Q3 · 大部分測資"
+      },
+      {
+        "category": "Object、檔案與數學工具",
+        "name": "bin() / hex() / oct() 與 int(s, base)",
+        "syntax": "bin(10) -> \"0b1010\"  |  int(\"1010\", 2) -> 10  |  f\"{10:b}\"",
+        "returns": "str / int",
+        "mutability": "建立新字串，不改變原整數",
+        "usage": "進位轉換：bin / hex / oct 回傳帶前綴的字串（要用 [2:] 去掉）；int(字串, 底) 把字串轉回整數；f-string 的 :b / :x / :08b 可直接格式化。23A Q3（count_ones）與 24A Q5（parity bit）都是「轉成二進位再數 1」的題型。",
+        "example": "n = 10\nprint(bin(n), bin(n)[2:], hex(255), oct(8))\nprint(int(\"1010\", 2), int(\"ff\", 16))\nprint(f\"{n:b} {n:08b} {255:x}\")\nprint(\"ones in 13:\", bin(13)[2:].count(\"1\"))",
+        "seen": "23A Q3 · 24A Q5"
+      },
+      {
+        "category": "Object、檔案與數學工具",
+        "name": "collections.abc.Iterable 與 callable()",
+        "syntax": "from collections.abc import Iterable\nisinstance(x, Iterable)  |  callable(x)",
+        "returns": "bool",
+        "mutability": "無副作用",
+        "usage": "24A Q9（product）明確提示用 Iterable + isinstance 區分「傳進一個可迭代物件」與「傳進多個數字」。list / tuple / set / dict / str / range / generator / file object 全部都是 Iterable，只判斷 list 會漏掉其他型別。callable(x) 用來判斷物件能不能被呼叫（函數、lambda、類別）。",
+        "example": "from collections.abc import Iterable\nfor x in ([1], (1,), {1}, {1: 2}, \"ab\", range(2), (i for i in range(2)), 5, None):\n    print(type(x).__name__.ljust(10), isinstance(x, Iterable))\nprint(callable(len), callable(lambda: 0), callable(5))",
+        "seen": "24A Q9"
+      },
+      {
+        "category": "Object、檔案與數學工具",
+        "name": "常見數字操作：奇偶 / 整除 / 質數 / 拆位數",
+        "syntax": "n % 2 == 0  |  n % k == 0  |  n % 10, n // 10  |  divmod(n, k)",
+        "returns": "int / bool",
+        "mutability": "無副作用",
+        "usage": "Final review 列出的「要會的基本操作」：判斷奇偶、整除、因數、質數。拆位數用 n % 10 取最後一位、n // 10 去掉最後一位（is_jumping、digit_root 這類題）；divmod(n, k) 一次給出商和餘數（24A Q10 的提示）。質數只需要試除到 sqrt(n)；要大量判斷時改用 Sieve of Eratosthenes（24A Q11）。",
+        "example": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n\nprint(7 % 2 == 1, 12 % 4 == 0)\nn, digits = 4021, []\nwhile n > 0:\n    digits.append(n % 10)\n    n //= 10\nprint(digits)\nprint(divmod(17, 5))\nprint([x for x in range(20) if is_prime(x)])",
+        "seen": "22A Q9 · 24A Q10/Q11 · Final review"
+      },
+      {
+        "category": "Dict 與 Set 操作",
+        "name": "set 方法：union / intersection / difference / issubset / isdisjoint",
+        "syntax": "A.union(B)  A.intersection(B)  A.difference(B)  A.issubset(B)  A.isdisjoint(B)",
+        "returns": "新的 set / bool",
+        "mutability": "不修改原集合（update / add 才會修改）",
+        "usage": "Final review 寫的 \"set operator: union, intersection, difference, etc.\"。方法版的參數可以是任何 iterable（list、str 也行），運算子 | & - 兩邊都必須是 set。空集合要寫 set()，{} 是空 dict。A.isdisjoint(B) 為 True 代表沒有共同元素，可直接拿來做 any_shared 類的題目；set 內的元素必須 hashable（list 不行）。",
+        "example": "A, B = {1, 2, 3}, {3, 4}\nprint(A.union(B), A.intersection(B), A.difference(B), A.symmetric_difference(B))\nprint(A.union([9, 10]))\nprint({1}.issubset(A), A.isdisjoint({7}), A.isdisjoint(B))\nprint(type({}).__name__, type(set()).__name__)\ntry:\n    {[1, 2]}\nexcept TypeError as e:\n    print(\"TypeError:\", e)",
+        "seen": "22A Q5 · 23A Q7 · Final review"
+      },
+      {
+        "category": "Generator 與迭代工具",
+        "name": "yield from 與 generator 只能走一次（StopIteration）",
+        "syntax": "yield from iterable  |  next(g)  |  list(g)",
+        "returns": "generator 物件",
+        "mutability": "耗盡後不能重來；要重來必須重新呼叫 generator function",
+        "usage": "yield from 把另一個 iterable / generator 的值逐一轉交出去（遞迴 generator 很好用）。generator 是「一次性」的：用 list(g) 或 for 走完之後再走就是空的；next(g) 在沒有下一個值時丟出 StopIteration（21A Q2 填空的 exception）。題目要求 generator 就必須 yield，不能用 print 或 return 一個 list（Final review 特別提醒）。",
+        "example": "def inner():\n    yield 1\n    yield 2\n\ndef outer():\n    yield 0\n    yield from inner()\n    yield 3\n\ng = outer()\nprint(list(g))\nprint(list(g))\nh = inner()\nprint(next(h), next(h))\ntry:\n    next(h)\nexcept StopIteration:\n    print(\"StopIteration\")",
+        "seen": "21A Q2 · 23A Q9 · Final review"
+      },
+      {
+        "category": "字串修改、切割與判斷",
+        "name": "str.isupper / islower / isspace / isnumeric / isdecimal",
+        "syntax": "s.isupper()  s.islower()  s.isspace()  s.isnumeric()  s.isdecimal()",
+        "returns": "bool",
+        "mutability": "不修改原字串",
+        "usage": "逐字元判斷大小寫、空白、數字。isspace() 在字串為空時回傳 False；isdigit / isdecimal / isnumeric 對「²」「½」等特殊字元的結果不同（一般題目用 isdigit 即可）。22A Q7 要求「非空且 isalnum」的回文判斷也屬於這類。",
+        "example": "print(\"ABC\".isupper(), \"aBc\".islower(), \"  \\t\".isspace(), \"\".isspace())\nprint(\"123\".isdigit(), \"²\".isdigit(), \"½\".isnumeric(), \"½\".isdecimal())\nprint(\"ab12\".isalnum(), \"ab 12\".isalnum(), \"\".isalnum())",
+        "seen": "22A Q7"
+      },
+      {
+        "category": "字串修改、切割與判斷",
+        "name": "str.splitlines() / partition() / index() / rfind()",
+        "syntax": "s.splitlines()  s.partition(sep)  s.index(sub)  s.rfind(sub)",
+        "returns": "list[str] / tuple / int",
+        "mutability": "不修改原字串",
+        "usage": "解析文字題（20A name_directory、23A count_2_grams、Quiz 7 檔案題）常用：splitlines() 依換行切成行（不留 \\n，且不會多出最後的空字串，比 split(\"\\n\") 安全）；partition(sep) 只在第一個 sep 切成三段 (前, sep, 後)；index 找不到會 ValueError（find 回傳 -1）；rfind 從右邊找。",
+        "example": "text = \"a=1\\nb=2\\n\"\nprint(text.splitlines(), text.split(\"\\n\"))\nprint(\"key=val=more\".partition(\"=\"))\nprint(\"hello\".find(\"z\"), \"hello\".rfind(\"l\"))\ntry:\n    \"hello\".index(\"z\")\nexcept ValueError as e:\n    print(\"ValueError:\", e)",
+        "seen": "20A Q13 · 23A Q6 · Quiz 7"
+      },
+      {
+        "category": "輸入輸出與格式化",
+        "name": "format 規格進階：寬度 / 對齊 / 補零 / 千分位 / 百分比",
+        "syntax": "f\"{x:>8.2f}\"  f\"{n:05d}\"  f\"{n:,}\"  f\"{p:.1%}\"  s.zfill(5)  s.center(9, \"*\")",
+        "returns": "格式化後的新字串",
+        "mutability": "不修改原變數",
+        "usage": "測資輸出常見的 :.2f / :.5f 之外，還要會 :>8（靠右對齊寬 8）、:<8、:^8、:05d（補零）、:,（千分位）、:.1%（百分比）。字串方法 zfill / ljust / rjust / center 也能做到對齊與補零。注意：round(2.5) 是 2（銀行家捨入），f\"{2.675:.2f}\" 因浮點誤差是 2.67，印出時請照範例格式，不要自己再 round。",
+        "example": "x, n, p = 3.14159, 42, 0.256\nprint(f\"[{x:>8.2f}] [{x:<8.2f}] [{x:^8.2f}]\")\nprint(f\"{n:05d} {1234567:,} {p:.1%}\")\nprint(\"7\".zfill(3), \"ab\".center(6, \"*\"), \"ab\".ljust(4, \".\") + \"|\", \"ab\".rjust(4) + \"|\")\nprint(round(2.5), round(3.5), f\"{2.675:.2f}\")",
+        "seen": "24A / 23A 全部測資"
+      },
+      {
+        "category": "輸入輸出與格式化",
+        "name": "input() 與 print 的組合",
+        "syntax": "name = input(\"Please input your name: \")\nprint(\"my name is\", name)",
+        "returns": "input() → str",
+        "mutability": "無副作用",
+        "usage": "Final review 的 Input and output：input() 永遠回傳 str，要計算必須先 int() / float()；print 可用 sep 與 end 控制輸出，也可以和 input 合併寫成 print(\"my name is\", input(...))。考試的程式題多半是寫函數，不會讀取輸入；但基本題（例如 22A Q1、Q2 的 print 題）會直接要求印出結果。下方範例用字串模擬 input() 的回傳值。",
+        "example": "name = \"Jack\"            # 真正使用時：name = input(\"Please input your name: \")\nprint(\"my name is\", name)\nage = \"20\"               # input() 回傳的永遠是 str\nprint(age + age, int(age) + 1)\nprint(\"a\", \"b\", \"c\", sep=\"\\n\", end=\" | \")\nprint(\"done\")\nprint((68 + 37 + 48 + 12 + 43 + 28) // 6)",
+        "seen": "22A Q1 · Q2 · Final review"
+      },
+      {
+        "category": "輸入輸出與格式化",
+        "name": "解包 (unpacking)：a, b = b, a  /  first, *rest  /  f(*args, **kw)",
+        "syntax": "a, b = b, a  |  first, *rest = seq  |  f(*seq)  |  f(**d)",
+        "returns": "（語法）",
+        "mutability": "不修改原序列",
+        "usage": "一個 * 在函數呼叫端是「把序列展開成位置參數」（20A Q5 print_positional_args(*range(10), start=0)），在定義端則是「把多餘的位置參數收成 tuple」；** 對 dict / 關鍵字參數同理。a, b = b, a 可交換兩個變數；first, *rest 可以拆開開頭與其餘。for k, v in d.items() 與 for a, b in zip(x, y) 也是解包。",
+        "example": "a, b = 1, 2\na, b = b, a\nprint(a, b)\nfirst, *rest = [10, 20, 30, 40]\nprint(first, rest)\n*init, last = \"abc\"\nprint(init, last)\n\ndef show(*args, **kwargs):\n    print(args, kwargs)\n\nshow(*range(3), *\"ab\", **{\"start\": 0})\nfor k, v in {\"x\": 1}.items():\n    print(k, v)",
+        "seen": "20A Q5 · 23A Q4"
+      }
+    ];
+    const GUIDE_SEEN = {
+      "list.append": "24A Q3 · 20A Q9 · 多數題目",
+      "list.pop": "多數遞迴 / 狀態題",
+      "sorted(iterable)": "20A Q7 · 21A Q7 · 21A Q9 提示",
+      "str.split() 與 str.join()": "20A Q13 · 23A Q6 · Q10",
+      "str.strip()": "20A Q13",
+      "str.replace": "23A Q3",
+      "str.find": "24A Q5 (count)",
+      "string.punctuation": "22A Q7",
+      "dict.fromkeys": "20A Q5 / Q6 測資",
+      "dict.items()": "20A Q11 · 21A Q12",
+      "dict.get": "20A Q9",
+      "Set 運算子": "22A Q5 · 23A Q7",
+      "yield / next()": "21A Q11 · 22A Q11 · 24A Q8 · Quiz 6 Q1 · Quiz 7 Q1",
+      "range(": "20A Q8 · 20A Q10",
+      "enumerate": "Quiz 7 Q4 · Final review",
+      "zip(": "20A Q9 測資",
+      "@functools.wraps": "23A Q12 · 24A Q12 · Quiz 6 Q4",
+      "nonlocal": "22A Q8 · 22A Q12 · 24A Q7 · Quiz 6 Q2",
+      "*args 與 **kwargs": "20A Q5 · 23A Q4 · 24A Q9 · Quiz 7 Q4",
+      "lru_cache": "21A Q13",
+      "isinstance(obj, cls)": "20A Q4 · 24A Q9 · Quiz 7 Q4",
+      "with open": "Quiz 7 Q1 · Q3",
+      "sum() / min()": "23A Q4 · Q5 · 21A Q12 · 24A Q10 提示 (divmod)",
+      "math 模組": "21A Q4 · 22A Q3 · Q10 · 23A Q2 · Q4",
+      "random 模組": "Final review",
+      "檔案讀寫方法": "Quiz 7 Q3 測資",
+      "help()": "Final review · 21A Q13 · 23A Q4 提示",
+      "print(*args": "20A Q5 · Q10 · 23A Q9",
+      "型別轉換": "22A Q1 · Q2 · Final review",
+      "f-string": "24A Q1–Q6 · 23A Q1–Q4 測資",
+      "try / except": "Quiz 7 Q4 (TypeError)",
+      "assert": "大部分測資",
+      "for...else": "Final review",
+      "iter()": "Final review (Generator)"
+    };
+    FUNCTION_GUIDE.push(...GUIDE_NEW_ENTRIES);
+    FUNCTION_GUIDE.forEach(item => {
+      if (item.seen) return;
+      for (const key in GUIDE_SEEN) {
+        if (item.name.includes(key)) { item.seen = GUIDE_SEEN[key]; break; }
+      }
+    });
+    const GUIDE_ORDER = [...GUIDE_BASE_ORDER, ...GUIDE_NEW_ENTRIES.map(i => i.category).filter(c => !GUIDE_BASE_ORDER.includes(c))];
+    FUNCTION_GUIDE.sort((a, b) => GUIDE_ORDER.indexOf(a.category) - GUIDE_ORDER.indexOf(b.category));
+
     const EXAM_PRESETS = {
       A: ['q24', 'q21', 'q16', 'q17', 'q11', 'q6', 'q14', 'q1', 'q19', 'q23', 'q5', 'q2'],
       B: ['q18', 'q20', 'q9', 'q12', 'q15', 'q7', 'q4', 'q22', 'q13', 'q27', 'q29', 'q3'],
-      C: ['q31', 'q35', 'q39', 'q43', 'q45', 'q47', 'q33', 'q40', 'q49', 'q38', 'q46', 'q50']
+      C: ['q31', 'q35', 'q39', 'q43', 'q45', 'q47', 'q33', 'q40', 'q49', 'q38', 'q46', 'q50'],
+      D: ['q57', 'q56', 'q61', 'q63', 'q51', 'q58', 'q64', 'q75', 'q73', 'q71', 'q76', 'q74'],
+      E: ['q60', 'q62', 'q55', 'q52', 'q68', 'q70', 'q66', 'q72', 'q53', 'q80', 'q54', 'q77'],
+      F: ['q76', 'q70', 'q71', 'q74', 'q80', 'q77', 'q65', 'q64', 'q68', 'q72', 'q54', 'q66']
     };
     let activeExamKey = 'A';
     let examQuestionIds = [...EXAM_PRESETS.A];
@@ -3001,7 +4812,8 @@
         lastResult: null,
         revealHidden: false,
         explainOpen: false,
-        compareOpen: false
+        compareOpen: false,
+        viewedSolution: false
       };
     });
 
@@ -3015,7 +4827,10 @@
             qState[p.id].code = typeof parsed[p.id].code === 'string' ? parsed[p.id].code : p.starter;
             qState[p.id].failedChecks = Number(parsed[p.id].failedChecks) || 0;
             qState[p.id].passedAll = Boolean(parsed[p.id].passedAll);
-            if (qState[p.id].passedAll) qState[p.id].compareOpen = true;
+            if (qState[p.id].passedAll) {
+              qState[p.id].compareOpen = true;
+              qState[p.id].viewedSolution = true;
+            }
             qState[p.id].bestMark = Number(parsed[p.id].bestMark) || 0;
           }
         });
@@ -3681,7 +5496,12 @@ _opt_result_json = json.dumps(_opt_result_obj)
     let optStepIdx = 0;
     let optRefTraceData = null;
     let optRefStepIdx = 0;
-    let optShowRefPane = true;
+    let optShowRefPane = false;
+    let optShowUserPane = true;
+
+    function canShowRefOpt(st) {
+      return Boolean(st && (st.passedAll || st.compareOpen || st.explainOpen || st.viewedSolution));
+    }
 
     function normalizePyCode(code) {
       return String(code || '')
@@ -3839,46 +5659,80 @@ _opt_result_json = json.dumps(_opt_result_obj)
       if (!optTraceData) return;
       panel.classList.remove('hidden');
 
+      const p = PROBLEMS[currentIndex];
+      const st = qState[p.id];
+      const refUnlocked = canShowRefOpt(st);
+
       const errBanner = document.getElementById('opt-error-banner');
       const jumpErrBtn = document.getElementById('btn-opt-jump-err');
       const stepBadge = document.getElementById('opt-step-badge');
       const diffBar = document.getElementById('opt-diff-bar');
       const diffBarText = document.getElementById('opt-diff-bar-text');
+      const toggleUserBtn = document.getElementById('btn-opt-toggle-user');
       const toggleRefBtn = document.getElementById('btn-opt-toggle-ref');
       const dualGrid = document.getElementById('opt-dual-grid');
+      const userPane = document.getElementById('opt-user-pane');
       const refPane = document.getElementById('opt-ref-pane');
 
-      const hasRefDiff = Boolean(optRefTraceData && optRefTraceData.steps && optRefTraceData.steps.length > 0);
-      if (hasRefDiff) {
+      const hasRefTrace = Boolean(refUnlocked && optRefTraceData && optRefTraceData.steps && optRefTraceData.steps.length > 0);
+      if (hasRefTrace) {
+        if (!optShowUserPane && !optShowRefPane) optShowUserPane = true;
         diffBar.classList.remove('hidden');
-        diffBarText.textContent = '你的程式碼與參考答案不同：已在右側並排展示「參考答案的 OPT Mentor 步驟」，方便對照每步變數變化。';
+        toggleUserBtn.classList.remove('hidden');
         toggleRefBtn.classList.remove('hidden');
-        toggleRefBtn.textContent = optShowRefPane ? '隱藏右側參考對照' : '顯示右側參考對照';
-        if (optShowRefPane) {
-          refPane.style.display = 'block';
+
+        userPane.style.display = optShowUserPane ? 'block' : 'none';
+        refPane.style.display = optShowRefPane ? 'block' : 'none';
+
+        if (optShowUserPane && optShowRefPane) {
           dualGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 items-start';
-        } else {
-          refPane.style.display = 'none';
+          diffBarText.textContent = '已並排展示「你的程式碼」與「參考答案」的 OPT Mentor 執行步驟，方便對照每步變數變化。';
+          toggleUserBtn.textContent = '隱藏我的程式碼追蹤（只看參考答案）';
+          toggleRefBtn.textContent = '隱藏右側參考對照';
+        } else if (!optShowUserPane && optShowRefPane) {
           dualGrid.className = 'grid grid-cols-1 gap-3.5 items-start';
+          diffBarText.textContent = '已隱藏你的程式碼追蹤，目前只顯示「參考答案的 OPT Mentor 執行步驟」。';
+          toggleUserBtn.textContent = '顯示我的程式碼追蹤';
+          toggleRefBtn.textContent = '切換回只看我的追蹤';
+        } else {
+          dualGrid.className = 'grid grid-cols-1 gap-3.5 items-start';
+          diffBarText.textContent = '已隱藏參考答案追蹤，可隨時點擊重新顯示或只看參考答案。';
+          toggleUserBtn.textContent = '只看參考答案追蹤';
+          toggleRefBtn.textContent = '顯示參考答案追蹤';
         }
       } else {
-        diffBar.classList.remove('hidden');
-        diffBarText.textContent = '你的程式碼與參考答案完全一致。';
-        toggleRefBtn.classList.add('hidden');
+        optShowUserPane = true;
+        optShowRefPane = false;
+        userPane.style.display = 'block';
         refPane.style.display = 'none';
         dualGrid.className = 'grid grid-cols-1 gap-3.5 items-start';
+        diffBar.classList.remove('hidden');
+        toggleUserBtn.classList.add('hidden');
+        toggleRefBtn.classList.add('hidden');
+        if (!refUnlocked) {
+          diffBarText.textContent = '目前僅追蹤你的程式碼。做對本題或先展開「並排對照參考答案／中文解題思路」後，才會彈出參考答案的 OPT Mentor。';
+        } else {
+          diffBarText.textContent = '你的程式碼與參考答案完全一致。';
+        }
       }
 
       if (optTraceData.syntaxError) {
-        errBanner.classList.remove('hidden');
-        errBanner.textContent = optTraceData.syntaxError;
-        jumpErrBtn.classList.add('hidden');
-        stepBadge.textContent = '你的程式無法追蹤';
-        document.getElementById('opt-step-label').textContent = 'Step 0 / 0';
-        document.getElementById('opt-code-view').innerHTML = '<div class="p-3 text-xs text-red-700">你的程式碼有語法錯誤或無窮迴圈，可先看右側「參考答案 OPT Mentor」的執行流程！</div>';
-        document.getElementById('opt-frames-view').innerHTML = '';
-        document.getElementById('opt-objects-view').innerHTML = '';
-        document.getElementById('opt-stdout-view').textContent = '(無輸出)';
+        if (optShowUserPane) {
+          errBanner.classList.remove('hidden');
+          errBanner.textContent = optTraceData.syntaxError;
+          jumpErrBtn.classList.add('hidden');
+          stepBadge.textContent = '你的程式無法追蹤';
+          document.getElementById('opt-step-label').textContent = 'Step 0 / 0';
+          document.getElementById('opt-code-view').innerHTML = hasRefTrace
+            ? '<div class="p-3 text-xs text-red-700">你的程式碼有語法錯誤或無窮迴圈，可先看右側「參考答案 OPT Mentor」的執行流程！</div>'
+            : '<div class="p-3 text-xs text-red-700">你的程式碼有語法錯誤或無窮迴圈，請先修正後再重新追蹤。</div>';
+          document.getElementById('opt-frames-view').innerHTML = '';
+          document.getElementById('opt-objects-view').innerHTML = '';
+          document.getElementById('opt-stdout-view').textContent = '(無輸出)';
+        } else {
+          errBanner.classList.add('hidden');
+          jumpErrBtn.classList.add('hidden');
+        }
       } else {
         const res = renderTraceIntoElements(optTraceData, optStepIdx, {
           slider: 'opt-slider', stepLabel: 'opt-step-label', codeView: 'opt-code-view',
@@ -3887,29 +5741,39 @@ _opt_result_json = json.dumps(_opt_result_obj)
         });
         if (res) {
           optStepIdx = res.clamped;
-          stepBadge.textContent = `你的步驟 ${res.clamped + 1} / ${res.total}`;
-          if (optTraceData.firstErrorStep !== -1) {
-            jumpErrBtn.classList.remove('hidden');
-            jumpErrBtn.textContent = `跳到出錯步驟 (Step ${optTraceData.firstErrorStep + 1})`;
-          } else {
-            jumpErrBtn.classList.add('hidden');
-          }
-          if (res.cur.error) {
-            errBanner.classList.remove('hidden');
-            errBanner.textContent = `第 ${res.cur.line} 行發生錯誤：${res.cur.error}`;
+          if (optShowUserPane) {
+            stepBadge.textContent = `你的步驟 ${res.clamped + 1} / ${res.total}`;
+            if (optTraceData.firstErrorStep !== -1) {
+              jumpErrBtn.classList.remove('hidden');
+              jumpErrBtn.textContent = `跳到出錯步驟 (Step ${optTraceData.firstErrorStep + 1})`;
+            } else {
+              jumpErrBtn.classList.add('hidden');
+            }
+            if (res.cur.error) {
+              errBanner.classList.remove('hidden');
+              errBanner.textContent = `第 ${res.cur.line} 行發生錯誤：${res.cur.error}`;
+            } else {
+              errBanner.classList.add('hidden');
+            }
           } else {
             errBanner.classList.add('hidden');
+            jumpErrBtn.classList.add('hidden');
           }
         }
       }
 
-      if (hasRefDiff && optShowRefPane) {
+      if (hasRefTrace && optShowRefPane) {
         const refRes = renderTraceIntoElements(optRefTraceData, optRefStepIdx, {
           slider: 'opt-ref-slider', stepLabel: 'opt-ref-step-label', codeView: 'opt-ref-code-view',
           framesView: 'opt-ref-frames-view', objectsView: 'opt-ref-objects-view', stdoutView: 'opt-ref-stdout-view',
           eventPill: 'opt-ref-event-pill', first: 'opt-ref-first', prev: 'opt-ref-prev', next: 'opt-ref-next', last: 'opt-ref-last'
         });
-        if (refRes) optRefStepIdx = refRes.clamped;
+        if (refRes) {
+          optRefStepIdx = refRes.clamped;
+          if (!optShowUserPane) {
+            stepBadge.textContent = `參考答案步驟 ${refRes.clamped + 1} / ${refRes.total}`;
+          }
+        }
       }
     }
 
@@ -3926,19 +5790,27 @@ _opt_result_json = json.dumps(_opt_result_obj)
       showToast('正在用 OPT Mentor 追蹤執行步驟...');
       optTraceData = await runOptMentorTrace(st.code, testCode);
 
-      // If user code differs from reference solution, ALSO trace reference solution side-by-side!
-      if (isCodeDifferentFromRef(st.code, p.explanation.solution)) {
+      // Only trace & show reference solution OPT Mentor if user already viewed the answer or solved this problem!
+      const refUnlocked = canShowRefOpt(st);
+      optShowUserPane = true;
+      if (refUnlocked && isCodeDifferentFromRef(st.code, p.explanation.solution)) {
         optRefTraceData = await runOptMentorTrace(p.explanation.solution, testCode);
         optRefStepIdx = 0;
         optShowRefPane = true;
       } else {
         optRefTraceData = null;
         optRefStepIdx = 0;
+        optShowRefPane = false;
       }
 
       if (optTraceData.firstErrorStep !== -1) {
         optStepIdx = optTraceData.firstErrorStep;
-        showToast(`偵測到錯誤！已自動定位到出錯的第 ${optStepIdx + 1} 步，右側為參考答案對照。`, 'error');
+        showToast(
+          optShowRefPane
+            ? `偵測到錯誤！已自動定位到出錯的第 ${optStepIdx + 1} 步，右側為參考答案對照。`
+            : `偵測到錯誤！已自動定位到出錯的第 ${optStepIdx + 1} 步。`,
+          'error'
+        );
       } else {
         optStepIdx = 0;
       }
@@ -3970,7 +5842,61 @@ _opt_result_json = json.dumps(_opt_result_obj)
       }, 2600);
     }
 
+    function matchesFilters(p) {
+      if (activeTopic !== 'all' && p.topic !== activeTopic) return false;
+      if (activeDifficulty !== 'all' && p.difficulty !== activeDifficulty) return false;
+      if (onlyUnsolved && qState[p.id].passedAll) return false;
+      if (questionSearch) {
+        const hay = `${p.title} ${p.topic} ${p.id} ${p.number} ${p.hint || ''}`.toLowerCase();
+        if (!hay.includes(questionSearch)) return false;
+      }
+      return true;
+    }
+
+    const TOPIC_LABELS = { 'all': '全部', 'Decorator': 'Decorator', 'Generator': 'Generator', 'Object & File': 'Object & File', 'Recursion': 'Recursion', 'List, Dict & Set': 'List/Dict/Set', 'String': 'String', 'Math & Loops': 'Math & Loops', 'Closure': 'Closure', 'Formula': 'Formula' };
+
+    function refreshStaticCounts() {
+      const total = PROBLEMS.length;
+      const sub = document.getElementById('site-subtitle');
+      if (sub) sub.textContent = `${total} 題全英文分級題庫 · ${Object.keys(EXAM_PRESETS).length} 套 Mock Exam + 隨機抽卷 · 防卡死沙盒 · OPT Mentor`;
+      const listTitle = document.getElementById('list-title-text');
+      if (listTitle) listTitle.textContent = `題目清單 (${total} 題)`;
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        const t = btn.getAttribute('data-topic');
+        const n = t === 'all' ? total : PROBLEMS.filter(p => p.topic === t).length;
+        btn.textContent = `${TOPIC_LABELS[t] || t} (${n})`;
+      });
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        const d = btn.getAttribute('data-diff');
+        if (d !== 'all') btn.textContent = `${d} (${PROBLEMS.filter(p => p.difficulty === d).length})`;
+      });
+      const rbtn = document.querySelector('.exam-set-btn[data-exam="R"]');
+      if (rbtn) rbtn.textContent = `從 ${total} 題庫隨機抽卷 (100分)`;
+    }
+
+    function jumpToNextUnsolved() {
+      const n = PROBLEMS.length;
+      for (let step = 1; step <= n; step++) {
+        const idx = (currentIndex + step) % n;
+        const p = PROBLEMS[idx];
+        if (!qState[p.id].passedAll) {
+          currentIndex = idx;
+          if (!matchesFilters(p)) { activeTopic = 'all'; activeDifficulty = 'all'; questionSearch = ''; onlyUnsolved = false;
+            const si = document.getElementById('question-search'); if (si) si.value = '';
+            const ck = document.getElementById('only-unsolved'); if (ck) ck.checked = false;
+            document.querySelectorAll('.topic-btn').forEach(b => { b.className = 'topic-btn px-2 py-1 rounded-md text-[11px] ' + (b.getAttribute('data-topic') === 'all' ? 'font-semibold bg-indigo-600 text-white' : 'font-medium bg-slate-100 text-slate-700 hover:bg-slate-200'); });
+          }
+          renderActiveQuestion();
+          renderQuestionList();
+          return;
+        }
+      }
+      showToast('所有題目都已完成，太棒了！', 'success');
+    }
+
     function topicBadgeClass(topic) {
+      if (topic === 'Closure') return 'bg-sky-100 text-sky-800';
+      if (topic === 'Formula') return 'bg-orange-100 text-orange-800';
       if (topic === 'Generator') return 'bg-purple-100 text-purple-800';
       if (topic === 'Decorator') return 'bg-indigo-100 text-indigo-800';
       if (topic === 'Object & File') return 'bg-amber-100 text-amber-800';
@@ -4127,13 +6053,13 @@ _opt_result_json = json.dumps(_opt_result_obj)
       });
       renderActiveQuestion();
       renderExamBar();
-      showToast(key === 'R' ? '已從 50 題庫隨機抽出 12 題（低/中/高各 4 題，滿分 100 分）！' : `已載入 Mock Exam ${key}（12 題，滿分 100 分）！`, 'success');
+      showToast(key === 'R' ? `已從 ${PROBLEMS.length} 題庫隨機抽出 12 題（低/中/高各 4 題，滿分 100 分）！` : `已載入 Mock Exam ${key}（12 題，滿分 100 分）！`, 'success');
     }
 
     function renderQuestionList() {
       const listEl = document.getElementById('question-list');
       listEl.innerHTML = '';
-      const filtered = PROBLEMS.filter(p => (activeTopic === 'all' || p.topic === activeTopic) && (activeDifficulty === 'all' || p.difficulty === activeDifficulty));
+      const filtered = PROBLEMS.filter(p => matchesFilters(p));
 
       filtered.forEach(p => {
         const idx = PROBLEMS.findIndex(x => x.id === p.id);
@@ -4238,6 +6164,8 @@ _opt_result_json = json.dumps(_opt_result_obj)
       document.getElementById('opt-panel').classList.add('hidden');
       optTraceData = null;
       optRefTraceData = null;
+      optShowUserPane = true;
+      optShowRefPane = false;
       renderRefComparePane();
       renderResultsPanel();
       renderExplanationPanel();
@@ -4395,17 +6323,18 @@ _opt_result_json = json.dumps(_opt_result_obj)
       const grid = document.getElementById('guide-grid');
       const q = guideSearchQuery.trim().toLowerCase();
       const items = FUNCTION_GUIDE.filter(item => {
-        const catOk = activeGuideCategory === '全部' || item.category === activeGuideCategory;
+        const catOk = (activeGuideCategory === '全部' || item.category === activeGuideCategory) && (!guideSeenOnly || !!item.seen);
         const searchOk = !q ||
           item.name.toLowerCase().includes(q) ||
           item.usage.toLowerCase().includes(q) ||
           item.syntax.toLowerCase().includes(q) ||
+          (item.seen || '').toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q);
         return catOk && searchOk;
       });
 
       if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-full studio-card p-8 text-center text-sm text-slate-500">找不到符合「${escapeHtml(guideSearchQuery)}」的函數，試試搜尋 append、pop、try、raise 或 enumerate。</div>`;
+        grid.innerHTML = `<div class="col-span-full studio-card p-8 text-center text-sm text-slate-500">找不到符合「${escapeHtml(guideSearchQuery)}」的函數，試試搜尋 append、pop、try、raise、enumerate，或取消「只看考過」。</div>`;
         return;
       }
 
@@ -4419,6 +6348,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
             <div>
               <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${escapeHtml(item.category)}</span>
               <h3 class="text-[13.5px] font-bold text-slate-900 mt-1 font-mono">${escapeHtml(item.name)}</h3>
+              ${item.seen ? `<div class="mt-1 inline-block text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200">📌 考過：${escapeHtml(item.seen)}</div>` : ''}
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-800 overflow-x-auto">${escapeHtml(item.syntax)}</div>
             <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(item.usage)}</p>
@@ -4476,6 +6406,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
           st.bestMark = Math.max(st.bestMark, earned);
           st.explainOpen = true;
           st.compareOpen = true;
+          st.viewedSolution = true;
           showToast(`Question ${p.number} 全部測資通過！已在右側顯示參考答案方便對照。`, 'success');
         } else {
           const passedCount = res.syntaxError ? 0 : res.results.filter(r => r.passed).length;
@@ -4544,17 +6475,31 @@ _opt_result_json = json.dumps(_opt_result_obj)
       document.getElementById('nav-exam-btn').addEventListener('click', () => switchView('exam'));
       document.getElementById('nav-guide-btn').addEventListener('click', () => switchView('guide'));
 
+      // Question list: search / unsolved filter / jump to next unsolved
+      document.getElementById('question-search').addEventListener('input', (e) => {
+        questionSearch = e.target.value.trim().toLowerCase();
+        renderQuestionList();
+      });
+      document.getElementById('only-unsolved').addEventListener('change', (e) => {
+        onlyUnsolved = e.target.checked;
+        renderQuestionList();
+      });
+      document.getElementById('btn-next-unsolved').addEventListener('click', jumpToNextUnsolved);
+      document.getElementById('guide-seen-only').addEventListener('change', (e) => {
+        guideSeenOnly = e.target.checked;
+        renderGuideGrid();
+      });
+
       // Editor Toolbar
       document.getElementById('tb-undo').addEventListener('click', editorUndo);
       document.getElementById('tb-redo').addEventListener('click', editorRedo);
       document.getElementById('tb-comment').addEventListener('click', editorToggleComment);
       document.getElementById('tb-dup').addEventListener('click', editorDuplicateLine);
+      document.getElementById('btn-page-theme').addEventListener('click', () => {
+        applyPageTheme(!pageDarkMode, true);
+      });
       document.getElementById('tb-theme').addEventListener('click', () => {
-        editorDarkMode = !editorDarkMode;
-        const shell = document.getElementById('editor-shell');
-        shell.classList.toggle('dark-shell', editorDarkMode);
-        document.getElementById('tb-theme-label').textContent = editorDarkMode ? '淺色編輯器' : '深色編輯器';
-        if (cmEditor) cmEditor.refresh();
+        applyEditorTheme(!editorDarkMode);
       });
 
       document.getElementById('btn-stop').addEventListener('click', () => {
@@ -4573,7 +6518,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
             b.className = 'topic-btn px-2 py-1 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200';
           });
           btn.className = 'topic-btn px-2 py-1 rounded-md text-[11px] font-semibold bg-indigo-600 text-white';
-          const firstMatch = PROBLEMS.findIndex(p => (activeTopic === 'all' || p.topic === activeTopic) && (activeDifficulty === 'all' || p.difficulty === activeDifficulty));
+          const firstMatch = PROBLEMS.findIndex(p => matchesFilters(p));
           if (firstMatch !== -1) {
             currentIndex = firstMatch;
             renderActiveQuestion();
@@ -4593,7 +6538,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
             else if (d === '中') b.className = sel ? 'diff-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500 text-white' : 'diff-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100';
             else b.className = sel ? 'diff-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-600 text-white' : 'diff-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100';
           });
-          const firstMatch = PROBLEMS.findIndex(p => (activeTopic === 'all' || p.topic === activeTopic) && (activeDifficulty === 'all' || p.difficulty === activeDifficulty));
+          const firstMatch = PROBLEMS.findIndex(p => matchesFilters(p));
           if (firstMatch !== -1) {
             currentIndex = firstMatch;
             renderActiveQuestion();
@@ -4645,6 +6590,8 @@ _opt_result_json = json.dumps(_opt_result_obj)
           qState[id].lastResult = null;
           qState[id].lastRunMode = null;
           qState[id].explainOpen = false;
+          qState[id].compareOpen = false;
+          qState[id].viewedSolution = false;
         });
         saveState();
         startExamPreset(activeExamKey);
@@ -4699,9 +6646,29 @@ _opt_result_json = json.dumps(_opt_result_obj)
         renderResultsPanel();
       });
 
+      async function unlockRefOptIfPanelOpen() {
+        const panel = document.getElementById('opt-panel');
+        if (!panel || panel.classList.contains('hidden')) return;
+        const p = PROBLEMS[currentIndex];
+        const st = qState[p.id];
+        if (!canShowRefOpt(st) || optRefTraceData || !pyReady || isExecuting) return;
+        if (isCodeDifferentFromRef(getEditorCode(), p.explanation.solution)) {
+          const testInputEl = document.getElementById('opt-test-input');
+          const testCode = (testInputEl && testInputEl.value.trim()) || p.publicTests[0].code;
+          optRefTraceData = await runOptMentorTrace(p.explanation.solution, testCode);
+          optRefStepIdx = 0;
+          optShowRefPane = true;
+          renderOptMentorStep();
+        }
+      }
+
       document.getElementById('btn-toggle-explain').addEventListener('click', () => {
         const st = qState[PROBLEMS[currentIndex].id];
         st.explainOpen = !st.explainOpen;
+        if (st.explainOpen) {
+          st.viewedSolution = true;
+          unlockRefOptIfPanelOpen();
+        }
         renderExplanationPanel();
       });
 
@@ -4709,6 +6676,7 @@ _opt_result_json = json.dumps(_opt_result_obj)
         const p = PROBLEMS[currentIndex];
         const sol = p.explanation.solution;
         qState[p.id].code = sol;
+        qState[p.id].viewedSolution = true;
         setEditorCode(sol, false);
         saveState();
         try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sol); } catch (e) {}
@@ -4737,6 +6705,10 @@ _opt_result_json = json.dumps(_opt_result_obj)
       document.getElementById('btn-toggle-compare').addEventListener('click', () => {
         const st = qState[PROBLEMS[currentIndex].id];
         st.compareOpen = !st.compareOpen;
+        if (st.compareOpen) {
+          st.viewedSolution = true;
+          unlockRefOptIfPanelOpen();
+        }
         renderRefComparePane();
       });
       document.getElementById('btn-ref-close').addEventListener('click', () => {
@@ -4747,16 +6719,34 @@ _opt_result_json = json.dumps(_opt_result_obj)
         const p = PROBLEMS[currentIndex];
         const sol = p.explanation.solution;
         qState[p.id].code = sol;
+        qState[p.id].viewedSolution = true;
         setEditorCode(sol, false);
         saveState();
         renderRefComparePane();
         showToast('已將參考答案載入左側編輯器。', 'success');
       });
       document.getElementById('btn-compare-opt').addEventListener('click', () => {
+        qState[PROBLEMS[currentIndex].id].viewedSolution = true;
         if (pyReady && !isExecuting) launchOptMentor(false);
       });
+      document.getElementById('btn-opt-toggle-user').addEventListener('click', () => {
+        if (optShowUserPane && !optShowRefPane) {
+          optShowUserPane = false;
+          optShowRefPane = true;
+        } else {
+          optShowUserPane = !optShowUserPane;
+          if (!optShowUserPane) optShowRefPane = true;
+        }
+        renderOptMentorStep();
+      });
       document.getElementById('btn-opt-toggle-ref').addEventListener('click', () => {
-        optShowRefPane = !optShowRefPane;
+        if (!optShowUserPane && optShowRefPane) {
+          optShowRefPane = false;
+          optShowUserPane = true;
+        } else {
+          optShowRefPane = !optShowRefPane;
+          if (!optShowRefPane) optShowUserPane = true;
+        }
         renderOptMentorStep();
       });
       document.getElementById('opt-ref-slider').addEventListener('input', (e) => {
@@ -4782,8 +6772,15 @@ _opt_result_json = json.dumps(_opt_result_obj)
         window.lucide.createIcons();
       }
       loadSavedState();
+      try {
+        if (localStorage.getItem('cs1302_page_theme') === 'dark') {
+          applyPageTheme(true, true);
+        }
+      } catch (e) {}
       initCodeEditor();
       wireEvents();
+      refreshStaticCounts();
+      updateHeaderScore();
       updateSidebarVisibility();
       renderQuestionList();
       renderActiveQuestion();
