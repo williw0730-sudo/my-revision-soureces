@@ -375,6 +375,255 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:28px 12px}
   details{display:block}
 }
 </style>
+<style id="mst-style">
+
+/* ===== Mastery Studio 融合樣式（嚴格隔離在 #mstRoot 與 .mst-inline 內） ===== */
+#mstRoot,.mst-inline{--background:var(--bg);--foreground:var(--ink);--muted-foreground:var(--muted);--border:var(--line);--primary:var(--c1);--primary-foreground:#fff;--success:var(--c3);--warning:var(--c2);--error:#dc2626;--chart-1:#0284c7;--chart-2:var(--c4);--chart-5:#db2777;color:var(--ink);line-height:1.5;font-size:15px}
+@media(prefers-color-scheme:dark){#mstRoot,.mst-inline{--primary-foreground:#0b1220;--error:#f87171;--chart-1:#38bdf8;--chart-5:#f472b6}}
+:is(#mstRoot,.mst-inline) h1,:is(#mstRoot,.mst-inline) h2,:is(#mstRoot,.mst-inline) h3{margin:0;padding:0;border:0;scroll-margin-top:0;letter-spacing:normal;font-size:inherit}
+:is(#mstRoot,.mst-inline) canvas{max-width:100%}
+:is(#mstRoot,.mst-inline) .grid{stroke:none;stroke-width:0}
+:is(#mstRoot,.mst-inline) svg text{stroke:none}
+section.chapter,h2,h3{scroll-margin-top:calc(var(--top-h,72px) + 12px)}
+body.mst-on nav.side{display:none}
+body.mst-on .wrap{grid-template-columns:1fr;max-width:1360px}
+#mstRoot #nodeDetail{top:calc(var(--top-h,72px) + 10px)}
+.mst-inline .lab-pane{grid-template-columns:1fr!important}
+.mst-inline .lab-pane>*{grid-column:auto!important}
+
+:is(#mstRoot,.mst-inline), :is(#mstRoot,.mst-inline) *, :is(#mstRoot,.mst-inline) ::before, :is(#mstRoot,.mst-inline) ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--border); }
+#mstRoot {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    background: var(--background);
+    color: var(--foreground);
+  }
+:is(#mstRoot,.mst-inline) h1, :is(#mstRoot,.mst-inline) h2, :is(#mstRoot,.mst-inline) h3, :is(#mstRoot,.mst-inline) p, :is(#mstRoot,.mst-inline) ol, :is(#mstRoot,.mst-inline) ul { margin: 0; }
+:is(#mstRoot,.mst-inline) button, :is(#mstRoot,.mst-inline) input, :is(#mstRoot,.mst-inline) select { font-family: inherit; font-size: inherit; color: inherit; }
+:is(#mstRoot,.mst-inline) button { background: transparent; }
+:is(#mstRoot,.mst-inline) .hidden { display: none !important; }
+:is(#mstRoot,.mst-inline) .block { display: block; }
+:is(#mstRoot,.mst-inline) .inline-block { display: inline-block; }
+:is(#mstRoot,.mst-inline) .flex { display: flex; }
+:is(#mstRoot,.mst-inline) .inline-flex { display: inline-flex; }
+:is(#mstRoot,.mst-inline) .grid { display: grid; }
+:is(#mstRoot,.mst-inline) .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+:is(#mstRoot,.mst-inline) .flex-col { flex-direction: column; }
+:is(#mstRoot,.mst-inline) .flex-wrap { flex-wrap: wrap; }
+:is(#mstRoot,.mst-inline) .flex-1 { flex: 1 1 0%; }
+:is(#mstRoot,.mst-inline) .shrink-0 { flex-shrink: 0; }
+:is(#mstRoot,.mst-inline) .min-w-0 { min-width: 0; }
+:is(#mstRoot,.mst-inline) .min-w-\[200px\] { min-width: 200px; }
+:is(#mstRoot,.mst-inline) .min-w-\[640px\] { min-width: 640px; }
+:is(#mstRoot,.mst-inline) .items-center { align-items: center; }
+:is(#mstRoot,.mst-inline) .items-start { align-items: flex-start; }
+:is(#mstRoot,.mst-inline) .justify-between { justify-content: space-between; }
+:is(#mstRoot,.mst-inline) .sticky { position: sticky; }
+:is(#mstRoot,.mst-inline) .top-0 { top: 0; }
+:is(#mstRoot,.mst-inline) .z-30 { z-index: 30; }
+:is(#mstRoot,.mst-inline) .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+:is(#mstRoot,.mst-inline) .select-none { user-select: none; -webkit-user-select: none; }
+:is(#mstRoot,.mst-inline) .w-full { width: 100%; }
+:is(#mstRoot,.mst-inline) .w-2\.5 { width: 0.625rem; }
+:is(#mstRoot,.mst-inline) .h-2\.5 { height: 0.625rem; }
+:is(#mstRoot,.mst-inline) .w-12 { width: 3rem; }
+:is(#mstRoot,.mst-inline) .w-14 { width: 3.5rem; }
+:is(#mstRoot,.mst-inline) .h-auto { height: auto; }
+:is(#mstRoot,.mst-inline) .max-w-7xl { max-width: 80rem; }
+:is(#mstRoot,.mst-inline) .mx-auto { margin-left: auto; margin-right: auto; }
+:is(#mstRoot,.mst-inline) .m-0 { margin: 0; }
+:is(#mstRoot,.mst-inline) .p-0 { padding: 0; }
+:is(#mstRoot,.mst-inline) .p-2 { padding: 0.5rem; }
+:is(#mstRoot,.mst-inline) .p-2\.5 { padding: 0.625rem; }
+:is(#mstRoot,.mst-inline) .p-3 { padding: 0.75rem; }
+:is(#mstRoot,.mst-inline) .p-3\.5 { padding: 0.875rem; }
+:is(#mstRoot,.mst-inline) .p-4 { padding: 1rem; }
+:is(#mstRoot,.mst-inline) .p-6 { padding: 1.5rem; }
+:is(#mstRoot,.mst-inline) .p-8 { padding: 2rem; }
+:is(#mstRoot,.mst-inline) .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+:is(#mstRoot,.mst-inline) .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+:is(#mstRoot,.mst-inline) .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+:is(#mstRoot,.mst-inline) .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+:is(#mstRoot,.mst-inline) .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+:is(#mstRoot,.mst-inline) .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+:is(#mstRoot,.mst-inline) .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+:is(#mstRoot,.mst-inline) .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+:is(#mstRoot,.mst-inline) .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+:is(#mstRoot,.mst-inline) .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+:is(#mstRoot,.mst-inline) .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+:is(#mstRoot,.mst-inline) .pt-2 { padding-top: 0.5rem; }
+:is(#mstRoot,.mst-inline) .pt-3 { padding-top: 0.75rem; }
+:is(#mstRoot,.mst-inline) .pb-0\.5 { padding-bottom: 0.125rem; }
+:is(#mstRoot,.mst-inline) .pb-1 { padding-bottom: 0.25rem; }
+:is(#mstRoot,.mst-inline) .pb-2 { padding-bottom: 0.5rem; }
+:is(#mstRoot,.mst-inline) .pl-4 { padding-left: 1rem; }
+:is(#mstRoot,.mst-inline) .pl-5 { padding-left: 1.25rem; }
+:is(#mstRoot,.mst-inline) .mt-0\.5 { margin-top: 0.125rem; }
+:is(#mstRoot,.mst-inline) .mt-1 { margin-top: 0.25rem; }
+:is(#mstRoot,.mst-inline) .mt-3 { margin-top: 0.75rem; }
+:is(#mstRoot,.mst-inline) .mb-1 { margin-bottom: 0.25rem; }
+:is(#mstRoot,.mst-inline) .mb-3 { margin-bottom: 0.75rem; }
+:is(#mstRoot,.mst-inline) .ml-1 { margin-left: 0.25rem; }
+:is(#mstRoot,.mst-inline) .gap-1 { gap: 0.25rem; }
+:is(#mstRoot,.mst-inline) .gap-1\.5 { gap: 0.375rem; }
+:is(#mstRoot,.mst-inline) .gap-2 { gap: 0.5rem; }
+:is(#mstRoot,.mst-inline) .gap-2\.5 { gap: 0.625rem; }
+:is(#mstRoot,.mst-inline) .gap-3 { gap: 0.75rem; }
+:is(#mstRoot,.mst-inline) .gap-4 { gap: 1rem; }
+:is(#mstRoot,.mst-inline) .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+:is(#mstRoot,.mst-inline) .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+:is(#mstRoot,.mst-inline) .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+:is(#mstRoot,.mst-inline) .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+:is(#mstRoot,.mst-inline) .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+:is(#mstRoot,.mst-inline) .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+:is(#mstRoot,.mst-inline) .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+:is(#mstRoot,.mst-inline) .text-xs { font-size: 0.75rem; line-height: 1rem; }
+:is(#mstRoot,.mst-inline) .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+:is(#mstRoot,.mst-inline) .text-base { font-size: 1rem; line-height: 1.5rem; }
+:is(#mstRoot,.mst-inline) .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+:is(#mstRoot,.mst-inline) .font-semibold { font-weight: 600; }
+:is(#mstRoot,.mst-inline) .font-bold { font-weight: 700; }
+:is(#mstRoot,.mst-inline) .font-extrabold { font-weight: 800; }
+:is(#mstRoot,.mst-inline) .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+:is(#mstRoot,.mst-inline) .uppercase { text-transform: uppercase; }
+:is(#mstRoot,.mst-inline) .tracking-wider { letter-spacing: 0.05em; }
+:is(#mstRoot,.mst-inline) .leading-tight { line-height: 1.25; }
+:is(#mstRoot,.mst-inline) .leading-snug { line-height: 1.375; }
+:is(#mstRoot,.mst-inline) .leading-relaxed { line-height: 1.625; }
+:is(#mstRoot,.mst-inline) .text-left { text-align: left; }
+:is(#mstRoot,.mst-inline) .text-center { text-align: center; }
+:is(#mstRoot,.mst-inline) .text-right { text-align: right; }
+:is(#mstRoot,.mst-inline) .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#mstRoot,.mst-inline) .whitespace-nowrap { white-space: nowrap; }
+:is(#mstRoot,.mst-inline) .whitespace-pre-line { white-space: pre-line; }
+:is(#mstRoot,.mst-inline) .line-through { text-decoration: line-through; }
+:is(#mstRoot,.mst-inline) .opacity-60 { opacity: 0.6; }
+:is(#mstRoot,.mst-inline) .list-decimal { list-style-type: decimal; }
+:is(#mstRoot,.mst-inline) .list-disc { list-style-type: disc; }
+:is(#mstRoot,.mst-inline) .border { border-width: 1px; }
+:is(#mstRoot,.mst-inline) .border-t { border-top-width: 1px; }
+:is(#mstRoot,.mst-inline) .border-b { border-bottom-width: 1px; }
+:is(#mstRoot,.mst-inline) .border-l-4 { border-left-width: 4px; }
+:is(#mstRoot,.mst-inline) .rounded-md { border-radius: 0.375rem; }
+:is(#mstRoot,.mst-inline) .rounded-lg { border-radius: 0.5rem; }
+:is(#mstRoot,.mst-inline) .rounded-r-lg { border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
+:is(#mstRoot,.mst-inline) .rounded-xl { border-radius: 0.75rem; }
+:is(#mstRoot,.mst-inline) .rounded-full { border-radius: 9999px; }
+:is(#mstRoot,.mst-inline) .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+:is(#mstRoot,.mst-inline) .cursor-pointer { cursor: pointer; }
+:is(#mstRoot,.mst-inline) .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+:is(#mstRoot,.mst-inline) .bg-\[var\(--background\)\] { background-color: var(--background); }
+:is(#mstRoot,.mst-inline) .bg-\[var\(--card\)\] { background-color: var(--card); }
+:is(#mstRoot,.mst-inline) .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+:is(#mstRoot,.mst-inline) .bg-\[var\(--warning\)\] { background-color: var(--warning); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--foreground\)\] { color: var(--foreground); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--background\)\] { color: var(--background); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--primary\)\] { color: var(--primary); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--success\)\] { color: var(--success); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--warning\)\] { color: var(--warning); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--error\)\] { color: var(--error); }
+:is(#mstRoot,.mst-inline) .text-\[var\(--chart-2\)\] { color: var(--chart-2); }
+:is(#mstRoot,.mst-inline) .border-\[var\(--border\)\] { border-color: var(--border); }
+:is(#mstRoot,.mst-inline) .border-\[var\(--primary\)\] { border-color: var(--primary); }
+:is(#mstRoot,.mst-inline) .border-\[var\(--success\)\] { border-color: var(--success); }
+:is(#mstRoot,.mst-inline) .border-\[var\(--error\)\] { border-color: var(--error); }
+:is(#mstRoot,.mst-inline) .hover\:border-\[var\(--warning\)\]:hover { border-color: var(--warning); }
+:is(#mstRoot,.mst-inline) .hover\:border-\[var\(--success\)\]:hover { border-color: var(--success); }
+:is(#mstRoot,.mst-inline) .focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+:is(#mstRoot,.mst-inline) .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+:is(#mstRoot,.mst-inline) .accent-\[var\(--warning\)\] { accent-color: var(--warning); }
+:is(#mstRoot,.mst-inline) .accent-\[var\(--success\)\] { accent-color: var(--success); }
+:is(#mstRoot,.mst-inline) .accent-\[var\(--error\)\] { accent-color: var(--error); }
+@media (min-width: 640px) {
+:is(#mstRoot,.mst-inline) .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+:is(#mstRoot,.mst-inline) .sm\:p-4 { padding: 1rem; }
+:is(#mstRoot,.mst-inline) .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+:is(#mstRoot,.mst-inline) .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+:is(#mstRoot,.mst-inline) .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+:is(#mstRoot,.mst-inline) .sm\:flex-row { flex-direction: row; }
+:is(#mstRoot,.mst-inline) .sm\:items-center { align-items: center; }
+:is(#mstRoot,.mst-inline) .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is(#mstRoot,.mst-inline) .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(#mstRoot,.mst-inline) .sm\:w-72 { width: 18rem; }
+}
+@media (min-width: 768px) {
+:is(#mstRoot,.mst-inline) .md\:flex-row { flex-direction: row; }
+:is(#mstRoot,.mst-inline) .md\:items-center { align-items: center; }
+:is(#mstRoot,.mst-inline) .md\:justify-between { justify-content: space-between; }
+:is(#mstRoot,.mst-inline) .md\:pb-0 { padding-bottom: 0; }
+}
+@media (min-width: 1024px) {
+:is(#mstRoot,.mst-inline) .lg\:min-w-0 { min-width: 0; }
+:is(#mstRoot,.mst-inline) .lg\:flex-row { flex-direction: row; }
+:is(#mstRoot,.mst-inline) .lg\:items-center { align-items: center; }
+:is(#mstRoot,.mst-inline) .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is(#mstRoot,.mst-inline) .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+:is(#mstRoot,.mst-inline) .lg\:col-span-2 { grid-column: span 2 / span 2; }
+:is(#mstRoot,.mst-inline) .lg\:col-span-4 { grid-column: span 4 / span 4; }
+:is(#mstRoot,.mst-inline) .lg\:col-span-8 { grid-column: span 8 / span 8; }
+}
+@media (min-width: 1280px) {
+:is(#mstRoot,.mst-inline) .xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+:is(#mstRoot,.mst-inline) .xl\:col-span-4 { grid-column: span 4 / span 4; }
+:is(#mstRoot,.mst-inline) .xl\:col-span-8 { grid-column: span 8 / span 8; }
+:is(#mstRoot,.mst-inline) .xl\:sticky { position: sticky; }
+:is(#mstRoot,.mst-inline) .xl\:top-24 { top: 6rem; }
+}
+:is(#mstRoot,.mst-inline), :is(#mstRoot,.mst-inline) *, :is(#mstRoot,.mst-inline) ::before, :is(#mstRoot,.mst-inline) ::after { box-sizing: border-box; }
+#mstRoot { overflow-x: hidden; }
+:is(#mstRoot,.mst-inline) .tab-btn { transition: background .15s, color .15s, border-color .15s; white-space: nowrap; }
+:is(#mstRoot,.mst-inline) .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 700; }
+:is(#mstRoot,.mst-inline) .node-g { cursor: pointer; transition: opacity .18s; }
+:is(#mstRoot,.mst-inline) .node-g:hover rect.nbox { stroke-width: 2.8; }
+:is(#mstRoot,.mst-inline) .node-g.dim { opacity: 0.22; }
+:is(#mstRoot,.mst-inline) .edge-p { transition: opacity .18s, stroke-width .18s; }
+:is(#mstRoot,.mst-inline) .edge-p.dim { opacity: 0.10; }
+:is(#mstRoot,.mst-inline) .edge-p.hl-up { stroke: var(--warning); stroke-width: 2.8; opacity: 1; }
+:is(#mstRoot,.mst-inline) .edge-p.hl-dn { stroke: var(--success); stroke-width: 2.8; opacity: 1; }
+:is(#mstRoot,.mst-inline) .edge-p.hl-st { stroke: var(--primary); stroke-width: 3.2; opacity: 1; }
+:is(#mstRoot,.mst-inline) .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-size: 0.88em; margin: 0 2px; }
+:is(#mstRoot,.mst-inline) .fr > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+:is(#mstRoot,.mst-inline) .fr > span:last-child { padding: 1px 3px 0; }
+:is(#mstRoot,.mst-inline) .no-sb::-webkit-scrollbar { display: none; }
+:is(#mstRoot,.mst-inline) .no-sb { scrollbar-width: none; }
+:is(#mstRoot,.mst-inline) canvas { display: block; width: 100%; height: auto; touch-action: pan-y; border-radius: 0.75rem; }
+:is(#mstRoot,.mst-inline) .chip-on { background: var(--primary) !important; color: var(--primary-foreground) !important; border-color: var(--primary) !important; font-weight: 600; }
+:is(#mstRoot,.mst-inline) .badge-ch1 { background: color-mix(in srgb, var(--chart-1) 16%, transparent); color: var(--chart-1); border: 1px solid color-mix(in srgb, var(--chart-1) 40%, transparent); }
+:is(#mstRoot,.mst-inline) .badge-ch2 { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent); }
+:is(#mstRoot,.mst-inline) .badge-ch3 { background: color-mix(in srgb, var(--chart-2) 16%, transparent); color: var(--chart-2); border: 1px solid color-mix(in srgb, var(--chart-2) 42%, transparent); }
+:is(#mstRoot,.mst-inline) .badge-ch4 { background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent); }
+:is(#mstRoot,.mst-inline) .badge-ch5 { background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 42%, transparent); }
+:is(#mstRoot,.mst-inline) .badge-ch6 { background: color-mix(in srgb, var(--chart-5) 16%, transparent); color: var(--chart-5); border: 1px solid color-mix(in srgb, var(--chart-5) 42%, transparent); }
+:is(#mstRoot,.mst-inline) .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--background); }
+
+/* ===== 講義內嵌「本節心法」條與對答案特訓卡（以 :is(#mstRoot,.mst-inline) 取得高於 reset 的特異度） ===== */
+:is(#mstRoot,.mst-inline).mst-strip{border:1px solid var(--line);border-left:4px solid var(--c4);border-radius:10px;padding:9px 12px;margin:6px 0 14px;background:var(--card);box-shadow:0 1px 3px rgba(15,23,42,.04)}
+:is(#mstRoot,.mst-inline) .mst-strip-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+:is(#mstRoot,.mst-inline) .mst-strip-lbl{font-size:12px;font-weight:800;color:var(--c4);margin-right:2px;white-space:nowrap}
+:is(#mstRoot,.mst-inline) .mst-pill{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:12.4px;font-weight:600;cursor:pointer;line-height:1.35;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .13s,border-color .13s,color .13s}
+:is(#mstRoot,.mst-inline) .mst-pill:hover{border-color:var(--c4);color:var(--c4)}
+:is(#mstRoot,.mst-inline) .mst-pill.on{background:var(--c4);color:#fff;border-color:var(--c4)}
+:is(#mstRoot,.mst-inline) .mst-pill.mst-pill-lab{border-color:color-mix(in srgb,var(--c1) 48%,var(--line));color:var(--c1);background:color-mix(in srgb,var(--c1) 6%,var(--bg))}
+:is(#mstRoot,.mst-inline) .mst-pill.mst-pill-lab:hover,:is(#mstRoot,.mst-inline) .mst-pill.mst-pill-lab.on{background:var(--c1);color:#fff;border-color:var(--c1)}
+:is(#mstRoot,.mst-inline) .mst-pill.mst-pill-map{border-style:dashed;color:var(--muted)}
+:is(#mstRoot,.mst-inline) .mst-pill.mst-pill-map:hover{border-color:var(--c1);color:var(--c1)}
+:is(#mstRoot,.mst-inline) .mst-strip-panel{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+:is(#mstRoot,.mst-inline) .mst-strip-panel[hidden]{display:none!important}
+:is(#mstRoot,.mst-inline) .mst-strip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+:is(#mstRoot,.mst-inline) .mst-strip-close{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:11.8px;font-weight:600;cursor:pointer}
+:is(#mstRoot,.mst-inline) .mst-strip-close:hover{border-color:var(--c1);color:var(--c1)}
+#mstQuizCta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:14px;border:1.5px solid color-mix(in srgb,var(--c4) 42%,var(--line));border-left:4px solid var(--c4);background:color-mix(in srgb,var(--c4) 6%,var(--card));border-radius:11px;padding:10px 14px;margin:8px 0 14px;cursor:pointer;transition:border-color .15s,background .15s}
+#mstQuizCta:hover{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 11%,var(--card))}
+#mstQuizCta .cta-title{font-weight:800;font-size:14px;color:var(--ink)}
+#mstQuizCta .cta-sub{font-size:12.5px;color:var(--muted)}
+#mstQuizCta .cta-btn{background:var(--c4);color:#fff;font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+
+</style>
 </head>
 <body>
 <header class="top" id="topBar">
@@ -403,6 +652,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:28px 12px}
       <span class="ref-count" id="refCount">1</span>
     </div>
     <div class="ref-actions">
+      <button type="button" class="ref-btn" id="refMstBtn" title="在定理血緣腦圖中查看">🧠 血緣</button>
       <button type="button" class="ref-btn browse-btn" id="refBrowseBtn" title="就地展開 Ch1–Ch6 其他課題可摺疊定理卡">📚 他章</button>
       <button type="button" class="ref-btn exp-btn" id="refExpBtn">展開 ▾</button>
       <button type="button" class="ref-btn min-btn" id="refMinBtn" title="縮小為角落膠囊／展開">＋</button>
@@ -6045,6 +6295,360 @@ If \(f\) is 1–1 with domain \(A\) and range \(B\), its <b>inverse function</b>
 </div>
 </section>
 </template>
+<template id="tpl-studio" data-ch="studio" data-short="🧠 心法腦圖實驗室">
+<section class="chapter" id="studio"><div id="mstHost"></div></section>
+</template>
+<template id="tpl-mst-root">
+<div id="mstRoot">
+<!-- ===== TOP HEADER & NAVIGATION ===== -->
+<div class="rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2.5 mb-4">
+  <div class="max-w-7xl mx-auto flex flex-col gap-2">
+    <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+      <div class="min-w-0">
+        <div class="text-xs font-bold tracking-wider uppercase text-[var(--primary)]">MA 1400 CALCULUS I · 視覺心法與定理血緣系統</div>
+        <h1 class="text-base sm:text-lg font-extrabold leading-tight truncate">Ch 2–4 數學分析精通實驗室（全串聯 Ch 1–6）</h1>
+      </div>
+      <span id="hdrMastery" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">特訓 0/12</span>
+    </div>
+    <nav id="mainTabs" class="flex items-center gap-1.5 overflow-x-auto no-sb pb-0.5" role="tablist">
+      <button type="button" data-tab="map" class="tab-btn active px-3 py-1.5 rounded-full text-xs sm:text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">🗺️ 定理血緣腦圖</button>
+      <button type="button" data-tab="labs" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">🎮 四大視覺實驗室</button>
+      <button type="button" data-tab="radar" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">🧭 破題雷達（草稿vs考卷）</button>
+      <button type="button" data-tab="quiz" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">🏋️ 選刀反射特訓</button>
+      <button type="button" data-tab="plan" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">📅 考前 5 天攻略</button>
+    </nav>
+  </div>
+</div>
+
+<div class="space-y-4">
+
+<!-- ======================================================================= -->
+<!-- TAB 1: 互動定理血緣腦圖（Ch 1 → Ch 6 完整因果鏈）                           -->
+<!-- ======================================================================= -->
+<section id="panel-map" class="space-y-4">
+  <!-- Grand One-Sentence Big Picture -->
+  <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-4">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="text-xs font-bold text-[var(--warning)]">⚡ 先用 15 秒看懂整門課的唯一主軸（別再死背 40 條散落的定理！）</div>
+        <p class="text-sm leading-relaxed">
+          整門 MA 1400 其實只幹一件事：<b>Ch 2</b> 用「<b>完備性公理 AoC</b>」把數線上的針孔補平 → <b>Ch 3</b> 造出「<b>數列探針</b>」和「<b>緊緻牢籠</b>」抓住看不見的極限 → <b>Ch 4</b> 把數列探針插進函數，證明連續函數不會瞬間傳送（<b>IVT</b>）且在閉區間必有山頂谷底（<b>EVT</b>） → <b>Ch 5–6</b> 在山頂畫水平切線（<b>Fermat → Rolle → MVT → L'Hôpital</b>）！
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button type="button" data-mapfilter="all" class="map-f chip-on px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">全課程 Ch1–6</button>
+        <button type="button" data-mapfilter="core" class="map-f px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">🔥 聚焦 Ch2–4 核心</button>
+        <button type="button" id="btnResetMap" class="px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">重設高亮</button>
+      </div>
+    </div>
+    <!-- 5 Guided Story Tours -->
+    <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-2">
+      <div class="text-xs font-bold text-[var(--muted-foreground)]">🎬 一鍵播放「定理怎麼演化出來」故事線（點一條立刻沿箭頭走一遍！）：</div>
+      <div id="storyBtns" class="flex flex-wrap gap-1.5"></div>
+      <div id="storyBar" class="hidden rounded-lg bg-[var(--background)] border border-[var(--primary)] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="min-w-0 space-y-0.5">
+          <div id="storyTitle" class="text-xs font-bold text-[var(--primary)]"></div>
+          <div id="storyStepTxt" class="text-sm text-[var(--foreground)] leading-relaxed"></div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="stPrev" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] cursor-pointer">← 上一步</button>
+          <span id="stProg" class="text-xs font-mono px-1.5 text-[var(--muted-foreground)]">1/6</span>
+          <button type="button" id="stNext" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--primary)] cursor-pointer">下一步 →</button>
+          <button type="button" id="stClose" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] cursor-pointer">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Split: Interactive SVG Causal Mind Map (Left) + Mathematician X-Ray Detail Card (Right) -->
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+    <div class="xl:col-span-8 rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-2 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
+        <span>👆 <b>點擊任意節點</b>查看「為何發明＋數學家怎麼想＋考場訊號」</span>
+        <span class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--warning)"></span>上游祖先（誰生出它）</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--success)"></span>下游子孫（它催生誰）</span>
+        </span>
+      </div>
+      <div class="w-full overflow-x-auto rounded-lg bg-[var(--background)] border border-[var(--border)] p-2">
+        <svg id="mindSvg" viewBox="0 0 960 656" class="w-full min-w-[640px] lg:min-w-0 h-auto select-none" role="img" aria-label="MA 1400 定理因果血緣腦圖"></svg>
+      </div>
+    </div>
+
+    <!-- Node Detail Card -->
+    <aside id="nodeDetail" class="xl:col-span-4 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0 xl:sticky xl:top-24">
+      <!-- Populated dynamically by selectNode() -->
+    </aside>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- TAB 2: 四大「零想像力」視覺實驗室（Canvas 動手玩懂 Ch 2–4）                  -->
+<!-- ======================================================================= -->
+<section id="panel-labs" class="hidden space-y-4">
+  <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+      <div>
+        <div class="text-xs font-bold text-[var(--primary)]">🎮 不用靠腦袋硬想像！直接拖拉滑桿、親眼看定理怎麼「動」起來</div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">每個實驗室都專門針對 Ch 2–4 最抽象的概念，幫你把符號變成肌肉記憶。</p>
+      </div>
+    </div>
+    <div id="labSubTabs" class="flex gap-1.5 overflow-x-auto no-sb pb-1">
+      <button type="button" data-lab="eps" class="lab-btn chip-on px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer whitespace-nowrap">⚔️ Lab 1：ε-N / ε-δ 攻防擂台</button>
+      <button type="button" data-lab="aoc" class="lab-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer whitespace-nowrap">🔬 Lab 2：ℝ vs ℚ 針孔與 AoC</button>
+      <button type="button" data-lab="bw" class="lab-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer whitespace-nowrap">✂️ Lab 3：Bolzano–Weierstrass 切牢籠</button>
+      <button type="button" data-lab="uc" class="lab-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer whitespace-nowrap">🪟 Lab 4：連續 vs 一致連續（1/x 崩潰）</button>
+    </div>
+  </div>
+
+  <div id="mstLabSlot">
+  <!-- LAB 1: ε-N & ε-δ Adversarial Game -->
+  <div id="lab-eps" class="lab-pane grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-8 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label class="font-semibold text-[var(--muted-foreground)]">選擇關卡：
+            <select id="l1Case" class="ml-1 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+              <option value="seq1">Ch3 數列：aₙ = 1/√n → 0（暖身）</option>
+              <option value="seq2">Ch3 數列：aₙ = n/(n+1) → 1（經典）</option>
+              <option value="fn1">Ch4 函數：f(x) = 3x−1 在 c=2（線性）</option>
+              <option value="fn2">Ch4 函數：f(x) = x² 在 c=2（非線性必考！）</option>
+              <option value="broken">😈 Ch4 陷阱：f(x) = sin(1/x) 在 c=0（極限不存在！）</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" id="l1Shrink" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--warning)] text-[var(--background)] cursor-pointer">😈 挑釁者把 ε 砍半！</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between"><span class="font-bold text-[var(--warning)]">😈 挑釁者的考驗 ε（黃帶半寬）</span><span id="l1EpsVal" class="font-mono font-bold">0.60</span></div>
+          <input id="l1Eps" type="range" min="0.06" max="1.6" step="0.02" value="0.60" class="accent-[var(--warning)] w-full">
+        </label>
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between"><span id="l1RespLbl" class="font-bold text-[var(--primary)]">🛡️ 你的防線 N（起跑門檻）</span><span id="l1RespVal" class="font-mono font-bold">5</span></div>
+          <input id="l1Resp" type="range" min="1" max="50" step="1" value="5" class="accent-[var(--primary)] w-full">
+        </label>
+      </div>
+      <canvas id="cvEps" width="760" height="360" class="border border-[var(--border)]"></canvas>
+      <div id="l1Status" class="rounded-lg p-3 text-xs sm:text-sm leading-relaxed border"></div>
+    </div>
+    <aside class="lg:col-span-4 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs sm:text-sm">
+      <div class="font-bold text-sm text-[var(--primary)]">🧠 把 ∀ε&gt;0, ∃δ&gt;0 翻譯成人話！</div>
+      <p class="leading-relaxed text-[var(--muted-foreground)]">
+        千萬不要把這串符號當靜態句子念！數學家腦子裡它是一場<b class="text-[var(--foreground)]">雙人攻防賽</b>：
+      </p>
+      <ol class="list-decimal pl-5 space-y-1.5 leading-relaxed">
+        <li><b>😈 挑釁者先出招（∀ε &gt; 0）：</b>他把目標黃帶 <span class="kbd">(L−ε, L+ε)</span> 縮到超細，問你「這你也敢說會逼近 L？」</li>
+        <li><b>🛡️ 你後手見招拆招（∃N 或 ∃δ）：</b>你<b>必須給出一個依賴 ε 的公式</b>（例如 <span class="kbd">N &gt; 1/ε²</span> 或 <span class="kbd">δ = min(1, ε/5)</span>），保證藍區內的所有點都被鎖進黃帶！</li>
+        <li><b>💥 何時極限不存在？</b>只要挑釁者能挑出某個 ε₀，讓你把 δ 縮到多小都還是有紅點衝出黃帶（按關卡 5 親自體驗！）。</li>
+      </ol>
+      <div id="l1Scratch" class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1.5 text-xs leading-relaxed"></div>
+    </aside>
+  </div>
+
+  <!-- LAB 2: R vs Q Microscope (AoC, Lemma 2.6, IVT Bisection) -->
+  <div id="lab-aoc" class="lab-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-8 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-aocmode="hole" class="aoc-m chip-on px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">① √2 針孔與 AoC</button>
+          <button type="button" data-aocmode="lemma" class="aoc-m px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">② Lemma 2.6 天花板拉鋸</button>
+          <button type="button" data-aocmode="bisect" class="aoc-m px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">③ IVT 二分法夾根動畫</button>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs font-bold px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+          <input id="l2RealToggle" type="checkbox" checked class="accent-[var(--success)]">
+          <span id="l2RealLbl">世界：ℝ（已開啟 AoC 補洞）</span>
+        </label>
+      </div>
+      <div id="l2CtrlRow" class="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+        <label id="l2ZoomWrap" class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span class="font-semibold whitespace-nowrap">🔍 顯微鏡倍率：</span>
+          <input id="l2Zoom" type="range" min="0" max="100" value="20" class="accent-[var(--primary)] flex-1">
+          <span id="l2ZoomVal" class="font-mono font-bold w-14 text-right">2×</span>
+        </label>
+        <label id="l2EpsWrap" class="hidden flex items-center gap-2 flex-1 min-w-[200px]">
+          <span class="font-semibold whitespace-nowrap">拉低天花板 ε =</span>
+          <input id="l2Eps" type="range" min="0.04" max="0.60" step="0.01" value="0.22" class="accent-[var(--warning)] flex-1">
+          <span id="l2EpsVal" class="font-mono font-bold w-12 text-right">0.22</span>
+        </label>
+        <div id="l2BisWrap" class="hidden flex items-center gap-2">
+          <button type="button" id="l2Step" class="px-3 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">✂️ 二分切一步</button>
+          <button type="button" id="l2ResetBis" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">重設 [0, 2]</button>
+          <span id="l2BisStep" class="font-mono text-[var(--muted-foreground)]">Step 0</span>
+        </div>
+      </div>
+      <canvas id="cvAoc" width="760" height="350" class="border border-[var(--border)]"></canvas>
+      <div id="l2Status" class="rounded-lg p-3 text-xs sm:text-sm leading-relaxed border border-[var(--border)] bg-[var(--background)]"></div>
+    </div>
+    <aside class="lg:col-span-4 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs sm:text-sm">
+      <div class="font-bold text-sm text-[var(--warning)]">🕳️ 為什麼要花整整一章講「完備性 AoC」？</div>
+      <p class="leading-relaxed text-[var(--muted-foreground)]">
+        因為有理數 <b class="text-[var(--foreground)]">ℚ 看起來超密</b>（任意兩點之間都有無窮多個分數），你以為它已經填滿數線了——<b>其實它像一塊全是微米針孔的瑞士起司！</b>
+      </p>
+      <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-2 text-xs leading-relaxed">
+        <div><b>① 沒補洞的慘劇（關掉右上方 AoC 勾選看看！）：</b></div>
+        <ul class="list-disc pl-4 space-y-1">
+          <li>集合 <span class="kbd">S = {r ∈ ℚ : r² &lt; 2}</span> 有上界 2，卻在 ℚ 裡<b>找不到最小上界 sup</b>！</li>
+          <li>連續函數 <span class="kbd">f(x) = x² − 2</span> 從負 (−2) 跑到正 (+2)，竟然從針孔穿過去，<b>IVT 徹底失效</b>！</li>
+          <li><span class="kbd">g(x) = 1/(x² − 2)</span> 在 [0,2]∩ℚ 處處連續卻衝向無窮，<b>EVT 也失效</b>！</li>
+        </ul>
+      </div>
+      <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1 text-xs leading-relaxed">
+        <div class="font-bold text-[var(--primary)]">🔧 Lemma 2.6 的白話翻譯：</div>
+        <p>怎麼證明 <b>s 就是「最低天花板」sup A</b>？只要兩步：① 天花板壓住全部人（a ≤ s）；② <b>只要把天花板往下壓哪怕一奈米（s − ε），就一定會撞到至少一個點 a ∈ A！</b></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LAB 3: Bolzano-Weierstrass Cage Bisection Machine -->
+  <div id="lab-bw" class="lab-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-8 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label class="text-xs font-semibold text-[var(--muted-foreground)]">有界混亂數列：
+          <select id="l3Seq" class="ml-1 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+            <option value="osc">aₙ = (−1)ⁿ(1 − 1/n)（兩邊震盪，不收斂！）</option>
+            <option value="sin">aₙ = sin(n)（完全混亂跳動，但困在 [−1, 1]！）</option>
+            <option value="tri">aₙ = cos(2πn/3) + 1/(n+2)（三條聚點）</option>
+          </select>
+        </label>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="l3Cut" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">✂️ 對半切牢籠一步！</button>
+          <button type="button" id="l3Reset" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">重設</button>
+        </div>
+      </div>
+      <canvas id="cvBw" width="760" height="360" class="border border-[var(--border)]"></canvas>
+      <div id="l3Status" class="rounded-lg p-3 text-xs sm:text-sm leading-relaxed border border-[var(--border)] bg-[var(--background)]"></div>
+    </div>
+    <aside class="lg:col-span-4 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs sm:text-sm">
+      <div class="font-bold text-sm text-[var(--chart-2)]">✂️ Bolzano–Weierstrass 的靈魂：鴿籠原理 ＋ 套區間！</div>
+      <p class="leading-relaxed text-[var(--muted-foreground)]">
+        考場最容易忘的證明，其實像抓犯人一樣直覺：
+      </p>
+      <ol class="list-decimal pl-5 space-y-1.5 leading-relaxed">
+        <li><b>鎖進牢籠（有界性）：</b>數列有界 ⇒ 全部無窮多個點都困在閉區間 <span class="kbd">I₀ = [−M, M]</span> 裡面。</li>
+        <li><b>對半切（鴿籠原理）：</b>把無窮多個點分成左半與右半，<b>至少有一半一定還裝著無窮多個點！</b>選那半當 <span class="kbd">I₁</span>，並從中挑一個點 <span class="kbd">a_{n₁}</span>。</li>
+        <li><b>一直切到無限小：</b>第 k 步牢籠寬度只剩 <span class="kbd">2M / 2ᵏ → 0</span>，而且挑出的下標嚴格遞增 <span class="kbd">n₁ &lt; n₂ &lt; ⋯</span>。</li>
+        <li><b>NIP 終結比賽：</b>由 Ch2 的 <b>Nested Interval Property</b>，所有牢籠交集裡必有唯一點 L，而 <span class="kbd">|a_{n_k} − L| ≤ 2M/2ᵏ → 0</span>，這條子列就被迫收斂到 L！</li>
+      </ol>
+      <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 text-xs">
+        <b>🔗 為什麼它超級重要？</b>沒有 B-W，就證不出 <b>Cauchy 準則（Ch3.5）</b>、<b>EVT 極值定理（Ch4.5）</b>與<b>緊緻集一致連續（Thm 4.22）</b>！
+      </div>
+    </aside>
+  </div>
+
+  <!-- LAB 4: Continuous vs Uniformly Continuous -->
+  <div id="lab-uc" class="lab-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-8 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label class="text-xs font-semibold text-[var(--muted-foreground)]">測試函數：
+          <select id="l4Fn" class="ml-1 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+            <option value="inv">f(x) = 1/x 在 (0, 1]（處處連續，但非一致連續！）</option>
+            <option value="sq_big">f(x) = x² 在 [0, ∞)（處處連續，但非一致連續！）</option>
+            <option value="sq_cmp">f(x) = x² 在緊緻 [0, 2]（Thm 4.22 保證一致連續！）</option>
+          </select>
+        </label>
+        <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+          <input id="l4Twins" type="checkbox" checked class="accent-[var(--error)]">
+          <span>疊加「雙胞胎反證數列」xₙ, yₙ</span>
+        </label>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between"><span>允許高度誤差 ε</span><span id="l4EpsV" class="font-mono font-bold">0.80</span></div>
+          <input id="l4Eps" type="range" min="0.2" max="2.0" step="0.05" value="0.80" class="accent-[var(--warning)] w-full">
+        </label>
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between"><span>固定窗口寬度 δ</span><span id="l4DelV" class="font-mono font-bold">0.12</span></div>
+          <input id="l4Del" type="range" min="0.02" max="0.40" step="0.01" value="0.12" class="accent-[var(--primary)] w-full">
+        </label>
+        <label class="flex flex-col gap-1">
+          <div class="flex justify-between"><span>滑動窗口位置</span><span id="l4PosV" class="font-mono font-bold">50%</span></div>
+          <input id="l4Pos" type="range" min="0" max="100" step="1" value="50" class="accent-[var(--success)] w-full">
+        </label>
+      </div>
+      <canvas id="cvUc" width="760" height="350" class="border border-[var(--border)]"></canvas>
+      <div id="l4Status" class="rounded-lg p-3 text-xs sm:text-sm leading-relaxed border"></div>
+    </div>
+    <aside class="lg:col-span-4 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs sm:text-sm">
+      <div class="font-bold text-sm text-[var(--primary)]">🪟 一句話秒懂「連續」vs「一致連續」</div>
+      <div class="space-y-2 text-xs leading-relaxed">
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <b>普通連續（量身訂做）：</b>先給你地點 <b>c</b>，你再挑寬度 δ（可以隨地點越來越陡而把 δ 越縮越小）。
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <b>一致連續（均碼通吃）：</b>先只給誤差 ε，你必須交出<b>一把固定寬度 δ 的尺</b>，滑到整個定義域<b>任何地方</b>都不准超標！
+        </div>
+      </div>
+      <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1.5 text-xs leading-relaxed">
+        <div class="font-bold text-[var(--error)]">⚔️ 考場必殺：怎麼證明「不是一致連續」？</div>
+        <p>找一對<b>「靠得越來越近，輸出卻硬拉開」</b>的雙胞胎數列（<span class="kbd">|xₙ − yₙ| → 0</span> 但 <span class="kbd">|f(xₙ) − f(yₙ)| ≥ ε₀</span>）：</p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li><b>1/x 在 (0,1]：</b>取 <span class="kbd">xₙ = 1/n, yₙ = 1/(n+1)</span> ⇒ 距離 → 0，輸出差恆等於 <b>1</b>！</li>
+          <li><b>x² 在 [0,∞)：</b>取 <span class="kbd">xₙ = n, yₙ = n + 1/n</span> ⇒ 距離 = 1/n → 0，輸出差 = <span class="kbd">2 + 1/n² ≥ 2</span>！</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  </div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- TAB 3: 🧭 數學家破題雷達（考場訊號 → 掏哪把刀 → 草稿倒推 vs 考卷順寫）       -->
+<!-- ======================================================================= -->
+<section id="panel-radar" class="hidden space-y-4">
+  <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <div class="text-xs font-bold text-[var(--primary)]">🧭 解決「背了定理，考卷發下來不知道從哪裡下手」的終極翻譯器</div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">教科書只給你看「順推寫完的答案」，這裡把數學家藏起來的「<b>草稿紙倒推思路</b>」全部拆出來！</p>
+      </div>
+      <input id="radarSearch" type="search" placeholder="🔍 搜題型（如 sup、遞迴、不存在、Cauchy、一致連續、唯一根…）" class="w-full sm:w-72 px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] outline-none focus:border-[var(--primary)]">
+    </div>
+    <div id="radarFilters" class="flex flex-wrap gap-1.5">
+      <button type="button" data-rf="all" class="rf-btn chip-on px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">全部 14 種必考證明</button>
+      <button type="button" data-rf="ch2" class="rf-btn px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">Ch2 實數與完備性</button>
+      <button type="button" data-rf="ch3" class="rf-btn px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">Ch3 數列、級數與拓撲</button>
+      <button type="button" data-rf="ch4" class="rf-btn px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">Ch4 極限、連續與一致連續</button>
+      <button type="button" data-rf="ch56" class="rf-btn px-2.5 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">Ch5–6 微分串聯</button>
+    </div>
+  </div>
+  <div id="radarList" class="space-y-3"></div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- TAB 4: 🏋️ 選刀反射特訓（12 題考場「第一步掏哪把武器？」互動測驗）             -->
+<!-- ======================================================================= -->
+<section id="panel-quiz" class="hidden space-y-4">
+  <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="space-y-1">
+      <div class="text-xs font-bold text-[var(--success)]">🏋️ 主動提取記憶（比看十遍講義記得牢 5 倍！）</div>
+      <p class="text-xs text-[var(--muted-foreground)]">每題模擬真實 MA 1400 證明題幹：先別急著寫細節，訓練自己「<b>3 秒內看穿該掏哪一把定理武器</b>」。</p>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <span id="qScoreTxt" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">已完成 0 / 12 · 答對 0</span>
+      <button type="button" id="qOnlyWrong" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">只看錯題</button>
+      <button type="button" id="qReset" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--error)] cursor-pointer">重測</button>
+    </div>
+  </div>
+  <div id="quizGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+</section>
+
+<!-- ======================================================================= -->
+<!-- TAB 5: 📅 考前 5 天「印進腦子裡」衝刺路線圖                                -->
+<!-- ======================================================================= -->
+<section id="panel-plan" class="hidden space-y-4">
+  <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+    <div class="text-xs font-bold text-[var(--primary)]">📅 考前最後 5 天：從「模糊背過」進化到「看題秒出骨架」的執行清單</div>
+    <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+      不要再從第 1 頁傻傻重抄講義！每天只攻克 1 條血緣線，並用<b>「閉眼復述 30 秒 → 做 3 題驗證 → 錯題進錯題本」</b>把結構釘死在長期記憶裡（打勾進度會自動存檔）。
+    </p>
+  </div>
+  <div id="planList" class="space-y-3"></div>
+</section>
+
+</div>
+</div>
+</template>
 
 <template id="ref-5.1" data-ref-sec="5.1" data-target-ch="ch5" data-ch-label="Ch5" data-anchor="s5-1" data-label="§5.1 Definition of the Derivative" data-cnt="1">
 <div class="box def"><span class="tag">Definition 5.1 · Derivative at a Point</span>
@@ -6591,6 +7195,1804 @@ If \(f\) is 1–1 with domain \(A\) and range \(B\), its <b>inverse function</b>
 </script>
 <script>
 !function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t(require("katex")):"function"==typeof define&&define.amd?define(["katex"],t):"object"==typeof exports?exports.renderMathInElement=t(require("katex")):e.renderMathInElement=t(e.katex)}("undefined"!=typeof self?self:this,function(e){return function(){"use strict";var t={757:function(t){t.exports=e}},n={};function r(e){var o=n[e];if(void 0!==o)return o.exports;var i=n[e]={exports:{}};return t[e](i,i.exports,r),i.exports}r.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return r.d(t,{a:t}),t},r.d=function(e,t){for(var n in t)r.o(t,n)&&!r.o(e,n)&&Object.defineProperty(e,n,{enumerable:!0,get:t[n]})},r.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)};var o={};r.d(o,{default:function(){return p}});var i=r(757),a=r.n(i);const l=function(e,t,n){let r=n,o=0;const i=e.length;for(;r<t.length;){const n=t[r];if(o<=0&&t.slice(r,r+i)===e)return r;"\\"===n?r++:"{"===n?o++:"}"===n&&o--,r++}return-1},s=/^\\begin{/;var d=function(e,t){let n;const r=[],o=new RegExp("("+t.map(e=>e.left.replace(/[-/\\^$*+?.()|[\]{}]/g,"\\$&")).join("|")+")");for(;n=e.search(o),-1!==n;){n>0&&(r.push({type:"text",data:e.slice(0,n)}),e=e.slice(n));const o=t.findIndex(t=>e.startsWith(t.left));if(n=l(t[o].right,e,t[o].left.length),-1===n)break;const i=e.slice(0,n+t[o].right.length),a=s.test(i)?i:e.slice(t[o].left.length,n);r.push({type:"math",data:a,rawData:i,display:t[o].display}),e=e.slice(n+t[o].right.length)}return""!==e&&r.push({type:"text",data:e}),r};const c=function(e,t){const n=d(e,t.delimiters);if(1===n.length&&"text"===n[0].type)return null;const r=document.createDocumentFragment();for(let e=0;e<n.length;e++)if("text"===n[e].type)r.appendChild(document.createTextNode(n[e].data));else{const o=document.createElement("span");let i=n[e].data;t.displayMode=n[e].display;try{t.preProcess&&(i=t.preProcess(i)),a().render(i,o,t)}catch(o){if(!(o instanceof a().ParseError))throw o;t.errorCallback("KaTeX auto-render: Failed to parse `"+n[e].data+"` with ",o),r.appendChild(document.createTextNode(n[e].rawData));continue}r.appendChild(o)}return r},f=function(e,t){for(let o=0;o<e.childNodes.length;o++){const i=e.childNodes[o];if(3===i.nodeType){var n;let a=null!=(n=i.textContent)?n:"",l=i.nextSibling,s=0;for(;l&&l.nodeType===Node.TEXT_NODE;){var r;a+=null!=(r=l.textContent)?r:"",l=l.nextSibling,s++}const d=c(a,t);if(d){for(let e=0;e<s;e++)i.nextSibling.remove();o+=d.childNodes.length-1,e.replaceChild(d,i)}else o+=s}else if(1===i.nodeType){const e=" "+i.className+" ";!t.ignoredTags.has(i.nodeName.toLowerCase())&&t.ignoredClasses.every(t=>!e.includes(" "+t+" "))&&f(i,t)}}};var p=function(e,t){if(!e)throw new Error("No element provided to render");const n={};Object.assign(n,t),n.delimiters=n.delimiters||[{left:"$$",right:"$$",display:!0},{left:"\\(",right:"\\)",display:!1},{left:"\\begin{equation}",right:"\\end{equation}",display:!0},{left:"\\begin{align}",right:"\\end{align}",display:!0},{left:"\\begin{alignat}",right:"\\end{alignat}",display:!0},{left:"\\begin{gather}",right:"\\end{gather}",display:!0},{left:"\\begin{CD}",right:"\\end{CD}",display:!0},{left:"\\[",right:"\\]",display:!0}],n.ignoredTags=new Set((null==t?void 0:t.ignoredTags)||["script","noscript","style","textarea","pre","code","option"]),n.ignoredClasses=n.ignoredClasses||[],n.errorCallback=n.errorCallback||console.error,n.macros=n.macros||{},f(e,n)};return o=o.default}()});
+</script>
+<script id="mst-script">
+window.MST = (function(){
+  let R = null;
+  const IDS = new Map();
+  const API = {};
+  let inited = false;
+  const $ = id => IDS.get(id) || (R && R.querySelector('#' + id)) || document.getElementById(id);
+
+  const SEC_MAP = {
+    's1-1': { nodes:['tri'] },
+    's2-1': { nodes:['aoc','lem26'], labs:[{tab:'aoc',mode:'hole',label:'√2 針孔與 AoC'},{tab:'aoc',mode:'lemma',label:'Lemma 2.6 天花板'}], radar:['Ch2.1'] },
+    's2-2': { nodes:['nip','arch','dense'], labs:[{tab:'aoc',mode:'bisect',label:'二分法套區間'}], radar:['Ch2.2'] },
+    's3-1': { nodes:['epsn'], labs:[{tab:'eps',caseId:'seq1',label:'ε-N 攻防擂台'}], radar:['Ch3.1'] },
+    's3-2': { nodes:['alt'], radar:['Ch3.2'] },
+    's3-3': { nodes:['mct'], radar:['Ch3.3'] },
+    's3-4': { nodes:['bw'], labs:[{tab:'bw',label:'B-W 切牢籠機'}], radar:['Ch3.4–3.5'] },
+    's3-5': { nodes:['cauchy'], radar:['Ch3.4–3.5'] },
+    's3-6': { nodes:['series'] },
+    's3-7': { nodes:['compact'], labs:[{tab:'bw',label:'緊緻牢籠模擬'}], radar:['Ch3.7'] },
+    's4-3': { nodes:['epsd','seqcrit'], labs:[{tab:'eps',caseId:'fn2',label:'x² 兩把鎖 ε-δ'},{tab:'eps',caseId:'broken',label:'sin(1/x) 陷阱'}], radar:['Ch4.3'] },
+    's4-5': { nodes:['cont','ivt','evt','unif'], labs:[{tab:'uc',label:'一致連續滑動窗'},{tab:'aoc',mode:'bisect',label:'IVT 二分法'}], radar:['Ch4.5'] },
+    's5-1': { nodes:['deriv'] },
+    's5-2': { radar:['Ch5.2'] },
+    's6-1': { nodes:['evt','fermat','darboux'] },
+    's6-5': { nodes:['rolle'], radar:['Ch6.5'] },
+    's6-6': { nodes:['lhop'], radar:['Ch6.6–6.7'] }
+  };
+
+  const NODE_LECTURE = { zero: { ch:'ch2', id:'s2-0', label:'2.0' } };
+  Object.keys(SEC_MAP).forEach(secId => {
+    const m = /^s(\d+)-(\d+)$/.exec(secId);
+    if(!m) return;
+    (SEC_MAP[secId].nodes || []).forEach(nid => {
+      if(!NODE_LECTURE[nid]) NODE_LECTURE[nid] = { ch:'ch'+m[1], id:secId, label:m[1]+'.'+m[2] };
+    });
+  });
+
+  function ensureInit(){
+    if(inited) return;
+    inited = true;
+    const tpl = document.getElementById('tpl-mst-root');
+    R = tpl.content.firstElementChild.cloneNode(true);
+    R.querySelectorAll('[id]').forEach(el => IDS.set(el.id, el));
+    init();
+  }
+
+  function init(){
+
+  /* ==================== UTILITIES & THEME COLORS ==================== */
+  function cssVar(name, fb, el){
+    const tgt = (el && el.isConnected) ? el : (R && R.isConnected ? R : document.documentElement);
+    const v = getComputedStyle(tgt).getPropertyValue(name).trim();
+    return v || fb;
+  }
+  function getPalette(el){
+    return {
+      bg: cssVar('--background', '#f8fafc', el),
+      card: cssVar('--card', '#ffffff', el),
+      fg: cssVar('--foreground', '#0f172a', el),
+      muted: cssVar('--muted-foreground', '#64748b', el),
+      border: cssVar('--border', '#cbd5e1', el),
+      primary: cssVar('--primary', '#2563eb', el),
+      success: cssVar('--success', '#16a34a', el),
+      warning: cssVar('--warning', '#d97706', el),
+      error: cssVar('--error', '#dc2626', el),
+      c1: cssVar('--chart-1', '#0ea5e9', el),
+      c2: cssVar('--chart-2', '#8b5cf6', el),
+      c5: cssVar('--chart-5', '#ec4899', el)
+    };
+  }
+  function fmt(x, d=3){
+    if(!isFinite(x)) return x>0?'+∞':'−∞';
+    return (+x.toPrecision(d)).toString().replace('-','−');
+  }
+  function fillRectA(ctx, color, alpha, x, y, w, h){
+    if(w<=0 || h<=0) return;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fillRect(x, y, w, h); ctx.restore();
+  }
+  function fillDotA(ctx, color, alpha, x, y, r){
+    ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+  }
+
+  /* ==================== TAB 1 DATA: 25 CAUSAL MIND MAP NODES ==================== */
+  const NODES = [
+    // Col 0: Ch1 Foundations (x=14)
+    { id:'tri', ch:'ch1', x:14, y:62, w:136, h:48, title:'三角不等式', sub:'Prop 1.2 · |a+b|≤|a|+|b|',
+      crisis:'證明極限時，我們想控制 |aₙ − L|，但手邊只有兩小段誤差（例如 |aₙ−a| 和 |a−L|）。沒有工具把它們拆開再黏起來！',
+      analogy:'「繞路總比直線長」：從家到學校，繞去便利商店（插中間點 −c + c）的兩段距離加起來，永遠 ≥ 直線距離！',
+      eureka:'所有 ε-N、ε-δ 證明的萬用膠水：想拆開 |A − B|，就硬插一個中間橋樑「−M + M」，再用 |A−M| + |M−B| < ε/2 + ε/2 = ε！',
+      trigger:'幾乎所有 Ch2–4 證明！特別是「唯一性、四則極限定理、Cauchy 轉收斂、f(x)g(x) 乘法極限」。',
+      recipe:['在 |A − B| 裡插入關鍵中間項（如 −aₙb + aₙb 或 −L₁ + L₁）。','套三角不等式拆成兩坨各自控管。','每坨各壓到 ε/2（或 ε/(2M)），加起來剛好 < ε！'],
+      breaks:'沒有三角不等式，「兩段都很小 ⇒ 總誤差也很小」就無法量化，整個極限四則運算直接癱瘓。' },
+    { id:'zero', ch:'ch2', x:14, y:168, w:136, h:48, title:'零距相等法則', sub:'Thm 2.2 · |a−b|<ε⇒a=b',
+      crisis:'有時候我們無法直接解出 a = b，只能證明「不管把尺縮到多小 ε，a 和 b 的距離都比 ε 小」。那它們真的相等嗎？',
+      analogy:'兩個人之間的縫隙比任何你拿得出來的尺都窄——那他們根本就站在同一點！',
+      eureka:'反證法：假設 a ≠ b，則距離 d = |a−b| > 0，挑釁者直接選 ε₀ = d/2（或 d），立刻導出 d < d 矛盾！',
+      trigger:'題目要證兩數相等（如極限唯一性 Thm 3.5、證明 L₁ = L₂、或 |a−b| ≤ 1/n 對所有 n 成立）。',
+      recipe:['反證假設 a ≠ b，令 ε = |a−b|/2 > 0。','利用已知條件把 |a−b| 壓到 < 2ε = |a−b|。','得到嚴格小於自己的矛盾，故必有 a = b。'],
+      breaks:'這其實是「極限唯一性」的母定理——沒有它，一個數列可能收斂到兩個不同數字！' },
+
+    // Col 1: Ch2 Completeness Core (x=174)
+    { id:'aoc', ch:'ch2', x:174, y:258, w:152, h:54, title:'👑 完備性公理 AoC', sub:'Ch2.1 · 有上界⇒∃ sup',
+      lab:{ tab:'aoc', mode:'hole', label:'🔬 去 Lab 2 親眼看 √2 針孔與 AoC →' },
+      crisis:'有理數 ℚ 看似超密，卻在 √2、π、e 處佈滿「隱形針孔」，導致邊界求不到、連續曲線穿洞而過沒有根、單調數列無處可去！',
+      analogy:'把有理數這塊「起司」裡所有的微米針孔瞬間灌膠補平，變成一條絕對連續、毫無縫隙的實數軸 ℝ！',
+      eureka:'整個微積分唯一「不證自明、當成起點」的超能力公理！之後 Ch2–6 所有「保證某個東西一定存在」的大定理（NIP、MCT、B-W、IVT、EVT、Rolle、MVT），追根究底全都是向 AoC 借力量！',
+      trigger:'題目要從無到有「生出一個點／極限／上確界」，且手邊有一個非空有上界集合 A。',
+      recipe:['必驗兩件事：① A 非空（舉出一個具體元素！）；② A 有上界（舉出一個數 M）。','立刻宣告：由 AoC，s = sup A ∈ ℝ 存在！','接著用 Lemma 2.6（s − ε）開始挖掘 s 的性質。'],
+      breaks:'把 ℝ 換回 ℚ（關掉 AoC）：S = {r∈ℚ : r²<2} 沒有 sup；IVT、EVT、MCT、Cauchy 準則全軍覆沒！' },
+    { id:'lem26', ch:'ch2', x:174, y:168, w:152, h:48, title:'sup 的 ε-刻畫', sub:'Lemma 2.6 · 天花板拉鋸',
+      lab:{ tab:'aoc', mode:'lemma', label:'🔬 去 Lab 2 拉低 Lemma 2.6 天花板 →' },
+      crisis:'定義說「sup 是最小的上界」，但你怎麼把「最小」這兩個中文字寫進不等式證明裡？',
+      analogy:'天花板 s 壓住所有人；只要你把天花板往下壓一丁點（s − ε），它就立刻撞到某個身高 > s − ε 的人！',
+      eureka:'把抽象詞「最小上界」翻譯成可以計算的武器：∀ε > 0，∃a ∈ A 使得 s − ε < a ≤ s。',
+      trigger:'要證明「某個具體數字 s 就是 sup A」，或已知 s = sup A 想抓出集合裡非常貼近 s 的元素（如證 MCT！）。',
+      recipe:['Step 1（是上界）：證對所有 a ∈ A 都有 a ≤ s。','Step 2（不能再降）：任給 ε > 0，構造出集合裡某個元素 a ∈ A 滿足 a > s − ε（常搭配 Archimedean 挑 n）。','雙條件齊全 ⇒ s = sup A！'],
+      breaks:'沒有 Lemma 2.6，你雖然知道 sup 存在，卻抓不到集合裡逼近它的元素，MCT 立刻證不下去！' },
+    { id:'nip', ch:'ch2', x:174, y:364, w:152, h:48, title:'閉區間套 NIP', sub:'Thm 2.7 · ⋂[aₙ, bₙ]≠∅',
+      lab:{ tab:'aoc', mode:'bisect', label:'🔬 去 Lab 2 玩二分法套區間動畫 →' },
+      crisis:'我們常靠「把範圍越切越小（如二分法）」逼近目標，但如果無限切下去最後交集是空的（掉進針孔），演算法就白忙一場！',
+      analogy:'無限多個俄羅斯套娃一格套一格越縮越小，如果每個娃都是封閉實心（閉區間），最核心一定會剩至少一顆沙粒！',
+      eureka:'取所有左端點集合 A = {aₙ}，因所有 b₁ 都是它的上界，直接對 A 喊 AoC 拿到 x = sup A，證明它落在每一個 [aₙ, bₙ] 內！',
+      trigger:'「對半切區間找目標」的所有大證明：Bolzano–Weierstrass（切牢籠）、IVT（二分法找根）、ℝ 不可數！',
+      recipe:['確認三條件：① 每個 Iₙ=[aₙ,bₙ] 都是閉且有界；② 層層包住 I₁ ⊇ I₂ ⊇ ⋯。','由 NIP 直接宣告 ∃x ∈ ⋂Iₙ。','若區間長度 bₙ−aₙ → 0，這顆點還保證唯一！'],
+      breaks:'缺「閉」：(0, 1/n) 交集 = ∅；缺「有界」：[n, ∞) 交集 = ∅！（實作反例必考！）' },
+    { id:'arch', ch:'ch2', x:174, y:456, w:152, h:48, title:'阿基米德性質', sub:'Thm 2.8 · ∃n>x ⇔ 1/n→0',
+      crisis:'感覺上「1/n 可以任意小」理所當然，但怎麼從公理嚴格證明沒有「無窮小的正數」？',
+      analogy:'就算巨人（實數 x）再高，只要你邁開 1 步、2 步、n 步，遲早跨過他；反過來，步長 1/n 遲早小於任何細縫 ε！',
+      eureka:'反證：若 ℕ 有上界，由 AoC 存在 α = sup ℕ；往下降 1（α−1）由 Lemma 2.6 抓到 n > α−1 ⇒ n+1 > α，把天花板頂破矛盾！',
+      trigger:'所有 ε-N 證明最後收尾挑 N（「取 N > 1/ε」的合法靠山！）、證明 inf{1/n}=0、證明 ℚ 稠密性！',
+      recipe:['算出需要的下界表達式（如 n > 1/ε²）。','寫一句「By the Archimedean Property, choose N ∈ ℕ with N > 1/ε²」。','立刻獲得合法正整數 N！'],
+      breaks:'沒有它，連最簡單的 lim(1/n) = 0 與 ℚ 稠密性都無法嚴格成立！' },
+    { id:'dense', ch:'ch2', x:174, y:548, w:152, h:48, title:'ℚ 與無理數稠密性', sub:'Thm 2.9 · 任意(a,b)皆含之',
+      crisis:'任意打開一個極小區間 (a, b)，裡面一定既有分數又有無理數嗎？',
+      analogy:'把尺的刻度縮到步長 1/n < (b−a)（比門縫還窄），一路踩過去一定至少有一腳踩進門縫裡！',
+      eureka:'用 Archimedean 挑 n > 1/(b−a) 讓步伐小於區間寬，再取第一個超過 na 的整數 m，立刻夾住 a < m/n < b！無理數只需把區間平移 −√2 找分數再 +√2！',
+      trigger:'構造「到處跳動不連續」的怪物（Dirichlet 函數）或證 f(x)=g(x) 若在 ℚ 上相等且連續則處處相等！',
+      recipe:['目標在 (a,b) 找有理數：先用 Archimedean 找 n > 1/(b−a)。','取 m = ⌊na⌋ + 1，驗證 na < m < na + 1 < nb。','同除 n 即得 a < m/n < b！'],
+      breaks:'沒有稠密性，就無法用有理數列逼近任何無理數點（如證明連續函數由 ℚ 上的值唯一決定）。' },
+
+    // Col 2: Ch3 Sequences, Series & Topology (x=352, w=166)
+    { id:'epsn', ch:'ch3', x:352, y:62, w:166, h:48, title:'數列極限 ε-N', sub:'Def 3.2 · 離散逼近定義',
+      lab:{ tab:'eps', caseId:'seq1', label:'⚔️ 去 Lab 1 玩數列 ε-N 攻防戰 →' },
+      crisis:'「越來越靠近 L」太模糊（例如 1/n 也越來越靠近 −100 呀！）。怎麼精確定義「真的收斂到 L」？',
+      analogy:'攻防遊戲：挑釁者隨便劃多窄的黃帶 (L−ε, L+ε)，你都能報出一個起跑線 N，從第 N 步起尾巴全關進黃帶！',
+      eureka:'把「無限靠近」翻譯成「有限步之後永遠誤差 < ε」——從此極限可以用代數不等式嚴格算出來！',
+      trigger:'題目直接給出明確公式 aₙ 與候選極限 L，要求「By definition (ε-N) prove aₙ → L」。',
+      recipe:['草稿倒推：把 |aₙ − L| 化簡放縮成只含 n 的簡單式 ≤ C/n < ε。','正式順寫：「Let ε > 0. By Archimedean Property, choose N > C/ε.」','對 n ≥ N 一步步算回 |aₙ − L| < ε。'],
+      breaks:'最大弱點：套用 ε-N 之前，你<b>必須先猜出 L 是多少</b>！如果不知道 L，就必須發明 MCT 和 Cauchy！' },
+    { id:'alt', ch:'ch3', x:352, y:144, w:166, h:48, title:'唯一·有界·四則·夾擠', sub:'Thm 3.5–3.9 · 極限工具組',
+      crisis:'每次算複雜數列都硬刻 ε-N 太折磨人了！能不能證明一次通用法則，以後直接加減乘除和夾擠？',
+      analogy:'把手動刻零件升級成標準流水線：有界性防止數列飛走、夾擠定理用兩塊鐵板把怪數列壓扁成 L！',
+      eureka:'全部靠「三角不等式 + 有界性 + ε/2 預算分配」一次證完！特別記住：收斂必有界（Thm 3.7）是證明乘法律的關鍵跳板！',
+      trigger:'求極限值（先拆分式）、含 sin(n)/n 或 (−1)ⁿ/n 這類震盪項（立刻夾擠！）、證明收斂數列不能無界。',
+      recipe:['有震盪因子（|sin|≤1）⇒ 直接夾在 −bₙ ≤ aₙ ≤ bₙ 之間套 Squeeze！','要證唯一性 ⇒ 假設 L₁≠L₂，取 ε = |L₁−L₂|/2 用三角不等式自相矛盾。','遇遞迴方程先證收斂，再對兩邊取極限反解 L（靠唯一性＋ALT）！'],
+      breaks:'注意 Order Limit Theorem 只保留 ≤，不保留嚴格 <（例：1/n > 0 但極限 = 0）！' },
+    { id:'mct', ch:'ch3', x:352, y:228, w:166, h:48, title:'單調收斂 MCT', sub:'Thm 3.11 · 單調+有界⇒收斂',
+      crisis:'給一個遞迴數列 a₁=1, aₙ₊₁=√(2+aₙ)，根本不知道極限 L 是多少，怎麼用 ε-N 證它收斂？',
+      analogy:'一個人只准往前走（遞增），前面又有一堵牆擋住（有上界），他就算不知道終點座標，也遲早必須停在某個精確位置！',
+      eureka:'直接讓 AoC 幫你把極限「憑空生出來」：令 s = sup{aₙ}，用 Lemma 2.6 抓到一項 a_N > s − ε，因單調遞增，後面所有 n ≥ N 都被卡在 s − ε < a_N ≤ aₙ ≤ s < s + ε！',
+      trigger:'考卷給出「遞迴數列 aₙ₊₁ = f(aₙ)」或「正項級數部分和」，沒給你 L 卻叫你證收斂！',
+      recipe:['Step 1（歸納法證有界）：猜上界 M（先解極限方程 L=f(L) 偷看！），歸納證 aₙ ≤ M。','Step 2（歸納法證單調）：算 aₙ₊₁ − aₙ ≥ 0（或歸納傳遞）。','Step 3：喊 MCT 得收斂至 L，最後代回遞迴方程解出 L！'],
+      breaks:'缺單調：(−1)ⁿ 有界卻發散；缺有界：aₙ = n 遞增卻發散！' },
+    { id:'bw', ch:'ch3', x:352, y:316, w:166, h:50, title:'⭐ Bolzano–Weierstrass', sub:'Thm 3.14 · 有界⇒收斂子列',
+      lab:{ tab:'bw', label:'✂️ 去 Lab 3 親手切 Bolzano–Weierstrass 牢籠 →' },
+      crisis:'如果數列既不知道極限 L、又「不單調」（到處亂跳如 sin n），難道就束手無策了嗎？',
+      analogy:'把無窮多隻亂飛的螢火蟲關在有限房間 [−M, M] 裡：不管怎麼亂飛，一定至少有一個角落擠著無窮多隻越聚越密！',
+      eureka:'不斷把房間對半切（鴿籠原理：總有一半裝著無窮多項）＋ 從該半抓一項 a_{n_k} ＋ 用 NIP 鎖死唯一極限點！（去 Lab 3 親手切一遍！）',
+      trigger:'數列「只有有界、不單調」，或者要證明高階大定理（Cauchy 準則、緊緻集、EVT、一致連續反證）！',
+      recipe:['先確認數列有界（|aₙ| ≤ M，或落在閉區間 [a,b] 內）。','直接呼叫 B-W 抽出收斂子列 a_{n_k} → L。','（若在閉集內，L 還保證留在集合裡！這就是緊緻性的殺傷力！）'],
+      breaks:'若無界（如 xₙ = n），所有點都逃往無窮遠，B-W 完全無效！' },
+    { id:'cauchy', ch:'ch3', x:352, y:406, w:166, h:48, title:'Cauchy 準則', sub:'Thm 3.19 · 互靠⇔收斂',
+      crisis:'數列既不單調、也不知道 L（例如交錯級數或壓縮數列 |aₙ₊₁−aₙ| ≤ rⁿ），MCT 用不了、ε-N 也用不了，怎麼判收斂？',
+      analogy:'看不見終點站牌沒關係，只要觀察這群人「彼此之間越來越靠攏成一團」，在沒縫隙的 ℝ 裡他們一定聚向某個真實點！',
+      eureka:'三步神接力：① Cauchy 必有界（Thm 3.17）→ ② 呼叫 B-W 抓一條收斂子列 a_{n_k} → L → ③ 用三角不等式把所有尾巴 aₙ 拉向 a_{n_k} 再拉向 L！',
+      trigger:'題目出現「相鄰項差縮水 |aₙ₊₁−aₙ| ≤ rⁿ（contractive）」、級數尾段估計、或證明函數在開口處能連續延拓！',
+      recipe:['固定 m > n，用伸縮和把 |aₘ − aₙ| 拆成相鄰項差相加，套等比級數壓到 < ε。','宣告 (aₙ) 是 Cauchy 數列。','由 Cauchy Criterion（完備性！）立得收斂！'],
+      breaks:'在有針孔的 ℚ 上不成立！逼近 √2 的有理數列彼此越靠越近（是 Cauchy），卻在 ℚ 裡沒有極限！' },
+    { id:'series', ch:'ch3', x:352, y:488, w:166, h:46, title:'無窮級數審斂', sub:'Def 3.20 · 部分和 sₘ 收斂',
+      crisis:'無限多個數字加起來是什麼意思？什麼時候加起來有限、什麼時候會爆炸？',
+      analogy:'把無窮加法翻譯回「部分和數列 sₘ = a₁+⋯+aₘ 的極限」，直接繼承整個 Ch3 武器庫！',
+      eureka:'正項級數的 sₘ 天然單調遞增 ⇒ 只要有上界（比較審斂 / p-級數 / 等比）就靠 MCT 收斂；非正項則靠 Cauchy 尾段 |aₙ₊₁+⋯+aₘ| < ε！',
+      trigger:'判斷 Σ aₙ 收斂或發散：先驗 aₙ→0（發散檢驗），再選比較／等比／p-級數／比值／交錯審斂！',
+      recipe:['第 1 秒先看 lim aₙ ≠ 0？是就直接發散（nth-term test）！','若 aₙ→0：不要誤以為收斂（調和級數 1/n 發散！），改用比較放縮或比值法。','寫明對照的標準基準（等比 |r|<1 或 p-級數 p>1）。'],
+      breaks:'最經典地雷：aₙ → 0 只是必要條件，絕非充分條件（Σ 1/n 發散）！' },
+    { id:'compact', ch:'ch3', x:352, y:564, w:166, h:50, title:'⭐ 拓撲與緊緻集', sub:'Thm 3.44–45 · 閉且有界',
+      lab:{ tab:'bw', label:'✂️ 去 Lab 3 體驗緊緻牢籠如何抓出收斂子列 →' },
+      crisis:'為什麼 IVT、EVT、一致連續都死死要求定義域是「閉區間 [a, b]」，開區間 (0, 1) 就不行？背後本質是什麼？',
+      analogy:'緊緻集（閉且有界）＝「既逃不出去（有界），也穿不過牆壁邊界（閉，含所有極限點）」的絕對安全牢籠！',
+      eureka:'序列緊緻性（Heine–Borel 實數版）：K 緊緻 ⇔ K 內任何數列都有收斂子列，<b>且極限保證留在 K 裡面</b>！（有界給 B-W 子列，閉集鎖住極限不漏出去！）',
+      trigger:'題目出現「K is compact」或「continuous on [a,b]」要證有界、有最大最小值、或必一致連續！',
+      recipe:['在緊緻集 K 內任抓一條數列 (xₙ)（例如值域逼近 sup 或反證數列）。','直接呼叫緊緻性：抽出收斂子列 x_{n_k} → x₀，且關鍵是 <b>x₀ ∈ K</b>！','把 x₀ 塞進連續函數 f，立刻拿到 f(x_{n_k}) → f(x₀)！'],
+      breaks:'(0, 1] 不閉 ⇒ 1/n 極限 0 漏到集合外；[0, ∞) 無界 ⇒ xₙ=n 逃往無窮！兩個洞都讓極值消失！' },
+
+    // Col 3: Ch4 Functional Limits & Continuity (x=548)
+    { id:'epsd', ch:'ch4', x:548, y:62, w:162, h:48, title:'函數極限 ε-δ', sub:'Def 4.4 · 0<|x−c|<δ',
+      lab:{ tab:'eps', caseId:'fn2', label:'⚔️ 去 Lab 1 玩 x² 兩把鎖 ε-δ 攻防 →' },
+      crisis:'輸入從離散 n=1,2,3 變成連續實數 x，如何嚴格定義「x 靠近 c 時 f(x) 逼近 L」，同時忽略 c 點本身有沒有破洞？',
+      analogy:'一樣的攻防遊戲，只是防線從「起跑線 N」換成「去心禁區 0 < |x−c| < δ」（特別挖掉 x=c，不管 c 點值是多少）！',
+      eureka:'線性函數直接解 δ = ε/|m|；非線性（如 x²）因為多出 |x+c|，先「鎖定第一把鎖 δ ≤ 1」把 |x+c| 框成常數 M，再取 δ = min(1, ε/M)！',
+      trigger:'題目明寫「Use ε-δ definition to prove lim_{x→c} f(x) = L」。',
+      recipe:['草稿把 |f(x)−L| 因式分解出 |x−c|·(剩餘項)。','若剩餘項含 x，先強制令 δ ≤ 1，從 |x−c|<1 算出剩餘項的上界 M。','正式宣告 δ = min(1, ε/M)，順推一行證完！'],
+      breaks:'忘了寫「0 < |x−c|」會把極限和連續搞混；非線性忘了先鎖 δ ≤ 1 會把 δ 寫成含 x 的非法公式！' },
+    { id:'seqcrit', ch:'ch4', x:548, y:162, w:162, h:52, title:'⭐ 數列準則 & 發散判別', sub:'Thm 4.7 & Cor 4.8 · 探針',
+      lab:{ tab:'eps', caseId:'broken', label:'😈 去 Lab 1 看 sin(1/x) 打破所有 δ 防線 →' },
+      crisis:'每次證函數極限都要硬算 ε-δ，或者想證明「極限不存在（如 sin(1/x)）」，用 ε-δ 反證超難寫！',
+      analogy:'把 Ch3 的數列當成「離散探針」往 c 點戳過去：如果從任何路徑戳進去都得到同一個結果 L，極限就是 L；只要抓到兩條探針結果打架，極限立刻判死刑！',
+      eureka:'Sequential Criterion 是 Ch3 與 Ch4 之間的黃金橋樑：它把函數極限定理（四則、複合）全部一鍵繼承 Ch3，並衍生出「抓極限不存在」的最快武器 Divergence Criterion！',
+      trigger:'① 證函數極限<b>不存在</b>（sin(1/x)、Dirichlet、左右跳躍）；② 證不連續；③ 配合 B-W 證高階定理！',
+      recipe:['【證極限不存在】挑兩條都趨近 c（且 ≠ c）的數列 xₙ, yₙ。','分別算出 lim f(xₙ) = L₁ 與 lim f(yₙ) = L₂。','指出 L₁ ≠ L₂（或某條本身發散），喊 Divergence Criterion 秒殺！'],
+      breaks:'注意：只驗「一條」數列收斂不能推出函數極限存在！必須「所有」數列（或回 ε-δ）。' },
+    { id:'cont', ch:'ch4', x:548, y:268, w:162, h:48, title:'連續性（四等價刻畫）', sub:'Def 4.14 & Thm 4.15',
+      crisis:'什麼叫「一筆畫不斷開」？函數在 c 點有極限，但如果 c 點自己掉出來變空心洞，它還是斷掉的！',
+      analogy:'連續＝「極限不講武德的漏洞被補上了」：不但周圍都瞄準同一高度，c 點自己也乖乖站在準星上（lim f(x) = f(c)）！',
+      eureka:'Thm 4.15 給出四種等價視角：ε-δ（移掉 0<）、鄰域、數列（xₙ→c ⇒ f(xₙ)→f(c)）、與極限值等於函數值——考場上視題目自由切換！',
+      trigger:'分段函數接點連續性、連續與數列互換 lim f(xₙ) = f(lim xₙ)（解遞迴極限的合法依據！）。',
+      recipe:['檢查三件事：① f(c) 有定義；② 左右極限存在且相等；③ 極限值 = f(c)。','證明不連續時，直接用數列準則找 xₙ → c 但 f(xₙ) ↛ f(c)！'],
+      breaks:'不連續 ⇒ 必然不可微（Ch5 Prop 5.3 逆否），且會破壞 IVT 與 EVT！' },
+    { id:'ivt', ch:'ch4', x:548, y:368, w:162, h:48, title:'⭐ 介值定理 IVT', sub:'Thm 4.19 · 不跳躍必過中間',
+      lab:{ tab:'aoc', mode:'bisect', label:'🔬 去 Lab 2 親手跑 IVT 二分法夾根 →' },
+      crisis:'面對五次方程 x⁵+3x+1=0 根本沒有求根公式，怎麼嚴格保證它「一定有實根」？',
+      analogy:'爬山從海拔 −3m 走到 +1m，只要你沒有瞬間移動（連續）且山路沒針孔（AoC），途中必定經過海拔 0m！',
+      eureka:'兩大構造法全都來自 Ch2：① 二分法切區間，每次保留異號那半，靠 NIP 夾出根 c；② 令 S={x : f(x)<0}，靠 AoC 取 c = sup S！',
+      trigger:'題目出現「證明方程<b>至少有一根</b>」、「證明存在 c 使 f(c)=k」、「存在不動點 f(c)=c」！',
+      recipe:['移項造輔助函數 g(x) = LHS − RHS，說明 g 在閉區間 [a, b] 連續。','找兩個具體端點使 g(a) < 0 < g(b)（異號！）。','喊 IVT 得 ∃c ∈ (a, b) 使 g(c) = 0！'],
+      breaks:'缺連續（階梯跳躍）或定義域在 ℚ（f(x)=x²−2 穿過 √2 針孔）皆失效！' },
+    { id:'evt', ch:'ch4', x:548, y:464, w:162, h:48, title:'⭐ 極值定理 EVT', sub:'Thm 4.21 & 6.3 · 必達極值',
+      crisis:'最佳化問題與證明 Rolle 定理時，你怎麼保證「最高點與最低點真的存在，不會無限往上飆或差一點碰不到」？',
+      analogy:'連續函數把緊緻牢籠 [a, b] 捏成另一個緊緻牢籠 f([a, b])——既爆不出去（有界）又有實體天花板與地板（max/min）！',
+      eureka:'反證有界性靠 B-W；證達到 sup M 時用 Lemma 2.6 抓 f(xₙ)→M，再對 xₙ ∈ [a,b] 用緊緻性抽子列 x_{n_k}→c ∈ [a,b]，由連續得 f(c)=M！',
+      trigger:'閉區間上求絕對最值（Ch6.1 閉區間法合法靠山）、證明 Rolle 定理的第一步！',
+      recipe:['確認兩個鐵律條件：① 閉且有界區間 [a, b]（緊緻）；② f 處處連續。','直接呼叫 EVT 保證 ∃x_max, x_min ∈ [a, b] 達到絕對極值。','搭配 Fermat 定理，極值只可能在端點或臨界點！'],
+      breaks:'開區間 (0, 1) 上的 f(x)=x 取不到 max/min；不連續函數可挖掉最高點！' },
+    { id:'unif', ch:'ch4', x:548, y:558, w:162, h:50, title:'⭐ 一致連續', sub:'Def 4.20 & Thm 4.22',
+      lab:{ tab:'uc', label:'🪟 去 Lab 4 親眼看 1/x 一致連續崩潰 →' },
+      crisis:'普通連續的 δ 會隨地點越縮越小（像 1/x 在 0 附近），導致無法把函數安全延拓到端點、也無法做黎曼積分！',
+      analogy:'一把「均碼萬用尺 δ」滑遍整個定義域都守住誤差 ε！只要定義域是緊緻閉區間 [a, b]，連續自動升級為一致連續（Thm 4.22）！',
+      eureka:'Thm 4.22 反證神作：假設非一致連續 ⇒ 抓雙胞胎 |xₙ−yₙ|→0 但 |f(xₙ)−f(yₙ)|≥ε₀ ⇒ 緊緻抽子列 x_{n_k}→c ∈ K ⇒ y_{n_k} 也被拉到同一個 c ⇒ 連續推出 f(x_{n_k})−f(y_{n_k})→0 矛盾！',
+      trigger:'① 證非一致連續（找雙胞胎數列）；② 證一致連續（Lipschitz 界或緊緻 Thm 4.22）；③ 證連續延拓（Assign 3 Q9：一致連續把 Cauchy 數列送成 Cauchy 數列！）。',
+      recipe:['【證不是】構造 |xₙ−yₙ|→0 但 |f(xₙ)−f(yₙ)| ≥ ε₀（如 1/n 與 1/(n+1)）。','【證是】若在 [a,b] 直接喊 Thm 4.22；若無界找 |f(x)−f(y)| ≤ M|x−y| 取 δ=ε/M！'],
+      breaks:'不緊緻時失敗：1/x 在 (0,1] 與 x² 在 ℝ 皆連續但非一致連續！' },
+
+    // Col 4: Ch5–6 Derivatives & Payoff (x=742)
+    { id:'deriv', ch:'ch5', x:742, y:88, w:200, h:50, title:'導數定義 & 可微必連續', sub:'Def 5.1 & Prop 5.3 · 差商極限',
+      crisis:'怎麼算出「瞬間速度」與「精確切線斜率」？割線縮到一點會變成 0/0！',
+      analogy:'把 Ch4 的函數極限套在「割線斜率 [f(a+h)−f(a)]/h」上——極限存在代表放大無窮倍後曲線是一條光滑直線！',
+      eureka:'Prop 5.3 一行證完：f(x)−f(a) = [(f(x)−f(a))/(x−a)]·(x−a) → f′(a)·0 = 0！而所有微積分求導法則（乘積、連鎖、隱微分）全從這裡推出！',
+      trigger:'第一原理求導、分段函數／|x|^k cos(1/x) 可微門檻（Assign 4 P1b）、識別差商型極限！',
+      recipe:['遇尖點／分段／振盪：立刻退回第一原理 lim [f(a+h)−f(a)]/h。','記住門檻：|x|^k cos(1/x) 在 0 連續(k>0)、可微(k>1)、C¹(k>2)。'],
+      breaks:'連續 ⇏ 可微（三大反例：尖點 |x|、垂直切線 x^(1/3)、不連續 sgn(x)）！' },
+    { id:'fermat', ch:'ch6', x:742, y:214, w:200, h:48, title:'Fermat 定理（山頂平切）', sub:'Thm 6.4 · 內部極值⇒f′(c)=0',
+      crisis:'EVT 告訴我們山頂「存在」，但怎麼用代數方程把它「找出來」？',
+      analogy:'站在山頂最高處：往左看下坡（左差商 ≥ 0）、往右看下坡（右差商 ≤ 0），夾擠之下切線斜率只能剛好 = 0！',
+      eureka:'利用 Ch4 保序極限定理（左右差商異號）一秒鎖死 f′(c) = 0！這是所有最佳化與 Rolle 定理的發動機！',
+      trigger:'找臨界數（f′=0 或 DNE）、證明 Rolle 定理的第二步！',
+      recipe:['求所有內點滿足 f′(c)=0 或 f′(c) DNE。','與端點一起比大小（閉區間法）或用一二階導數檢驗！'],
+      breaks:'逆命題假（x³ 在 0 處 f′=0 但無極值）；端點極值不必 f′=0；尖點 |x| 處 f′ 不存在！' },
+    { id:'rolle', ch:'ch6', x:742, y:328, w:200, h:50, title:'⭐ Rolle 與中值定理 MVT', sub:'Thm 6.19–20 · 全區間橋樑',
+      crisis:'導數 f′(c) 只是「單點局部資訊」，怎麼用它反推「整段區間的函數值變化、單調性、唯一根、不等式」？',
+      analogy:'開車 2 小時開了 120 公里（平均時速 60），途中儀表板必定至少有一瞬間精確指著 60！',
+      eureka:'Rolle = EVT（找山頂/谷底）+ Fermat（山頂水平切線）；MVT = 把斜割線減掉變成水平，直接套 Rolle！它是把「局部斜率」連結到「全域變化」的超級樞紐！',
+      trigger:'① 恰有一根（IVT＋Rolle 反證）；② |f(a)−f(b)| ≤ M|a−b| 不等式；③ 給 f′ 範圍估 f(b)；④ 構造輔助函數證含 f′(ξ), f(ξ) 等式！',
+      recipe:['必先寫「f 在 [a,b] 連續、在 (a,b) 可微」。','唯一根：反證兩根 r₁<r₂，Rolle 給 f′(ξ)=0 矛盾！','不等式：把 f(b)−f(a) 換成 f′(c)(b−a)，再塞入導數上下界！'],
+      breaks:'中間哪怕只有 1 個尖點不可微（如 |x| 在 [−1,1]），MVT 立刻失效！' },
+    { id:'lhop', ch:'ch6', x:742, y:454, w:200, h:52, title:'Cauchy MVT & L’Hôpital', sub:'Thm 6.21 · 破解七種不定式',
+      crisis:'面對 0/0 或 ∞/∞ 等不定式（甚至反求參數 a, b 使極限有限），代數約分完全失效！',
+      analogy:'在 0/0 處無限放大兩條曲線，它們都長得像過原點的直線，高度比直接等於切線斜率比 f′/g′！',
+      eureka:'把 MVT 裡線性項 (x−a) 升級成 [g(x)−g(a)] 得到 Cauchy MVT，立刻證明 lim f/g = lim f′/g′！Assign 4 P6a 反求參數更是把「分母→0 且極限有限 ⇒ 分子被迫→0」層層剝洋蔥！',
+      trigger:'0/0、∞/∞、0·∞、∞−∞、1^∞/0^0/∞^0 不定式，以及「求常數 a, b 使極限有限」！',
+      recipe:['每次用前先代值確認真的是 0/0 或 ∞/∞！','其他五型先轉成 0/0 或 ∞/∞（冪指型取 ln y，最後記得 e^L）。','反求參數：每次分母→0 就逼分子→0，一層鎖死一個未知數！'],
+      breaks:'對非不定式亂微（如 lim_{x→0} cos x/(1+x)）會算出完全錯誤的答案！' },
+    { id:'darboux', ch:'ch6', x:742, y:560, w:200, h:48, title:'Darboux 定理（導數不跳躍）', sub:'Thm 6.6 · f′ 具介值性',
+      crisis:'導函數 f′ 不一定連續（如 x²sin(1/x) 的導數），那 f′ 可以有階梯跳躍嗎？',
+      analogy:'就算 f′ 不連續，它只能劇烈震盪，絕對不能像階梯函數 sgn(x) 那樣憑空「跳過」中間值！',
+      eureka:'造輔助函數 g(x) = f(x) − αx，由 EVT 在 [a,b] 取到極值，檢查端點導數異號證明極值必在內部，再由 Fermat 得 g′(c)=0 ⇒ f′(c)=α！',
+      trigger:'題目問「是否存在可微函數 f 使 f′(x) = sgn(x)（或某分段跳躍函數）」或已知兩點導數證中間值！',
+      recipe:['找出 f′(a) < α < f′(b) 但目標函數永遠取不到 α。','直接引用 Darboux 定理導出矛盾，一行秒殺！'],
+      breaks:'這證明了：任何有跳躍不連續的函數，絕不可能是任何人的導數！' }
+  ];
+
+  const EDGES = [
+    // From Ch1/2 foundations
+    { from:'tri', to:'zero', lbl:'反證' },
+    { from:'tri', to:'alt', lbl:'拆誤差' },
+    { from:'tri', to:'cauchy', lbl:'拉尾巴' },
+    { from:'zero', to:'alt', lbl:'唯一性' },
+    // From AoC (the grand root!)
+    { from:'aoc', to:'lem26', lbl:'操作化' },
+    { from:'aoc', to:'nip', lbl:'sup{aₙ}' },
+    { from:'aoc', to:'arch', lbl:'反證supℕ' },
+    { from:'lem26', to:'arch', lbl:'α−1' },
+    { from:'arch', to:'dense', lbl:'1/n<b−a' },
+    { from:'arch', to:'epsn', lbl:'挑 N' },
+    { from:'lem26', to:'mct', lbl:'s−ε' },
+    { from:'aoc', to:'mct', lbl:'sup存在' },
+    // Ch2 -> Ch3
+    { from:'nip', to:'bw', lbl:'切牢籠' },
+    { from:'epsn', to:'alt', lbl:'ε/2法則' },
+    { from:'alt', to:'mct', lbl:'解極限' },
+    { from:'mct', to:'series', lbl:'正項級數' },
+    { from:'bw', to:'cauchy', lbl:'抽子列' },
+    { from:'cauchy', to:'series', lbl:'尾段<ε' },
+    { from:'bw', to:'compact', lbl:'閉+有界' },
+    // Ch3 -> Ch4
+    { from:'epsn', to:'seqcrit', lbl:'離散探針' },
+    { from:'epsd', to:'seqcrit', lbl:'等價橋樑' },
+    { from:'seqcrit', to:'cont', lbl:'四刻畫' },
+    { from:'nip', to:'ivt', lbl:'二分法' },
+    { from:'cont', to:'ivt', lbl:'不跳躍' },
+    { from:'compact', to:'evt', lbl:'序列緊緻' },
+    { from:'cont', to:'evt', lbl:'保緊緻' },
+    { from:'compact', to:'unif', lbl:'反證抽子列' },
+    { from:'cont', to:'unif', lbl:'升級均碼' },
+    // Ch4 -> Ch5 & Ch6
+    { from:'epsd', to:'deriv', lbl:'差商極限' },
+    { from:'cont', to:'deriv', lbl:'可微⇒連續' },
+    { from:'deriv', to:'fermat', lbl:'左右差商' },
+    { from:'evt', to:'fermat', lbl:'保證山頂' },
+    { from:'evt', to:'rolle', lbl:'取極值' },
+    { from:'fermat', to:'rolle', lbl:'f′(c)=0' },
+    { from:'ivt', to:'rolle', lbl:'存在+唯一' },
+    { from:'rolle', to:'lhop', lbl:'Cauchy MVT' },
+    { from:'evt', to:'darboux', lbl:'內部極值' },
+    { from:'fermat', to:'darboux', lbl:'g′(c)=0' }
+  ];
+
+  const STORIES = [
+    { id:'s1', name:'① 從一條沒針孔的數線到 L’Hôpital', steps:[
+      { node:'aoc', text:'一切始於 Ch2 完備性公理 AoC：補平 ℚ 的針孔，讓「非空有上界必有 sup」。' },
+      { node:'nip', text:'用 AoC 對左端點取 sup，得到閉區間套 NIP：無限對半切的閉區間交集絕不為空！' },
+      { node:'bw', text:'把有界數列關進牢籠不斷對半切（鴿籠原理＋NIP），得到 Bolzano–Weierstrass：有界必有收斂子列！' },
+      { node:'compact', text:'把「有界（給子列）」加上「閉集（鎖住極限不漏出）」＝ 緊緻集 Compact！' },
+      { node:'evt', text:'連續函數把緊緻集 [a,b] 鎖成有天花板與地板的值域 ⇒ 極值定理 EVT（保證山頂谷底存在）！' },
+      { node:'fermat', text:'山頂處左右下坡夾擠 ⇒ Fermat 定理（山頂必有水平切線 f′(c)=0）！' },
+      { node:'rolle', text:'EVT（找山頂）＋ Fermat（山頂水平）＝ Rolle 定理；把斜割線減平 ＝ MVT 中值定理！' },
+      { node:'lhop', text:'把 MVT 升級成雙函數的 Cauchy MVT ⇒ 一舉推導出破解七種不定式的 L’Hôpital 法則！' }
+    ]},
+    { id:'s2', name:'② Ch3 數列為何是 Ch4 的萬用探針？', steps:[
+      { node:'epsn', text:'Ch3 先建立離散數列極限 ε-N，並備齊強大工具（四則、夾擠、MCT、B-W、Cauchy）。' },
+      { node:'seqcrit', text:'Ch4 用 Sequential Criterion 搭橋：只要把離散探針 xₙ→c 戳進函數，就能直接借用全部 Ch3 工具！' },
+      { node:'cont', text:'特別是 Divergence Criterion：挑兩條戳向 c 的數列輸出打架，10 秒秒殺「極限不存在」或「不連續」！' },
+      { node:'evt', text:'證 EVT 時，用數列逼近 sup 再呼叫 B-W 抽子列收斂到 c∈[a,b]，靠連續把極限送進 f(c)=sup！' },
+      { node:'unif', text:'證 Thm 4.22（緊緻必一致連續）一樣靠「雙胞胎反證數列＋B-W 抽子列收斂到同一點」打出致命矛盾！' }
+    ]},
+    { id:'s3', name:'③ 不知道極限 L 時，數學家怎麼辦？', steps:[
+      { node:'epsn', text:'原始 ε-N 定義有個致命痛點：你必須先知道極限 L 是誰才能寫出 |aₙ − L| < ε！' },
+      { node:'mct', text:'解方一（Ch3.3 MCT）：如果數列單調又有天花板，AoC 直接幫你把 L = sup 生出來，完全免先猜 L！' },
+      { node:'bw', text:'如果不單調怎麼辦？先把有界數列丟進 B-W 撈出一條收斂子列當錨點 L！' },
+      { node:'cauchy', text:'解方二（Ch3.5 Cauchy 準則）：只要數列「自己越靠越近」，靠 B-W 撈出的錨點＋三角不等式就能保證整條數列收斂！' },
+      { node:'series', text:'於是 Ch3.6 所有無窮級數審斂法（比較、等比、p-級數、尾段收斂）全都不用算總和就能判收斂！' }
+    ]},
+    { id:'s4', name:'④ 沒有 AoC，IVT 與 EVT 為何雙雙崩潰？', steps:[
+      { node:'aoc', text:'在有理數 ℚ 裡處處是針孔（如 √2∉ℚ），AoC 是 ℝ 與 ℚ 的唯一分水嶺。' },
+      { node:'lem26', text:'AoC 搭配 Lemma 2.6，保證任何有界上界都能精準貼合到點，不留縫隙。' },
+      { node:'nip', text:'於是二分法不斷對半切 [aₙ, bₙ] 時，NIP 保證交集裡真的抓得到那顆點（而不是落空在 √2 針孔裡）！' },
+      { node:'ivt', text:'IVT 靠二分法（NIP）抓到 f(c)=0；若沒有 AoC，x²−2 在 [0,2]∩ℚ 從負變正卻沒有零點！' },
+      { node:'evt', text:'同理 EVT 靠緊緻性（源自 AoC→NIP→B-W）；沒補洞的話 1/(x²−2) 在 [0,2]∩ℚ 處處連續卻爆炸無最大值！' }
+    ]},
+    { id:'s5', name:'⑤ 期末壓軸：IVT + Rolle 黃金雙打', steps:[
+      { node:'ivt', text:'看到「證明方程恰有 1 個實根」：第一步先用 Ch4 IVT 找一正一負端點，鎖定「至少存在 1 根」！' },
+      { node:'deriv', text:'第二步算導數 f′(x)，發現它處處 > 0（或處處 ≠ 0）。' },
+      { node:'rolle', text:'反證假設存在兩根 r₁ < r₂，呼叫 Ch6 Rolle 定理必有 f′(ξ) = 0 矛盾！存在＋唯一＝滿分！' }
+    ]}
+  ];
+
+  /* ==================== TAB 1: RENDER MIND MAP & INTERACTION ==================== */
+  const NODE_MAP = Object.fromEntries(NODES.map(n => [n.id, n]));
+  let selectedNodeId = 'aoc';
+  let mapFilter = 'all';
+  let activeStory = null;
+  let storyIdx = 0;
+
+  function getAncestors(id){
+    const vis = new Set(), stack = [id];
+    while(stack.length){
+      const cur = stack.pop();
+      EDGES.forEach(e => { if(e.to === cur && !vis.has(e.from)){ vis.add(e.from); stack.push(e.from); } });
+    }
+    return vis;
+  }
+  function getDescendants(id){
+    const vis = new Set(), stack = [id];
+    while(stack.length){
+      const cur = stack.pop();
+      EDGES.forEach(e => { if(e.from === cur && !vis.has(e.to)){ vis.add(e.to); stack.push(e.to); } });
+    }
+    return vis;
+  }
+
+  function chColor(ch, P){
+    return { ch1:P.c1, ch2:P.warning, ch3:P.c2, ch4:P.primary, ch5:P.success, ch6:P.c5 }[ch] || P.primary;
+  }
+  function chLabel(ch){
+    return { ch1:'Ch1 基礎', ch2:'Ch2 完備性', ch3:'Ch3 數列拓撲', ch4:'Ch4 極限連續', ch5:'Ch5 導數', ch6:'Ch6 微分應用' }[ch];
+  }
+
+  function buildMindMap(){
+    const svg = $('mindSvg');
+    const P = getPalette(svg);
+    const NS = 'http://www.w3.org/2000/svg';
+    svg.innerHTML = '';
+
+    // Defs: arrowheads
+    const defs = document.createElementNS(NS,'defs');
+    [['arr', P.muted], ['arr-up', P.warning], ['arr-dn', P.success], ['arr-st', P.primary]].forEach(([id, col])=>{
+      const mk = document.createElementNS(NS,'marker');
+      mk.setAttribute('id', id); mk.setAttribute('viewBox','0 0 10 10');
+      mk.setAttribute('refX','9'); mk.setAttribute('refY','5');
+      mk.setAttribute('markerWidth','6'); mk.setAttribute('markerHeight','6');
+      mk.setAttribute('orient','auto-start-reverse');
+      const p = document.createElementNS(NS,'path');
+      p.setAttribute('d','M 0 1.5 L 10 5 L 0 8.5 z'); p.setAttribute('fill', col);
+      mk.appendChild(p); defs.appendChild(mk);
+    });
+    svg.appendChild(defs);
+
+    // Column backdrop bands
+    const cols = [
+      { x:6, w:152, lbl:'Ch1–2 地基', col:P.c1, core:false },
+      { x:166, w:168, lbl:'Ch2 完備性公理', col:P.warning, core:true },
+      { x:344, w:182, lbl:'Ch3 數列・拓撲', col:P.c2, core:true },
+      { x:540, w:178, lbl:'Ch4 函數極限連續', col:P.primary, core:true },
+      { x:734, w:218, lbl:'Ch5–6 微分大結局', col:P.success, core:false }
+    ];
+    cols.forEach(c => {
+      const r = document.createElementNS(NS,'rect');
+      r.setAttribute('x', c.x); r.setAttribute('y', 8); r.setAttribute('width', c.w); r.setAttribute('height', 638);
+      r.setAttribute('rx', 10);
+      r.setAttribute('fill', c.col); r.setAttribute('fill-opacity', c.core ? '0.07' : '0.035');
+      r.setAttribute('stroke', c.col); r.setAttribute('stroke-opacity', c.core ? '0.32' : '0.16');
+      r.setAttribute('stroke-dasharray', c.core ? '' : '4 3');
+      svg.appendChild(r);
+      const t = document.createElementNS(NS,'text');
+      t.setAttribute('x', c.x + c.w/2); t.setAttribute('y', 29);
+      t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','12'); t.setAttribute('font-weight','700');
+      t.setAttribute('fill', c.col);
+      t.textContent = c.lbl;
+      svg.appendChild(t);
+    });
+
+    // Compute highlights
+    let activeSet = null, anc = new Set(), desc = new Set(), storyNodes = new Set(), storyPairs = new Set();
+    if(activeStory){
+      activeStory.steps.forEach((st, idx) => {
+        if(idx <= storyIdx) storyNodes.add(st.node);
+        if(idx > 0 && idx <= storyIdx) storyPairs.add(activeStory.steps[idx-1].node + '->' + st.node);
+      });
+    } else if(selectedNodeId){
+      anc = getAncestors(selectedNodeId);
+      desc = getDescendants(selectedNodeId);
+      activeSet = new Set([selectedNodeId, ...anc, ...desc]);
+    }
+    const coreChs = new Set(['ch2','ch3','ch4']);
+
+    // Draw edges
+    EDGES.forEach(e => {
+      const a = NODE_MAP[e.from], b = NODE_MAP[e.to];
+      const sameCol = Math.abs(a.x - b.x) < 20;
+      let d;
+      if(sameCol){
+        const sx = a.x + a.w/2, sy = a.y < b.y ? a.y + a.h : a.y;
+        const ex = b.x + b.w/2, ey = a.y < b.y ? b.y : b.y + b.h;
+        const bend = (a.x > 400 ? -24 : 24);
+        d = `M ${sx} ${sy} Q ${sx + bend} ${(sy+ey)/2} ${ex} ${ey}`;
+      } else {
+        const sx = a.x + a.w, sy = a.y + a.h/2;
+        const ex = b.x, ey = b.y + b.h/2;
+        const mx = (sx + ex)/2;
+        d = `M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}`;
+      }
+      const p = document.createElementNS(NS,'path');
+      p.setAttribute('d', d); p.setAttribute('fill','none');
+      let cls = 'edge-p';
+      let marker = 'url(#arr)';
+      let stroke = P.muted;
+      let sw = '1.3';
+      let op = '0.42';
+
+      const inFilter = mapFilter==='all' || (coreChs.has(a.ch) && coreChs.has(b.ch));
+      if(!inFilter){ cls += ' dim'; }
+      else if(activeStory){
+        const key = e.from + '->' + e.to;
+        if(storyPairs.has(key) || (storyNodes.has(e.from) && storyNodes.has(e.to))){
+          cls += ' hl-st'; marker = 'url(#arr-st)';
+        } else { cls += ' dim'; }
+      } else if(activeSet){
+        const isUp = (e.to === selectedNodeId || (anc.has(e.to) && anc.has(e.from))) && (anc.has(e.from));
+        const isDn = (e.from === selectedNodeId || (desc.has(e.from) && desc.has(e.to))) && (desc.has(e.to));
+        if(isUp){ cls += ' hl-up'; marker = 'url(#arr-up)'; }
+        else if(isDn){ cls += ' hl-dn'; marker = 'url(#arr-dn)'; }
+        else { cls += ' dim'; }
+      }
+      p.setAttribute('class', cls);
+      p.setAttribute('stroke', stroke); p.setAttribute('stroke-width', sw); p.setAttribute('opacity', op);
+      p.setAttribute('marker-end', marker);
+      svg.appendChild(p);
+    });
+
+    // Draw nodes
+    NODES.forEach(n => {
+      const g = document.createElementNS(NS,'g');
+      const col = chColor(n.ch, P);
+      const isSel = (n.id === selectedNodeId);
+      const inFilter = mapFilter==='all' || coreChs.has(n.ch);
+      let dim = !inFilter;
+      if(!dim && activeStory){ dim = !storyNodes.has(n.id); }
+      else if(!dim && activeSet){ dim = !activeSet.has(n.id); }
+
+      g.setAttribute('class', 'node-g' + (dim ? ' dim' : ''));
+      g.setAttribute('tabindex','0');
+      g.setAttribute('role','button');
+
+      const rect = document.createElementNS(NS,'rect');
+      rect.setAttribute('class','nbox');
+      rect.setAttribute('x', n.x); rect.setAttribute('y', n.y);
+      rect.setAttribute('width', n.w); rect.setAttribute('height', n.h);
+      rect.setAttribute('rx', 9);
+      rect.setAttribute('fill', isSel ? col : P.card);
+      rect.setAttribute('stroke', isSel ? P.fg : (anc.has(n.id)&&!activeStory ? P.warning : desc.has(n.id)&&!activeStory ? P.success : col));
+      rect.setAttribute('stroke-width', isSel ? '2.8' : (anc.has(n.id)||desc.has(n.id)||storyNodes.has(n.id)) ? '2.2' : '1.4');
+      g.appendChild(rect);
+
+      // Left color stripe when not selected
+      if(!isSel){
+        const bar = document.createElementNS(NS,'rect');
+        bar.setAttribute('x', n.x); bar.setAttribute('y', n.y);
+        bar.setAttribute('width', 5); bar.setAttribute('height', n.h);
+        bar.setAttribute('rx', 2); bar.setAttribute('fill', col);
+        g.appendChild(bar);
+      }
+
+      const t1 = document.createElementNS(NS,'text');
+      t1.setAttribute('x', n.x + n.w/2 + (isSel?0:2)); t1.setAttribute('y', n.y + 21);
+      t1.setAttribute('text-anchor','middle'); t1.setAttribute('font-size','12'); t1.setAttribute('font-weight','700');
+      t1.setAttribute('fill', isSel ? '#ffffff' : P.fg);
+      t1.textContent = n.title;
+      g.appendChild(t1);
+
+      const t2 = document.createElementNS(NS,'text');
+      t2.setAttribute('x', n.x + n.w/2 + (isSel?0:2)); t2.setAttribute('y', n.y + 38);
+      t2.setAttribute('text-anchor','middle'); t2.setAttribute('font-size','11');
+      t2.setAttribute('fill', isSel ? 'rgba(255,255,255,0.92)' : P.muted);
+      t2.textContent = n.sub;
+      g.appendChild(t2);
+
+      const onPick = ()=>{
+        activeStory = null;
+        $('storyBar').classList.add('hidden');
+        R.querySelectorAll('.st-btn').forEach(b=>b.classList.remove('chip-on'));
+        selectNode(n.id);
+      };
+      g.addEventListener('click', onPick);
+      g.addEventListener('keydown', ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); onPick(); } });
+      svg.appendChild(g);
+    });
+  }
+
+  function xrayHTML(n){
+    return `
+      <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--error)] mb-1">🔥 它當初是為了解決什麼「危機」而發明的？</div>
+          <p>${n.crisis}</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--warning)] mb-1">🧠 零想像力畫面比喻（直接記這個畫面！）</div>
+          <p>${n.analogy}</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--primary)] mb-1">💡 數學家怎麼把它「想」出來的？（Eureka Move）</div>
+          <p>${n.eureka}</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="text-xs font-bold text-[var(--success)]">🎯 考場訊號與 3 步使用套路</div>
+          <div class="text-xs text-[var(--muted-foreground)]"><b>看到就掏它：</b>${n.trigger}</div>
+          <ol class="list-decimal pl-4 space-y-1 text-xs">${n.recipe.map(r=>`<li>${r}</li>`).join('')}</ol>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs font-bold text-[var(--muted-foreground)] mb-1">💥 抽掉條件會發生什麼慘劇？（必考反例）</div>
+          <p class="text-xs">${n.breaks}</p>
+        </div>
+      </div>`;
+  }
+
+  function renderNodeDetail(id){
+    const n = NODE_MAP[id] || NODE_MAP.aoc;
+    const up = EDGES.filter(e=>e.to===n.id).map(e=>({ n:NODE_MAP[e.from], lbl:e.lbl }));
+    const dn = EDGES.filter(e=>e.from===n.id).map(e=>({ n:NODE_MAP[e.to], lbl:e.lbl }));
+    const lec = NODE_LECTURE[n.id];
+    const box = $('nodeDetail');
+    box.innerHTML = `
+      <div class="flex items-start justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <div class="min-w-0">
+          <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full badge-${n.ch} mb-1">${chLabel(n.ch)}</span>
+          <h2 class="text-base sm:text-lg font-extrabold leading-snug">${n.title}</h2>
+          <div class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">${n.sub}</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        ${n.lab ? `<button type="button" id="btnNodeLab" class="flex-1 px-3 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer text-center shadow-sm">${n.lab.label}</button>` : ''}
+        ${lec ? `<button type="button" data-jump-ch="${lec.ch}" data-jump-id="${lec.id}" class="px-3 py-2 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer whitespace-nowrap">📖 回講義 §${lec.label}</button>` : ''}
+      </div>
+
+      ${xrayHTML(n)}
+
+      <div class="pt-2 border-t border-[var(--border)] space-y-2 text-xs">
+        <div>
+          <div class="font-bold text-[var(--warning)] mb-1">⬆️ 它的直接祖先（靠誰生出來）：</div>
+          <div class="flex flex-wrap gap-1.5">${up.length ? up.map(x=>`<button type="button" data-jumpnode="${x.n.id}" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--warning)] cursor-pointer text-xs">${x.n.title} <span class="text-[var(--muted-foreground)]">(${x.lbl})</span></button>`).join('') : '<span class="text-[var(--muted-foreground)]">公理起點（本課最高祖先！）</span>'}</div>
+        </div>
+        <div>
+          <div class="font-bold text-[var(--success)] mb-1">⬇️ 它直接催生了誰（用來證什麼）：</div>
+          <div class="flex flex-wrap gap-1.5">${dn.length ? dn.map(x=>`<button type="button" data-jumpnode="${x.n.id}" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--success)] cursor-pointer text-xs">${x.n.title} <span class="text-[var(--muted-foreground)]">(${x.lbl})</span></button>`).join('') : '<span class="text-[var(--muted-foreground)]">終端應用定理（考場直接解題！）</span>'}</div>
+        </div>
+      </div>`;
+    box.querySelectorAll('[data-jumpnode]').forEach(b=>b.addEventListener('click',()=>{
+      activeStory = null;
+      $('storyBar').classList.add('hidden');
+      selectNode(b.dataset.jumpnode);
+    }));
+    const labBtn = box.querySelector('#btnNodeLab');
+    if(labBtn && n.lab){
+      labBtn.addEventListener('click', ()=> jumpToLab(n.lab));
+    }
+  }
+
+  function selectNode(id){
+    selectedNodeId = id;
+    buildMindMap();
+    renderNodeDetail(id);
+  }
+
+  // Story buttons
+  const stBox = $('storyBtns');
+  STORIES.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'st-btn px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer';
+    b.textContent = s.name;
+    b.addEventListener('click', ()=>{
+      activeStory = s; storyIdx = 0; mapFilter = 'all';
+      R.querySelectorAll('.map-f').forEach(x=>x.classList.toggle('chip-on', x.dataset.mapfilter==='all'));
+      R.querySelectorAll('.st-btn').forEach(x=>x.classList.toggle('chip-on', x===b));
+      updateStoryUI();
+    });
+    stBox.appendChild(b);
+  });
+  function updateStoryUI(){
+    if(!activeStory) return;
+    const bar = $('storyBar');
+    bar.classList.remove('hidden');
+    const st = activeStory.steps[storyIdx];
+    $('storyTitle').textContent = `${activeStory.name}（第 ${storyIdx+1} / ${activeStory.steps.length} 步）`;
+    $('storyStepTxt').textContent = st.text;
+    $('stProg').textContent = `${storyIdx+1}/${activeStory.steps.length}`;
+    $('stPrev').disabled = storyIdx===0;
+    $('stNext').textContent = storyIdx===activeStory.steps.length-1 ? '完成 ✓' : '下一步 →';
+    selectedNodeId = st.node;
+    buildMindMap();
+    renderNodeDetail(st.node);
+  }
+  $('stPrev').addEventListener('click',()=>{ if(activeStory && storyIdx>0){ storyIdx--; updateStoryUI(); } });
+  $('stNext').addEventListener('click',()=>{
+    if(!activeStory) return;
+    if(storyIdx < activeStory.steps.length-1){ storyIdx++; updateStoryUI(); }
+    else { activeStory=null; $('storyBar').classList.add('hidden'); R.querySelectorAll('.st-btn').forEach(b=>b.classList.remove('chip-on')); buildMindMap(); }
+  });
+  $('stClose').addEventListener('click',()=>{
+    activeStory=null; $('storyBar').classList.add('hidden');
+    R.querySelectorAll('.st-btn').forEach(b=>b.classList.remove('chip-on')); buildMindMap();
+  });
+  R.querySelectorAll('.map-f').forEach(b=>b.addEventListener('click',()=>{
+    mapFilter = b.dataset.mapfilter;
+    R.querySelectorAll('.map-f').forEach(x=>x.classList.toggle('chip-on', x===b));
+    buildMindMap();
+  }));
+  $('btnResetMap').addEventListener('click',()=>{
+    activeStory=null; mapFilter='all'; selectedNodeId='aoc';
+    $('storyBar').classList.add('hidden');
+    R.querySelectorAll('.st-btn').forEach(b=>b.classList.remove('chip-on'));
+    R.querySelectorAll('.map-f').forEach(x=>x.classList.toggle('chip-on', x.dataset.mapfilter==='all'));
+    selectNode('aoc');
+  });
+
+  /* ==================== TAB 2: 4 INTERACTIVE VISUAL LABS ==================== */
+  // Helper for crisp axes on Canvas
+  function prepCanvas(cv){
+    const ctx = cv.getContext('2d');
+    const P = getPalette(cv);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = P.bg;
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    return { ctx, P, W: cv.width, H: cv.height };
+  }
+
+  // --- LAB 1: ε-N & ε-δ Adversarial Game ---
+  const L1_CASES = {
+    seq1: { kind:'seq', L:0, fn:n=>1/Math.sqrt(n), xmax:50, ymin:-0.4, ymax:1.4, rMin:1, rMax:50, rStep:1, rDef:5,
+      need:e=>Math.ceil(1/(e*e))+1,
+      scratch:'<b>🔍 數學家草稿倒推：</b><br>要讓 |1/√n − 0| = 1/√n &lt; ε ⇔ √n &gt; 1/ε ⇔ <b>n &gt; 1/ε²</b>！<br>所以對任意 ε，挑 <b>N = ⌈1/ε²⌉ + 1</b> 就永遠必勝！' },
+    seq2: { kind:'seq', L:1, fn:n=>n/(n+1), xmax:50, ymin:0.2, ymax:1.5, rMin:1, rMax:50, rStep:1, rDef:6,
+      need:e=>Math.ceil(1/e),
+      scratch:'<b>🔍 數學家草稿倒推：</b><br>|n/(n+1) − 1| = 1/(n+1) &lt; 1/n &lt; ε ⇔ <b>n &gt; 1/ε</b>！<br>小技巧：把分母變小（n+1 → n）分數變大，省掉減 1 計算！' },
+    fn1: { kind:'fn', c:2, L:5, fn:x=>3*x-1, xmin:0, xmax:4, ymin:-1, ymax:11, rMin:0.02, rMax:1.2, rStep:0.02, rDef:0.4,
+      need:e=>e/3,
+      scratch:'<b>🔍 數學家草稿倒推：</b><br>|(3x−1) − 5| = 3|x−2| &lt; ε ⇔ <b>|x−2| &lt; ε/3</b>！<br>線性函數最簡單：直接取 <b>δ = ε/3</b>！' },
+    fn2: { kind:'fn', c:2, L:4, fn:x=>x*x, xmin:0, xmax:4, ymin:-0.5, ymax:12, rMin:0.02, rMax:1.2, rStep:0.02, rDef:0.45,
+      need:e=>Math.min(1, e/5),
+      scratch:'<b>🔍 數學家草稿倒推（非線性必考兩把鎖！）：</b><br>|x² − 4| = |x+2|·|x−2|。<br>① <b>第一把鎖 δ ≤ 1</b> ⇒ 1 &lt; x &lt; 3 ⇒ |x+2| &lt; 5！<br>② <b>第二把鎖 δ ≤ ε/5</b> ⇒ 乘積 &lt; 5·(ε/5) = ε！<br>合併宣告：<b>δ = min(1, ε/5)</b>！' },
+    broken: { kind:'fn', c:0, L:0, fn:x=>Math.abs(x)<1e-6?NaN:Math.sin(1/x), xmin:-0.8, xmax:0.8, ymin:-1.5, ymax:1.5, rMin:0.02, rMax:0.6, rStep:0.01, rDef:0.25,
+      need:()=>0,
+      scratch:'<b>😈 挑釁者必勝（極限不存在！）：</b><br>把 ε 縮到 <b>0.5</b>（任何 &lt; 1）：不管你把 δ 縮到多小，裡頭永遠藏著 xₙ = 1/(2nπ + π/2) 讓 f(xₙ) = +1 衝出黃帶！這就是 <b>Divergence Criterion</b>！' }
+  };
+
+  function syncL1Controls(){
+    const k = $('l1Case').value;
+    const C = L1_CASES[k];
+    const r = $('l1Resp');
+    r.min = C.rMin; r.max = C.rMax; r.step = C.rStep; r.value = C.rDef;
+    $('l1RespLbl').textContent = C.kind==='seq' ? '🛡️ 你的防線 N（起跑門檻）' : '🛡️ 你的防線 δ（藍帶半寬）';
+    $('l1Scratch').innerHTML = C.scratch;
+    drawLab1();
+  }
+
+  function drawLab1(){
+    const cv = $('cvEps');
+    const { ctx, P, W, H } = prepCanvas(cv);
+    const k = $('l1Case').value;
+    const C = L1_CASES[k];
+    const eps = +$('l1Eps').value;
+    const resp = +$('l1Resp').value;
+    $('l1EpsVal').textContent = eps.toFixed(2);
+    $('l1RespVal').textContent = C.kind==='seq' ? String(resp) : resp.toFixed(2);
+
+    const pad = { l:52, r:20, t:18, b:34 };
+    const xmin = C.kind==='seq' ? 0 : C.xmin, xmax = C.xmax;
+    const X = x => pad.l + (x - xmin)/(xmax - xmin)*(W - pad.l - pad.r);
+    const Y = y => H - pad.b - (y - C.ymin)/(C.ymax - C.ymin)*(H - pad.t - pad.b);
+
+    // Yellow ε-band
+    const yTop = Math.max(pad.t, Y(C.L + eps)), yBot = Math.min(H - pad.b, Y(C.L - eps));
+    fillRectA(ctx, P.warning, 0.16, pad.l, yTop, W - pad.l - pad.r, Math.max(0, yBot - yTop));
+
+    // Blue defender zone
+    if(C.kind==='seq'){
+      const xN = X(resp - 0.5);
+      fillRectA(ctx, P.primary, 0.12, xN, pad.t, W - pad.r - xN, H - pad.t - pad.b);
+      ctx.strokeStyle = P.primary; ctx.setLineDash([5,4]); ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(xN, pad.t); ctx.lineTo(xN, H - pad.b); ctx.stroke(); ctx.setLineDash([]);
+    } else {
+      const x1 = Math.max(pad.l, X(C.c - resp)), x2 = Math.min(W - pad.r, X(C.c + resp));
+      fillRectA(ctx, P.primary, 0.12, x1, pad.t, x2 - x1, H - pad.t - pad.b);
+      ctx.strokeStyle = P.primary; ctx.setLineDash([5,4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x1, pad.t); ctx.lineTo(x1, H-pad.b); ctx.moveTo(x2, pad.t); ctx.lineTo(x2, H-pad.b); ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    // Axes & L line
+    ctx.strokeStyle = P.border; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H-pad.b); ctx.lineTo(W-pad.r, H-pad.b); ctx.stroke();
+    ctx.strokeStyle = P.success; ctx.setLineDash([6,4]); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(pad.l, Y(C.L)); ctx.lineTo(W-pad.r, Y(C.L)); ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.fillStyle = P.muted; ctx.font = '12px sans-serif';
+    ctx.fillText(`L=${C.L}`, 8, Y(C.L)+4);
+    ctx.fillStyle = P.warning;
+    ctx.fillText(`L+ε`, 8, Math.max(pad.t+12, yTop+4));
+    ctx.fillText(`L−ε`, 8, Math.min(H-pad.b, yBot+4));
+
+    let failed = 0, worstErr = 0;
+    if(C.kind==='seq'){
+      for(let n=1; n<=C.xmax; n++){
+        const y = C.fn(n);
+        const inside = Math.abs(y - C.L) < eps;
+        const afterN = n >= resp;
+        if(afterN && !inside) failed++;
+        if(afterN) worstErr = Math.max(worstErr, Math.abs(y - C.L));
+        ctx.beginPath();
+        ctx.arc(X(n), Y(y), afterN ? 4.5 : 3.4, 0, Math.PI*2);
+        ctx.fillStyle = !afterN ? P.muted : (inside ? P.success : P.error);
+        ctx.fill();
+      }
+      ctx.fillStyle = P.primary; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`N = ${resp}`, Math.min(W-65, X(resp)+4), pad.t+14);
+    } else {
+      // Base curve
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 1.6;
+      const Npts = k==='broken' ? 1400 : 320;
+      ctx.beginPath(); let pen=false;
+      for(let i=0;i<=Npts;i++){
+        const x = xmin + (xmax-xmin)*i/Npts;
+        if(k==='broken' && Math.abs(x)<0.008){ pen=false; continue; }
+        const y = C.fn(x);
+        if(!isFinite(y) || y<C.ymin-2 || y>C.ymax+2){ pen=false; continue; }
+        if(!pen){ ctx.moveTo(X(x), Y(y)); pen=true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke();
+
+      // Test points inside 0 < |x-c| < δ
+      const S = k==='broken' ? 1200 : 180;
+      for(let i=0;i<=S;i++){
+        const x = C.c - resp + 2*resp*i/S;
+        if(Math.abs(x - C.c) < 1e-4) continue;
+        const y = C.fn(x); if(!isFinite(y)) continue;
+        const err = Math.abs(y - C.L);
+        worstErr = Math.max(worstErr, err);
+        const ok = err < eps;
+        if(!ok) failed++;
+        ctx.fillStyle = ok ? P.success : P.error;
+        ctx.fillRect(X(x)-1.5, Y(y)-1.5, 3, 3);
+      }
+      if(k==='broken' && eps < 1){ failed = Math.max(failed, 1); worstErr = 1; }
+      ctx.fillStyle = P.primary; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`c=${C.c}, δ=${resp.toFixed(2)}`, X(C.c)-34, H-10);
+    }
+
+    const st = $('l1Status');
+    if(k==='broken' && eps < 1){
+      st.style.borderColor = P.error; st.style.background = 'color-mix(in srgb, var(--error) 10%, transparent)';
+      st.innerHTML = `<b style="color:${P.error}">😈 挑釁者贏了！（這就是極限不存在的本質！）</b> 只要 ε = ${eps.toFixed(2)} &lt; 1，無論你把 δ 縮到多小，裡面永遠有無窮多個紅點衝到 ±1 突破黃帶！`;
+    } else if(failed === 0){
+      st.style.borderColor = P.success; st.style.background = 'color-mix(in srgb, var(--success) 10%, transparent)';
+      st.innerHTML = `<b style="color:${P.success}">✅ 你守住了！</b> 在你的防線內，所有點的最大誤差 = <b>${fmt(worstErr)} &lt; ε = ${eps.toFixed(2)}</b>！再按右上角「😈 把 ε 砍半」試試看能不能繼續守住！`;
+    } else {
+      st.style.borderColor = P.error; st.style.background = 'color-mix(in srgb, var(--error) 10%, transparent)';
+      const hint = C.kind==='seq' ? `拉大防線 <b>N</b>（理論門檻約 N ≥ ${C.need(eps)}）` : `縮小防線 <b>δ</b>（理論門檻約 δ ≤ ${fmt(C.need(eps),3)}）`;
+      st.innerHTML = `<b style="color:${P.error}">💥 防線被突破！</b> 出現紅點衝出黃帶（最大誤差 ${fmt(worstErr)} ≥ ε = ${eps.toFixed(2)}）！請${hint}！`;
+    }
+  }
+
+  $('l1Case').addEventListener('change', syncL1Controls);
+  $('l1Eps').addEventListener('input', drawLab1);
+  $('l1Resp').addEventListener('input', drawLab1);
+  $('l1Shrink').addEventListener('click', ()=>{
+    const el = $('l1Eps');
+    el.value = Math.max(+el.min, (+el.value * 0.5)).toFixed(2);
+    drawLab1();
+  });
+
+  // --- LAB 2: R vs Q Microscope (AoC, Lemma 2.6, IVT Bisection) ---
+  let l2Mode = 'hole', bisA = 0, bisB = 2, bisSteps = 0;
+  function drawLab2(){
+    const cv = $('cvAoc');
+    const { ctx, P, W, H } = prepCanvas(cv);
+    const isReal = $('l2RealToggle').checked;
+    $('l2RealLbl').textContent = isReal ? '世界：ℝ（已開啟 AoC 補洞）' : '世界：ℚ（只有分數，佈滿針孔！）';
+    const st = $('l2Status');
+    const pad = { l:46, r:26, t:28, b:38 };
+
+    if(l2Mode === 'hole'){
+      const z = +$('l2Zoom').value;
+      const halfSpan = Math.pow(10, 0.25 - z * 0.025); // 1.78 down to 0.0056
+      const mult = Math.round(1.78 / halfSpan);
+      $('l2ZoomVal').textContent = mult + '×';
+      const sq2 = Math.SQRT2;
+      const lo = sq2 - halfSpan, hi = sq2 + halfSpan;
+      const X = x => pad.l + (x - lo)/(hi - lo)*(W - pad.l - pad.r);
+      const midY = H * 0.52;
+
+      // Number line
+      if(isReal){
+        ctx.strokeStyle = P.primary; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, midY); ctx.lineTo(W-pad.r, midY); ctx.stroke();
+      } else {
+        ctx.strokeStyle = P.muted; ctx.lineWidth = 2.5; ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.moveTo(pad.l, midY); ctx.lineTo(W-pad.r, midY); ctx.stroke(); ctx.setLineDash([]);
+      }
+      // Shade S = {r : r^2 < 2}
+      const xSq = X(sq2);
+      fillRectA(ctx, P.success, 0.16, pad.l, midY - 26, Math.max(0, xSq - pad.l), 52);
+      ctx.fillStyle = P.success; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('集合 S = { r : r² < 2 }', pad.l + 10, midY - 36);
+      ctx.fillStyle = P.warning;
+      ctx.fillText('上界區（r² > 2）', xSq + 16, midY - 36);
+
+      // Sample rational dots approaching √2 from both sides
+      const dens = [1,2,3,5,7,10,12,17,29,41,70,99,169,239,408,577];
+      dens.forEach(q => {
+        const p = Math.round(sq2 * q);
+        [p-1, p, p+1].forEach(num => {
+          const val = num / q;
+          if(val > lo && val < hi && Math.abs(val - sq2) > 1e-9){
+            ctx.beginPath(); ctx.arc(X(val), midY, 4.2, 0, Math.PI*2);
+            ctx.fillStyle = val < sq2 ? P.success : P.warning;
+            ctx.fill();
+          }
+        });
+      });
+
+      // √2 point: filled in R, hollow glowing pinhole in Q!
+      ctx.beginPath(); ctx.arc(xSq, midY, 9, 0, Math.PI*2);
+      if(isReal){
+        ctx.fillStyle = P.primary; ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+      } else {
+        ctx.fillStyle = P.bg; ctx.fill();
+        ctx.strokeStyle = P.error; ctx.lineWidth = 3; ctx.stroke();
+      }
+      ctx.fillStyle = isReal ? P.primary : P.error; ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(isReal ? '√2 ∈ ℝ（AoC 把洞補上 ⇒ sup S = √2！）' : '🕳️ √2 ∉ ℚ（永遠碰不到的針孔 ⇒ 沒有 sup！）', xSq, midY + 34);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = P.muted; ctx.font = '12px monospace';
+      ctx.fillText(lo.toFixed(4), pad.l, H-12); ctx.fillText(hi.toFixed(4), W-pad.r-50, H-12);
+
+      st.innerHTML = isReal
+        ? `<b style="color:${P.success}">✅ 已開啟 AoC（實數 ℝ）：</b>倍率放大到 <b>${mult}×</b>，無論從左或右逼近，<b>√2 都在數線上牢牢封住邊界</b>，因此 sup S 必然存在！`
+        : `<b style="color:${P.error}">🕳️ 關閉 AoC（有理數 ℚ）：</b>你把顯微鏡放大到 <b>${mult}×</b>，無論選哪個橙色有理數當上界（如 1.415、1.4143），旁邊永遠還能塞進更小的上界！<b>在 ℚ 裡「最小上界」根本不存在！</b>`;
+    } else if(l2Mode === 'lemma'){
+      const eps = +$('l2Eps').value;
+      $('l2EpsVal').textContent = eps.toFixed(2);
+      // Sequence A = { 2 - 1/n : n in N }, sup = 2
+      const X = n => pad.l + (n / 32)*(W - pad.l - pad.r);
+      const Y = y => H - pad.b - (y - 0.8)/(2.35 - 0.8)*(H - pad.t - pad.b);
+      fillRectA(ctx, P.warning, 0.17, pad.l, Y(2), W - pad.l - pad.r, Y(2 - eps) - Y(2));
+      ctx.strokeStyle = P.primary; ctx.lineWidth = 2; ctx.setLineDash([6,4]);
+      ctx.beginPath(); ctx.moveTo(pad.l, Y(2)); ctx.lineTo(W-pad.r, Y(2)); ctx.stroke();
+      ctx.strokeStyle = P.warning; ctx.beginPath(); ctx.moveTo(pad.l, Y(2-eps)); ctx.lineTo(W-pad.r, Y(2-eps)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = P.border; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H-pad.b); ctx.lineTo(W-pad.r, H-pad.b); ctx.stroke();
+
+      let hitN = null;
+      for(let n=1; n<=30; n++){
+        const y = 2 - 1/n;
+        const hit = y > 2 - eps;
+        if(hit && !hitN) hitN = n;
+        ctx.beginPath(); ctx.arc(X(n), Y(y), hit ? 5 : 3.6, 0, Math.PI*2);
+        ctx.fillStyle = hit ? P.error : P.primary; ctx.fill();
+      }
+      ctx.fillStyle = P.primary; ctx.font = 'bold 12px sans-serif'; ctx.fillText('s = sup A = 2', pad.l+6, Y(2)-7);
+      ctx.fillStyle = P.warning; ctx.fillText(`s − ε = ${(2-eps).toFixed(2)}`, pad.l+6, Y(2-eps)+14);
+      const trueN = Math.floor(1/eps) + 1;
+      st.innerHTML = `集合 <b>A = { 2 − 1/n : n ∈ ℕ }</b>，天花板 s = 2。你把天花板拉低 <b>ε = ${eps.toFixed(2)}</b> 到 <b>${(2-eps).toFixed(2)}</b>：立刻撞到紅點 <b>a_${trueN} = 2 − 1/${trueN} ≈ ${(2-1/trueN).toFixed(4)} &gt; s − ε</b>！這證明任何比 2 小的數都不能當上界！`;
+    } else {
+      // IVT Bisection of f(x) = x^2 - 2 on [0, 2]
+      const f = x => x*x - 2;
+      const X = x => pad.l + (x / 2.15)*(W - pad.l - pad.r);
+      const Y = y => H - pad.b - (y - (-2.4))/(2.4 - (-2.4))*(H - pad.t - pad.b);
+      fillRectA(ctx, P.primary, 0.14, X(bisA), pad.t, Math.max(2, X(bisB)-X(bisA)), H - pad.t - pad.b);
+      ctx.strokeStyle = P.border; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(pad.l, Y(0)); ctx.lineTo(W-pad.r, Y(0)); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H-pad.b); ctx.stroke();
+
+      // Curve
+      ctx.strokeStyle = P.primary; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for(let i=0;i<=200;i++){ const x=2.1*i/200; const px=X(x), py=Y(f(x)); i===0?ctx.moveTo(px,py):ctx.lineTo(px,py); }
+      ctx.stroke();
+
+      // Root point
+      const xR = X(Math.SQRT2), y0 = Y(0);
+      ctx.beginPath(); ctx.arc(xR, y0, 7, 0, Math.PI*2);
+      if(isReal){ ctx.fillStyle = P.success; ctx.fill(); }
+      else { ctx.fillStyle = P.bg; ctx.fill(); ctx.strokeStyle = P.error; ctx.lineWidth = 2.5; ctx.stroke(); }
+
+      // Endpoints a, b & midpoint
+      const mid = (bisA + bisB)/2;
+      ctx.strokeStyle = P.warning; ctx.setLineDash([4,3]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(X(mid), pad.t); ctx.lineTo(X(mid), H-pad.b); ctx.stroke(); ctx.setLineDash([]);
+      [[bisA, P.error], [bisB, P.success]].forEach(([xv, c])=>{
+        ctx.beginPath(); ctx.arc(X(xv), Y(f(xv)), 5.5, 0, Math.PI*2); ctx.fillStyle = c; ctx.fill();
+      });
+      ctx.fillStyle = P.fg; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`f(x) = x² − 2`, pad.l+10, pad.t+16);
+      $('l2BisStep').textContent = `Step ${bisSteps} · 寬度 = ${(bisB-bisA).toFixed(4)}`;
+      st.innerHTML = `目前閉區間套 <b>I_${bisSteps} = [${bisA.toFixed(4)}, ${bisB.toFixed(4)}]</b>，左端 f(a)=${f(bisA).toFixed(3)} &lt; 0，右端 f(b)=${f(bisB).toFixed(3)} &gt; 0。` +
+        (isReal ? `<b style="color:${P.success}">在 ℝ 中由 NIP 鎖死唯一交點 c = √2 ≈ 1.4142（IVT 得證！）</b>` : `<b style="color:${P.error}">在 ℚ 中切一輩子最後交集竟然是空集合 ∅（洞沒補上，IVT 失效！）</b>`);
+    }
+  }
+  $('lab-aoc').querySelectorAll('.aoc-m').forEach(b=>b.addEventListener('click',()=>{
+    l2Mode = b.dataset.aocmode;
+    $('lab-aoc').querySelectorAll('.aoc-m').forEach(x=>x.classList.toggle('chip-on', x===b));
+    $('l2ZoomWrap').classList.toggle('hidden', l2Mode!=='hole');
+    $('l2EpsWrap').classList.toggle('hidden', l2Mode!=='lemma');
+    $('l2BisWrap').classList.toggle('hidden', l2Mode!=='bisect');
+    drawLab2();
+  }));
+  $('l2RealToggle').addEventListener('change', drawLab2);
+  $('l2Zoom').addEventListener('input', drawLab2);
+  $('l2Eps').addEventListener('input', drawLab2);
+  $('l2Step').addEventListener('click', ()=>{
+    const m = (bisA+bisB)/2;
+    if(m*m - 2 <= 0) bisA = m; else bisB = m;
+    bisSteps++; drawLab2();
+  });
+  $('l2ResetBis').addEventListener('click', ()=>{ bisA=0; bisB=2; bisSteps=0; drawLab2(); });
+
+  // --- LAB 3: Bolzano-Weierstrass Cage Bisection ---
+  const BW_SEQS = {
+    osc: n => Math.pow(-1, n) * (1 - 1/n),
+    sin: n => Math.sin(n),
+    tri: n => Math.cos(2*Math.PI*n/3) + 1/(n+2)
+  };
+  let bwHist = [[-1.35, 1.35]];
+  let bwPicks = [];
+  function resetBw(){
+    bwHist = [[-1.35, 1.35]]; bwPicks = [];
+    drawLab3();
+  }
+  function cutBw(){
+    if(bwHist.length >= 9) return;
+    const fn = BW_SEQS[$('l3Seq').value];
+    const [lo, hi] = bwHist[bwHist.length-1];
+    const mid = (lo + hi)/2;
+    // Count how many terms in n=1..600 fall in upper half vs lower half
+    let hiCnt = 0, loCnt = 0;
+    for(let n=1; n<=600; n++){
+      const y = fn(n);
+      if(y >= mid && y <= hi) hiCnt++;
+      else if(y >= lo && y < mid) loCnt++;
+    }
+    const next = hiCnt >= loCnt ? [mid, hi] : [lo, mid];
+    bwHist.push(next);
+    // Pick a strictly increasing index n_k inside `next`
+    const minN = bwPicks.length ? bwPicks[bwPicks.length-1].n + 1 : 1;
+    for(let n=minN; n<=90; n++){
+      const y = fn(n);
+      if(y >= next[0] && y <= next[1]){ bwPicks.push({ n, y }); break; }
+    }
+    drawLab3();
+  }
+  function drawLab3(){
+    const cv = $('cvBw');
+    const { ctx, P, W, H } = prepCanvas(cv);
+    const fn = BW_SEQS[$('l3Seq').value];
+    const pad = { l:46, r:20, t:18, b:32 };
+    const Nmax = 75;
+    const X = n => pad.l + (n / Nmax)*(W - pad.l - pad.r);
+    const Y = y => H - pad.b - (y - (-1.5))/(1.5 - (-1.5))*(H - pad.t - pad.b);
+
+    // Draw nested cages
+    bwHist.forEach(([lo, hi], idx) => {
+      const isLast = idx === bwHist.length - 1;
+      fillRectA(ctx, isLast ? P.success : P.primary, isLast ? 0.16 : 0.05, pad.l, Y(hi), W - pad.l - pad.r, Y(lo) - Y(hi));
+      if(isLast){
+        ctx.strokeStyle = P.success; ctx.lineWidth = 1.8;
+        ctx.strokeRect(pad.l, Y(hi), W - pad.l - pad.r, Y(lo) - Y(hi));
+        // Dashed midline showing next cut!
+        const m = (lo + hi)/2;
+        ctx.strokeStyle = P.warning; ctx.setLineDash([5,4]); ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(pad.l, Y(m)); ctx.lineTo(W-pad.r, Y(m)); ctx.stroke(); ctx.setLineDash([]);
+      }
+    });
+
+    // Axes
+    ctx.strokeStyle = P.border; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H-pad.b); ctx.lineTo(W-pad.r, H-pad.b); ctx.stroke();
+
+    const [cLo, cHi] = bwHist[bwHist.length-1];
+    // Plot sequence terms
+    for(let n=1; n<=Nmax; n++){
+      const y = fn(n);
+      const inCage = y >= cLo && y <= cHi;
+      fillDotA(ctx, inCage ? P.primary : P.muted, inCage ? 1 : 0.4, X(n), Y(y), inCage ? 3.8 : 2.8);
+    }
+    // Highlight picked subsequence a_{n_k} connected by emerald path!
+    if(bwPicks.length){
+      ctx.strokeStyle = P.success; ctx.lineWidth = 2;
+      ctx.beginPath();
+      bwPicks.forEach((pt, i)=> i===0 ? ctx.moveTo(X(pt.n), Y(pt.y)) : ctx.lineTo(X(pt.n), Y(pt.y)));
+      ctx.stroke();
+      bwPicks.forEach((pt, i)=>{
+        ctx.beginPath(); ctx.arc(X(pt.n), Y(pt.y), 5.5, 0, Math.PI*2);
+        ctx.fillStyle = P.success; ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = P.fg; ctx.font = 'bold 11px sans-serif';
+        const dyLbl = (i % 2 === 0) ? -10 : 17;
+        ctx.fillText(`n${i+1}=${pt.n}`, Math.max(pad.l + 2, X(pt.n) - 10), Y(pt.y) + dyLbl);
+      });
+    }
+    ctx.fillStyle = P.muted; ctx.font = '12px sans-serif';
+    ctx.fillText(`I_${bwHist.length-1} = [${cLo.toFixed(3)}, ${cHi.toFixed(3)}]`, pad.l+8, pad.t+14);
+    const st = $('l3Status');
+    const step = bwHist.length - 1;
+    st.innerHTML = step === 0
+      ? `原數列雖亂跳不收斂，但被關在初始牢籠 <b>I₀ = [−1.35, 1.35]</b> 內！點右上角「<b>✂️ 對半切牢籠一步</b>」，看看鴿籠原理怎麼幫你抽出收斂子列！`
+      : `已對半切 <b>${step} 次</b>：保留有無窮多點的綠色牢籠 <b>[${cLo.toFixed(3)}, ${cHi.toFixed(3)}]</b>（寬度只剩 ${(cHi-cLo).toFixed(4)}），並挑出子列項 <b>${bwPicks.map((p,i)=>`a_{${p.n}}=${p.y.toFixed(2)}`).join(' → ')}</b>！再切下去，NIP 會把這條綠線鎖死到唯一極限！`;
+  }
+  $('l3Seq').addEventListener('change', resetBw);
+  $('l3Cut').addEventListener('click', cutBw);
+  $('l3Reset').addEventListener('click', resetBw);
+
+  // --- LAB 4: Continuous vs Uniformly Continuous ---
+  const L4_FNS = {
+    inv: { lo:0.06, hi:1.05, ymin:0, ymax:18, fn:x=>1/x, isUnif:false,
+      twins: [[1/3,1/4],[1/5,1/6],[1/8,1/9]], twinNote:'xₙ=1/n, yₙ=1/(n+1) ⇒ |xₙ−yₙ|→0，但 |1/xₙ − 1/yₙ| 恆等於 1！' },
+    sq_big: { lo:0, hi:6.0, ymin:0, ymax:38, fn:x=>x*x, isUnif:false,
+      twins: [[3, 3+1/3],[4, 4+1/4],[5, 5+1/5]], twinNote:'xₙ=n, yₙ=n+1/n ⇒ 距離 1/n→0，但 |yₙ²−xₙ²| = 2+1/n² ≥ 2！' },
+    sq_cmp: { lo:0, hi:2.0, ymin:0, ymax:4.5, fn:x=>x*x, isUnif:true,
+      twins: [], twinNote:'[0, 2] 是緊緻閉區間：斜率最大不超過 4，取 δ = ε/4 一把尺通吃全區間！' }
+  };
+  function drawLab4(){
+    const cv = $('cvUc');
+    const { ctx, P, W, H } = prepCanvas(cv);
+    const k = $('l4Fn').value;
+    const G = L4_FNS[k];
+    const eps = +$('l4Eps').value;
+    const del = Math.min(+$('l4Del').value, (G.hi - G.lo)*0.5);
+    const pos = +$('l4Pos').value / 100;
+    const showTwins = $('l4Twins').checked;
+    $('l4EpsV').textContent = eps.toFixed(2);
+    $('l4DelV').textContent = del.toFixed(2);
+    $('l4PosV').textContent = Math.round(pos*100) + '%';
+
+    const pad = { l:48, r:20, t:18, b:32 };
+    const X = x => pad.l + (x - G.lo)/(G.hi - G.lo)*(W - pad.l - pad.r);
+    const Y = y => H - pad.b - (y - G.ymin)/(G.ymax - G.ymin)*(H - pad.t - pad.b);
+
+    const x0 = G.lo + (G.hi - G.lo - del) * pos;
+    const x1 = x0 + del;
+    const y0 = G.fn(x0), y1 = G.fn(x1);
+    const dy = Math.abs(y1 - y0);
+    const ok = dy < eps;
+
+    // Sliding window box (vertical blue + horizontal red/green band)
+    fillRectA(ctx, P.primary, 0.13, X(x0), pad.t, X(x1)-X(x0), H - pad.t - pad.b);
+    const yTop = Math.max(pad.t, Y(Math.max(y0,y1))), yBot = Math.min(H-pad.b, Y(Math.min(y0,y1)));
+    fillRectA(ctx, ok ? P.success : P.error, 0.16, pad.l, yTop, W-pad.l-pad.r, Math.max(2, yBot-yTop));
+
+    // Axes & curve
+    ctx.strokeStyle = P.border; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, H-pad.b); ctx.lineTo(W-pad.r, H-pad.b); ctx.stroke();
+    ctx.strokeStyle = P.primary; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    let started = false;
+    for(let i=0;i<=300;i++){
+      const x = G.lo + (G.hi-G.lo)*i/300;
+      const y = G.fn(x);
+      if(y > G.ymax*1.15){ started = false; continue; }
+      const px=X(x), py=Y(y);
+      if(!started){ ctx.moveTo(px,py); started = true; } else ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+
+    // Window endpoints
+    [[x0,y0],[x1,y1]].forEach(([xv,yv])=>{
+      if(yv <= G.ymax){
+        ctx.beginPath(); ctx.arc(X(xv), Y(yv), 5, 0, Math.PI*2);
+        ctx.fillStyle = ok ? P.success : P.error; ctx.fill();
+      }
+    });
+
+    // Twin counterexample sequences
+    if(showTwins && G.twins.length){
+      G.twins.forEach(([a,b])=>{
+        const ya=G.fn(a), yb=G.fn(b);
+        if(ya<=G.ymax && yb<=G.ymax){
+          ctx.strokeStyle = P.error; ctx.lineWidth = 1.8; ctx.setLineDash([3,2]);
+          ctx.beginPath(); ctx.moveTo(X(a), Y(ya)); ctx.lineTo(X(b), Y(yb)); ctx.stroke(); ctx.setLineDash([]);
+          [ [a,ya], [b,yb] ].forEach(([xv,yv])=>{
+            ctx.beginPath(); ctx.arc(X(xv), Y(yv), 4, 0, Math.PI*2); ctx.fillStyle = P.error; ctx.fill();
+          });
+        }
+      });
+    }
+    ctx.fillStyle = ok ? P.success : P.error; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Δy = ${fmt(dy)} ${ok ? '<' : '≥'} ε = ${eps.toFixed(2)}`, pad.l + 10, pad.t + 16);
+
+    const st = $('l4Status');
+    st.style.borderColor = ok ? P.success : P.error;
+    st.style.background = ok ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'color-mix(in srgb, var(--error) 10%, transparent)';
+    st.innerHTML = (ok
+      ? `<b style="color:${P.success}">✅ 此處窗口過關！</b> 寬度 δ=${del.toFixed(2)} 產生的高度差 Δy = <b>${fmt(dy)} &lt; ε=${eps.toFixed(2)}</b>。` + (!G.isUnif ? ` 試著把「滑動窗口位置」往<b>${k==='inv'?'最左邊（靠近 0）':'最右邊（大 x）'}</b>拉！` : ` 拖到最右邊依然守得住！`)
+      : `<b style="color:${P.error}">💥 窗口爆表！</b> 同一把尺 δ=${del.toFixed(2)} 滑到這裡，輸出暴衝 Δy = <b>${fmt(dy)} ≥ ε=${eps.toFixed(2)}</b>！`)
+      + `<br><span class="text-xs text-[var(--muted-foreground)]">${G.twinNote}</span>`;
+  }
+  ['l4Fn','l4Eps','l4Del','l4Pos','l4Twins'].forEach(id=>{
+    $(id).addEventListener(id==='l4Fn'||id==='l4Twins'?'change':'input', drawLab4);
+  });
+
+  // Lab sub-tabs & cross-link jumper from Mind Map (uses stored pane refs!)
+  const LAB_ORDER = ['eps','aoc','bw','uc'];
+  const LAB_DRAW = { eps: drawLab1, aoc: drawLab2, bw: drawLab3, uc: drawLab4 };
+  let curLab = 'eps';
+  function activateLab(name){
+    curLab = name;
+    R.querySelectorAll('.lab-btn').forEach(x=>x.classList.toggle('chip-on', x.dataset.lab===name));
+    LAB_ORDER.forEach(k=>{
+      const p = $('lab-'+k);
+      if(p) p.classList.toggle('hidden', k !== name);
+    });
+    redrawCurrentLab();
+  }
+  function applyLabConfig(cfg){
+    if(!cfg) return;
+    if(cfg.tab === 'eps'){
+      if(cfg.caseId){ $('l1Case').value = cfg.caseId; syncL1Controls(); }
+      else drawLab1();
+    } else if(cfg.tab === 'aoc'){
+      if(cfg.mode){
+        const mb = $('lab-aoc').querySelector(`.aoc-m[data-aocmode="${cfg.mode}"]`);
+        if(mb) mb.click(); else drawLab2();
+      } else drawLab2();
+    } else if(cfg.tab === 'bw'){
+      drawLab3();
+    } else if(cfg.tab === 'uc'){
+      drawLab4();
+    }
+  }
+  function jumpToLab(cfg){
+    switchMainTab('labs');
+    activateLab(cfg.tab);
+    applyLabConfig(cfg);
+  }
+  R.querySelectorAll('.lab-btn').forEach(b=>b.addEventListener('click',()=> activateLab(b.dataset.lab)));
+  function redrawCurrentLab(){
+    const fn = LAB_DRAW[curLab];
+    if(fn) fn();
+  }
+
+  /* ==================== TAB 3: 🧭 MATHEMATICIAN PROOF RADAR (14 PATTERNS) ==================== */
+  const RADAR = [
+    { ch:'ch2', badge:'Ch2.1', signal:'叫我證明「某具體數字 s = sup A」（或 inf A）', tool:'Lemma 2.6（天花板雙步驗證）＋ Archimedean',
+      scratch:'要當「最低天花板」有兩件事：① 先驗證沒人超過 s；② 把天花板拉低 ε 變 s−ε，我得從集合 A 裡硬抓出一個元素 a > s−ε！如果集合寫成 {2 − 1/n}，我就在草稿解 2−1/n > 2−ε ⇒ n > 1/ε，靠 Archimedean 挑一個整數 n 就收工！',
+      proof:'1. 【上界】對所有 a ∈ A，直接由不等式說明 a ≤ s。\n2. 【最小】任取 ε > 0。由 Archimedean 性質取 n ∈ ℕ 使 n > 1/ε（視題目代換）。\n3. 驗算對應元素 aₙ ∈ A 滿足 aₙ > s − ε。\n4. 由 Lemma 2.6 得 s = sup A。∎',
+      trap:'只證了 a ≤ s 卻忘了證「不能再小」，或忘了檢查該集合是「非空」的！' },
+    { ch:'ch2', badge:'Ch2.2', signal:'要證明「任意開區間 (a, b) 裡都有有理數／無理數」或「兩數相等 a = b」', tool:'Archimedean（步長 < 寬度） / Thm 2.2 零距相等',
+      scratch:'想踩進窄門縫 (a, b)：步伐 1/n 必須比門寬 b−a 還短！所以在草稿先寫 n > 1/(b−a)，再拿地板函數找出剛跨過 na 的那一步 m = ⌊na⌋+1。要找無理數？先把目標區間平移 −√2 找分數再 +√2 搬回來！',
+      proof:'1. 由 Archimedean 性質取 n ∈ ℕ 使 1/n < b − a（即 na + 1 < nb）。\n2. 令 m = ⌊na⌋ + 1 ∈ ℤ，則 na < m ≤ na + 1 < nb。\n3. 同除 n 得 a < m/n < b，故 r = m/n ∈ ℚ ∩ (a, b)。∎',
+      trap:'不要誤寫成「挑 n 使 a < 1/n < b」（當 a < 0 或 a > 1 時根本不可能！）' },
+    { ch:'ch3', badge:'Ch3.1', signal:'「By definition (ε-N), prove lim aₙ = L」', tool:'ε-N 攻防倒推 ＋ 三角不等式／Archimedean',
+      scratch:'先在草稿紙寫出 |aₙ − L|，做「合理放大」（分母變小、分子變大）直到變成超簡單的 C/n 或 C/√n！解 C/n < ε 得 n > C/ε。正式寫考卷時倒過來寫：先宣告「Let ε > 0, choose N > C/ε」，好像我一開始就通靈一樣！',
+      proof:'1. Let ε > 0 be arbitrary.\n2. By the Archimedean Property, choose N ∈ ℕ such that N > [草稿解出的門檻].\n3. For all n ≥ N, |aₙ − L| = … ≤ C/n ≤ C/N < ε.\n4. Hence lim_{n→∞} aₙ = L. ∎',
+      trap:'選出的 N 絕對不能含有變數 n！且放大不等式方向別搞反（分母去掉 +1 變小 ⇒ 整個分數變大 ✓）。' },
+    { ch:'ch3', badge:'Ch3.2', signal:'數列含 (−1)ⁿ、sin(n)、cos(n!) 或奇怪根號和', tool:'Squeeze Theorem（夾擠定理 Thm 3.9）',
+      scratch:'看到會亂擺動的因子立刻反應：「別想算它的極限，直接用 −1 ≤ sin(n) ≤ 1 把它鎖死！」兩邊只要都衝向同一個 L，中間再怪都會被壓成 L！',
+      proof:'1. 寫出對所有 n ≥ 1 成立的雙邊夾擠：bₙ ≤ aₙ ≤ cₙ（如 −1/n ≤ sin(n)/n ≤ 1/n）。\n2. 算出左右兩邊 lim bₙ = lim cₙ = L。\n3. 由 Squeeze Theorem 得 lim aₙ = L。∎',
+      trap:'只寫 |aₙ| ≤ cₙ 忘記說明 cₙ → 0，或夾擠的兩邊極限根本不相等！' },
+    { ch:'ch3', badge:'Ch3.3', signal:'給遞迴數列 a₁ = …, aₙ₊₁ = f(aₙ)，要證收斂並求極限', tool:'MCT（單調收斂 Thm 3.11）＋ 數學歸納法',
+      scratch:'先偷算！在草稿紙假設極限存在，解方程 L = f(L) 偷看答案（例如算出 L = 2）！這瞬間給你兩個情報：① 該猜哪個上界/下界（就是 2！）；② 數列應該是遞增還是遞減（看 a₁ 與 2 誰大！）。',
+      proof:'1. 【有界】用數學歸納法證對所有 n，aₙ ≤ 2（基礎 n=1；歸納步由 aₖ ≤ 2 推 a_{k+1} = √(2+aₖ) ≤ 2）。\n2. 【單調】證 aₙ₊₁ ≥ aₙ（相減因式分解或歸納法）。\n3. 【收斂】由 MCT，lim aₙ = L 存在；兩邊取極限解 L = f(L) 並捨去不合符號的根！∎',
+      trap:'絕對不能還沒證收斂就直接對兩邊取極限算 L！（沒證收斂前 lim aₙ 根本不合法！）' },
+    { ch:'ch3', badge:'Ch3.4–3.5', signal:'數列不單調也沒給 L，但「有界」或「相鄰項差縮水 |aₙ₊₁−aₙ| ≤ rⁿ」', tool:'Bolzano–Weierstrass（有界抽子列） / Cauchy 準則',
+      scratch:'① 若只知有界：呼叫 B-W 撈一條收斂子列當立足點！② 若給 |aₙ₊₁−aₙ| ≤ rⁿ：把 |aₘ − aₙ| 寫成伸縮和 |aₘ−aₘ₋₁|+⋯+|aₙ₊₁−aₙ| ≤ rⁿ/(1−r) → 0，一招證出是 Cauchy 數列 ⇒ 收斂！',
+      proof:'1. 任取 ε > 0；對 m > n，由三角不等式 |aₘ − aₙ| ≤ ∑_{k=n}^{m−1} |a_{k+1}−aₖ| ≤ rⁿ/(1−r)。\n2. 取 N 使 r^N/(1−r) < ε，故 (aₙ) 為 Cauchy 數列。\n3. 由 Cauchy Criterion（Thm 3.19），(aₙ) 收斂！∎',
+      trap:'只證 |aₙ₊₁ − aₙ| → 0 <b>推不出</b>是 Cauchy（反例：調和級數部分和 sₙ₊₁−sₙ = 1/(n+1) → 0 卻發散！必須對任意 m, n ≥ N！）。' },
+    { ch:'ch3', badge:'Ch3.7', signal:'要證明某集合 K 是開集／閉集／緊緻集，或利用緊緻性證結論', tool:'極限點閉集判別 ＋ Heine–Borel（緊緻 ⇔ 閉且有界）',
+      scratch:'「開集」＝每個點都有呼吸空間 ε-鄰域；「閉集」＝任何集合內收斂數列的極限都不會逃出集合外；「緊緻」＝閉＋有界 ⇒ 隨便抓數列都能靠 B-W 抽子列收斂且極限留在裡面！',
+      proof:'• 【證閉集】任取 (xₙ) ⊆ F 且 xₙ → x，證 x ∈ F（或證補集 Fᶜ 是開集）。\n• 【用緊緻】在 K 中抓數列 (xₙ)，由緊緻性抽出 x_{n_k} → c ∈ K！',
+      trap:'「不是開集」不等於「是閉集」（例 (0,1] 兩者皆非）！檢查緊緻一定同時驗「閉」與「有界」。' },
+    { ch:'ch4', badge:'Ch4.3', signal:'「Use ε-δ definition to prove lim_{x→c} f(x) = L」（特別是 x²、x³、1/x）', tool:'兩把鎖技巧：δ = min(δ₁, ε/M)',
+      scratch:'把 |f(x)−L| 拆出 |x−c|·|殘餘項|。殘餘項還有 x 怎麼辦？先用「第一把鎖 δ ≤ 1」（如果是 1/x 在 c>0 就鎖 δ ≤ c/2 遠離分母 0！），立刻把殘餘項變成純數字上界 M，再用第二把鎖 ε/M 收工！',
+      proof:'1. Let ε > 0. Set δ = min(1, ε/M)（若是 1/x 在 c>0 改取 min(c/2, c²ε/2)）。\n2. Suppose 0 < |x−c| < δ.\n3. 由 |x−c| < 1 先推出 |殘餘項| < M。\n4. 代入 |f(x)−L| = |殘餘項|·|x−c| < M·(ε/M) = ε。∎',
+      trap:'千萬別把 δ 寫成 δ = ε/|x+2|（δ 只能依賴 ε 和 c，絕不能含變數 x！）。' },
+    { ch:'ch4', badge:'Ch4.3', signal:'證明函數極限不存在，或某函數在 c 點不連續', tool:'Divergence Criterion（Cor 4.8 雙數列打架法）',
+      scratch:'別用 ε-δ 折磨自己！看準函數為什麼壞掉：① 振盪 sin(1/x) ⇒ 挑讓 sin=0 和 sin=1 的兩串倒數數列；② ℚ/無理數分家（Dirichlet）⇒ 挑一串有理數、一串無理數逼近 c；③ 左右跳躍 ⇒ 一串 c+1/n、一串 c−1/n！',
+      proof:'1. 構造兩條數列 xₙ → c 與 yₙ → c（且 xₙ, yₙ ≠ c）。\n2. 算出 lim f(xₙ) = L₁ 與 lim f(yₙ) = L₂（L₁ ≠ L₂）。\n3. 由 Divergence Criterion（Cor 4.8），lim_{x→c} f(x) 不存在（故也不連續）。∎',
+      trap:'忘了確認 xₙ ≠ c（函數極限定義要求去心鄰域）！' },
+    { ch:'ch4', badge:'Ch4.5', signal:'證明 f 不是一致連續，或證明連續函數在 [a,b] 必一致連續／可延拓', tool:'雙胞胎反證數列 / Thm 4.22（緊緻必一致連續）/ Cauchy 保送',
+      scratch:'• 證「不是」：找斜率衝向無窮的地方（如 1/x 靠 0 或 x² 靠 ∞），設法造 |xₙ−yₙ|→0 但 |f(xₙ)−f(yₙ)| ≥ ε₀！\n• 證「是」：定義域是閉區間直接喊 Thm 4.22；無界就試試能不能寫成 |f(x)−f(y)| ≤ M|x−y|（Lipschitz）！\n• 證「可延拓到端點」(Assign 3 Q9)：一致連續把 Cauchy 數列送成 Cauchy 數列，所以端點極限一定存在！',
+      proof:'【證不是一致連續】\n1. 取 ε₀ = 1，令 xₙ = 1/n, yₙ = 1/(n+1) ∈ (0,1]。\n2. 顯然 |xₙ − yₙ| = 1/[n(n+1)] → 0。\n3. 但 |f(xₙ) − f(yₙ)| = |n − (n+1)| = 1 ≥ ε₀。\n4. 故 f 在 (0,1] 上非一致連續。∎',
+      trap:'只舉一個固定 xₙ→c 證明不連續是不夠的（1/x 在 (0,1] 處處連續！必須舉「成對的」雙胞胎 xₙ, yₙ！）。' },
+    { ch:'ch56', badge:'Ch5.2', signal:'分段振盪函數 |x|^k sin(1/x) 或 |x|^k cos(1/x) 問何時連續／可微／C¹', tool:'夾擠定理（充分）＋ 特殊數列（否定邊界）',
+      scratch:'記住「每升一階光滑，門檻加 1」：連續 k>0、可微 k>1（因差商除掉一個 x）、f′ 連續 k>2（因連鎖律對 1/x 微分會噴出 −1/x²！）。每一小題都要做「雙面夾殺」：大於門檻用夾擠證成立，小於等於門檻挑 1/(2nπ) 證失敗！',
+      proof:'1. (連續) |f(x)| ≤ |x|^k ⇒ k>0 夾擠得 0；k≤0 沿 xₙ=1/(2nπ) 發散或震盪。\n2. (可微) 差商絕對值 ≤ |h|^{k−1} ⇒ k>1 得 f′(0)=0；k≤1 失敗。\n3. (C¹) 求導得 k|x|^{k−1}cos(1/x) ± |x|^{k−2}sin(1/x) ⇒ k>2 夾擠得 0；1<k≤2 沿 1/(2nπ+π/2) 失敗。∎',
+      trap:'只證 k>1 可微，卻忘記舉數列否定 k=1 與 k<1（會被扣一半的分數！）' },
+    { ch:'ch56', badge:'Ch6.5', signal:'證明方程「恰有 1 個實根」或「恰有 1 個不動點 f(x)=x」', tool:'IVT（存在）＋ Rolle 反證（唯一）',
+      scratch:'看到「恰有一個（exactly one）」立刻反射拆兩半：① 存在＝Ch4 IVT（找一負一正兩點）；② 唯一＝Ch6 Rolle（反證兩根 r₁<r₂ ⇒ 中間必有 f′(ξ)=0，跟 f′ 恆正／恆非零矛盾！）。不動點就令 g(x)=f(x)−x！',
+      proof:'1. 令 g(x) = f(x) − x（連續可微）。\n2. 【存在】算出 g(a) < 0 < g(b)，由 IVT 存在 c ∈ (a,b) 使 g(c)=0。\n3. 【唯一】反證設 r₁ < r₂ 皆為根；對 [r₁, r₂] 套 Rolle 得 ξ 使 g′(ξ)=0，與 g′(x)≠0 矛盾！∎',
+      trap:'忘了寫「g 在閉區間連續、開區間可微」的定理前提！' },
+    { ch:'ch56', badge:'Ch6.5', signal:'證明雙點差不等式 |f(a)−f(b)| ≤ M|a−b| 或雙邊不等式 x/(1+x) < ln(1+x) < x', tool:'MVT（中值定理 Thm 6.20）',
+      scratch:'只要看到「同一函數在兩點的差 f(b)−f(a)」，不要猶豫——直接套 MVT 把它變成 f′(c)(b−a)！雙邊不等式則是利用 0 < c < x 把中間的 f′(c) 同時夾在端點 0 與 x 之間，一次證完左右兩邊！',
+      proof:'1. 若 a=b 顯然成立；不妨設 a < b。\n2. f 在 [a,b] 連續、(a,b) 可微，由 MVT 存在 c ∈ (a,b) 使 f(b)−f(a) = f′(c)(b−a)。\n3. 代入 |f′(c)| ≤ M（或 0<c<x 放縮），立即得證！∎',
+      trap:'忘了先分 a = b 與 a < b 兩種情況（MVT 需要非退化區間 a < b）！' },
+    { ch:'ch56', badge:'Ch6.6–6.7', signal:'求參數 a, b 使極限有限（Assign 4 P6a），或證 ∃ξ 滿足含 f′(ξ), f(ξ) 等式', tool:'剝洋蔥 L’Hôpital / 輔助函數構造（積分因子）',
+      scratch:'• 反求參數：分母→0 且極限有限 ⇒ 分子被迫→0！每用一次 L’Hôpital 逼出一個未知數！\n• 含 f′(ξ) 與 f(ξ) 等式：把 ξ 改回 x 逆向猜誰微分會出現它（f′+kf ⇒ 乘 e^{kx}；xf′−2f ⇒ 除 x²），檢驗端點值相等再套 Rolle！',
+      proof:'• 【參數】由分母→0 強制分子(0)=0 解出 b → 套 L’Hôpital 再強制分子(0)=0 解出 a → 最後微出極限！\n• 【輔助函數】令 H(x)=e^{kx}f(x)，驗證 H(a)=H(b)，套 Rolle 得 H′(ξ)=0 消去 e^{kξ}>0！∎',
+      trap:'反求參數寫 L’Hôpital 前記得標明每次都是 0/0 型！' }
+  ];
+
+  function radarCardHTML(it){
+    return `
+      <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full badge-${it.ch==='ch56'?'ch6':it.ch}">${it.badge}</span>
+            <h3 class="text-sm sm:text-base font-extrabold">訊號：${it.signal}</h3>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--primary)] text-[var(--primary)]">🔪 掏這把刀：${it.tool}</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed">
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+            <div class="text-xs font-bold text-[var(--warning)]">💭 數學家草稿紙（真正怎麼想的・倒推！）</div>
+            <p class="whitespace-pre-line">${it.scratch}</p>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+            <div class="text-xs font-bold text-[var(--success)]">✍️ 考卷滿分骨架（順推這樣寫！）</div>
+            <p class="whitespace-pre-line font-mono text-xs leading-relaxed">${it.proof}</p>
+          </div>
+        </div>
+        <div class="text-xs text-[var(--error)] bg-[var(--background)] border-l-4 border-[var(--error)] px-3 py-1.5 rounded-r-lg">
+          <b>⚠️ 最易扣分地雷：</b>${it.trap}
+        </div>
+      </article>`;
+  }
+  let radarFilter = 'all';
+  function renderRadar(){
+    const q = ($('radarSearch').value || '').trim().toLowerCase();
+    const list = $('radarList');
+    const items = RADAR.filter(it => {
+      if(radarFilter !== 'all' && it.ch !== radarFilter) return false;
+      if(!q) return true;
+      return (it.signal + it.tool + it.scratch + it.proof + it.badge).toLowerCase().includes(q);
+    });
+    if(!items.length){
+      list.innerHTML = `<div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-6 text-center text-sm text-[var(--muted-foreground)]">找不到符合「${q}」的題型，試試清空搜尋或換個關鍵字！</div>`;
+      return;
+    }
+    list.innerHTML = items.map(radarCardHTML).join('');
+  }
+  R.querySelectorAll('.rf-btn').forEach(b=>b.addEventListener('click',()=>{
+    radarFilter = b.dataset.rf;
+    R.querySelectorAll('.rf-btn').forEach(x=>x.classList.toggle('chip-on', x===b));
+    renderRadar();
+  }));
+  $('radarSearch').addEventListener('input', renderRadar);
+
+  /* ==================== TAB 4: 🏋️ 12-QUESTION REFLEX TRAINER ==================== */
+  const QUIZ = [
+    { id:1, ch:'Ch2', prompt:'Prove that sup { 3 − 2/n : n ∈ ℕ } = 3.',
+      opts:['Lemma 2.6（驗證 3 為上界，並用 Archimedean 抓元素 > 3 − ε）','Bolzano–Weierstrass 抽收斂子列','直接求導數找臨界點','用 IVT 找零點'],
+      ans:0, why:'要證明「某數就是上確界」，唯一標準套路就是 Lemma 2.6：① 3 − 2/n ≤ 3（上界）；② 任給 ε>0，由 Archimedean 取 n > 2/ε 即得 3 − 2/n > 3 − ε！' },
+    { id:2, ch:'Ch2', prompt:'Why does the Intermediate Value Theorem FAIL for f(x) = x² − 2 on [0, 2] ∩ ℚ?',
+      opts:['因為 f(x) = x² − 2 在 ℚ 上不連續','因為 ℚ 缺乏完備性公理（AoC），在 √2 處有針孔導致二分套區間交集為空','因為 f′(x) 在 0 處等於 0','因為 [0, 2] 不是開區間'],
+      ans:1, why:'多項式在 ℚ 上處處連續，但 ℚ 沒有 AoC，√2 ∉ ℚ 就像數線上的針孔，曲線從負變正直接穿洞而過！' },
+    { id:3, ch:'Ch3', prompt:'Given a₁ = 1 and aₙ₊₁ = √(2 + aₙ), prove that (aₙ) converges and find its limit.',
+      opts:['先直接對兩邊取極限解 L = √(2+L) 就證完了','用 Divergence Criterion','先猜界 2，歸納法證「有上界 + 遞增」套 MCT 得收斂，再代回方程解 L = 2','套用 L’Hôpital 法則'],
+      ans:2, why:'遞迴數列不知道極限是否合法存在，絕不能先取極限！必用 MCT（歸納證 aₙ≤2 且遞增 ⇒ 收斂），收斂成立後才可兩邊取極限解出 L=2。' },
+    { id:4, ch:'Ch3', prompt:'Prove that lim_{n→∞} [n·sin(n!)] / (n² + 1) = 0.',
+      opts:['Squeeze Theorem（利用 −1 ≤ sin(n!) ≤ 1 夾住兩邊皆 → 0）','Monotone Convergence Theorem（它是單調遞減）','用 L’Hôpital 對 n 微分','用 Bolzano–Weierstrass'],
+      ans:0, why:'sin(n!) 劇烈正負亂跳既不單調也不能對階乘微分！立刻用 −n/(n²+1) ≤ aₙ ≤ n/(n²+1) 夾擠成 0！' },
+    { id:5, ch:'Ch3', prompt:'Suppose |aₙ₊₁ − aₙ| ≤ 1/3ⁿ for all n ∈ ℕ (sign oscillates wildly). Prove (aₙ) converges.',
+      opts:['Monotone Convergence Theorem','Cauchy Criterion（伸縮和＋等比級數證 |aₘ−aₙ| < ε）','nth-Term Test','直接代公式算出 L'],
+      ans:1, why:'正負震盪不單調（MCT 失效）又不知道 L（ε-N 失效）！看到相鄰項差按等比縮水，馬上用伸縮和證它是 Cauchy 數列 ⇒ 收斂！' },
+    { id:6, ch:'Ch3', prompt:'Every bounded sequence (aₙ) has a convergent subsequence. What is the key engine of this proof?',
+      opts:['Rolle 定理','Fermat 定理','把 [−M, M] 不斷對半切（鴿籠原理留無窮多點的那半）＋ Nested Interval Property','對數求導法'],
+      ans:2, why:'這正是 Bolzano–Weierstrass（Thm 3.14）的核心構造！去 Lab 3 再切兩遍就一輩子不會忘！' },
+    { id:7, ch:'Ch4', prompt:'Prove that lim_{x→0} cos(1/x) does NOT exist.',
+      opts:['Divergence Criterion（挑 xₙ = 1/(2nπ) 得 +1，yₙ = 1/((2n+1)π) 得 −1）','套用 L’Hôpital 法則','用 Squeeze Theorem','用 IVT'],
+      ans:0, why:'證函數極限不存在的王牌就是 Divergence Criterion：兩串趨近 0 的離散探針輸出打架（+1 ≠ −1），10 秒收工！' },
+    { id:8, ch:'Ch4', prompt:'Use ε-δ definition to prove lim_{x→3} x² = 9. What is the crucial trick for |x+3|?',
+      opts:['令 δ = ε / |x+3| 結束','先鎖第一把鎖 δ ≤ 1 推出 |x+3| < 7，再取 δ = min(1, ε/7)','直接寫 δ = ε/6','把 x 換成 3 後忽略 |x−3|'],
+      ans:1, why:'δ 絕不能含變數 x！非線性 ε-δ 必用「兩把鎖」：先用 δ ≤ 1 把 2 < x < 4 鎖出 |x+3| < 7，再取 δ = min(1, ε/7)！' },
+    { id:9, ch:'Ch4', prompt:'Prove that f(x) = x² is NOT uniformly continuous on [0, ∞).',
+      opts:['證明 f 在 x=0 不連續','構造雙胞胎數列 xₙ = n, yₙ = n + 1/n（距離→0，但 |f(xₙ)−f(yₙ)| ≥ 2）','說因為它無界就一定不是一致連續（無需證明）','套用 Thm 4.22'],
+      ans:1, why:'注意「無界」不代表非一致連續（f(x)=x 無界但一致連續！）。證非一致連續的唯一鐵律是找雙胞胎數列 |xₙ−yₙ|→0 而輸出差 ≥ ε₀！' },
+    { id:10, ch:'Ch4', prompt:'Prove that if f is continuous on compact [a, b], then f attains a global maximum (EVT).',
+      opts:['先由有界性設 M = sup f([a,b])，用 Lemma 2.6 抓 f(xₙ)→M，再由緊緻性抽子列 x_{n_k}→c∈[a,b] 搭配連續得 f(c)=M','求導數令 f′(x)=0 即可','只用 Archimedean 性質','用 L’Hôpital 法則'],
+      ans:0, why:'注意 EVT 完全不假設 f 可微（如 |x|），不能求導！整條血緣就是 AoC/Lemma 2.6 → 緊緻性(B-W+閉) → 連續！' },
+    { id:11, ch:'Ch5–6', prompt:'Prove that x⁵ + 3x + 1 = 0 has EXACTLY ONE real root.',
+      opts:['直接套用 MVT 一次就夠了','IVT（f(−1)=−3 < 0 < f(0)=1 證存在）＋ Rolle 反證（f′=5x⁴+3 > 0 證唯一）','只用 Fermat 定理','用 Cauchy Criterion'],
+      ans:1, why:'「恰有一個」必拆兩半：IVT 保存在、Rolle 反證保唯一！少寫任何一半都只拿一半的證明分！' },
+    { id:12, ch:'Ch6', prompt:'Prove there is NO everywhere differentiable function f : ℝ → ℝ with f′(x) = sgn(x).',
+      opts:['因為 sgn(x) 不有界','用 Darboux 定理（導函數具介值性，從 −1 到 +1 必經過 1/2，但 sgn 取不到！）','因為 sgn(0)=0 違反 Fermat','因為它不是多項式'],
+      ans:1, why:'記住口訣：「導函數可以不連續，但絕不能有跳躍！」看到只取離散值的導數，立刻喊 Darboux 定理秒殺！' }
+  ];
+
+  const Q_KEY = 'ma1400_mastery_quiz_v1';
+  let qAns = {};
+  try { qAns = JSON.parse(localStorage.getItem(Q_KEY) || '{}') || {}; } catch(e){ qAns = {}; }
+  let showOnlyWrong = false;
+
+  function renderQuiz(){
+    const done = Object.keys(qAns).length;
+    const ok = QUIZ.filter(q => qAns[q.id] === q.ans).length;
+    $('qScoreTxt').textContent = `已完成 ${done} / ${QUIZ.length} · 答對 ${ok}`;
+    $('hdrMastery').textContent = `特訓 ${ok}/${QUIZ.length}`;
+    const list = showOnlyWrong ? QUIZ.filter(q => qAns[q.id] !== undefined && qAns[q.id] !== q.ans) : QUIZ;
+    const grid = $('quizGrid');
+    if(!list.length){
+      grid.innerHTML = `<div class="lg:col-span-2 rounded-xl bg-[var(--card)] border border-[var(--border)] p-8 text-center text-sm text-[var(--muted-foreground)]">${showOnlyWrong ? '目前沒有錯題！全部清空或還沒作答 🎉' : ''}</div>`;
+      return;
+    }
+    grid.innerHTML = list.map(q => {
+      const picked = qAns[q.id];
+      const answered = picked !== undefined;
+      const isRight = picked === q.ans;
+      return `
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 flex flex-col justify-between">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">Q${q.id} · ${q.ch}</span>
+            ${answered ? `<span class="text-xs font-bold" style="color:${isRight?'var(--success)':'var(--error)'}">${isRight ? '✅ 選刀精準！' : '❌ 再想一下！'}</span>` : '<span class="text-xs text-[var(--muted-foreground)]">你第一步掏哪把刀？</span>'}
+          </div>
+          <div class="text-sm font-bold leading-snug">${q.prompt}</div>
+          <div class="space-y-1.5">
+            ${q.opts.map((opt, idx) => {
+              let sty = 'border-[var(--border)] bg-[var(--background)]';
+              let inlineSty = '';
+              if(answered){
+                if(idx === q.ans){
+                  sty = 'border-[var(--success)] font-bold';
+                  inlineSty = 'style="background:color-mix(in srgb, var(--success) 15%, transparent)"';
+                } else if(idx === picked){
+                  sty = 'border-[var(--error)]';
+                  inlineSty = 'style="background:color-mix(in srgb, var(--error) 15%, transparent)"';
+                }
+              }
+              return `<button type="button" data-qid="${q.id}" data-oi="${idx}" ${inlineSty} class="q-opt w-full text-left px-3 py-2 rounded-lg text-xs border ${sty} cursor-pointer leading-relaxed">${String.fromCharCode(65+idx)}. ${opt}</button>`;
+            }).join('')}
+          </div>
+        </div>
+        ${answered ? `<div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2.5 text-xs leading-relaxed"><b>🧠 破題解析：</b>${q.why}</div>` : ''}
+      </div>`;
+    }).join('');
+    grid.querySelectorAll('.q-opt').forEach(b=>b.addEventListener('click',()=>{
+      qAns[+b.dataset.qid] = +b.dataset.oi;
+      try { localStorage.setItem(Q_KEY, JSON.stringify(qAns)); } catch(e){}
+      renderQuiz();
+    }));
+  }
+  $('qOnlyWrong').addEventListener('click', e=>{
+    showOnlyWrong = !showOnlyWrong;
+    e.target.classList.toggle('chip-on', showOnlyWrong);
+    renderQuiz();
+  });
+  $('qReset').addEventListener('click', ()=>{
+    qAns = {}; showOnlyWrong = false;
+    $('qOnlyWrong').classList.remove('chip-on');
+    try { localStorage.removeItem(Q_KEY); } catch(e){}
+    renderQuiz();
+  });
+
+  /* ==================== TAB 5: 📅 5-DAY FINAL SPRINT PLAN ==================== */
+  const PLAN = [
+    { day:'Day 1（今天）', focus:'打通 Ch 2 完備性血緣（AoC → Lemma 2.6 → NIP → Archimedean → 稠密性）',
+      tasks:[
+        '在「🗺️ 定理血緣腦圖」點開故事線 ④，把 AoC 如何生出 Lemma 2.6 / NIP / Archimedean 看一遍。',
+        '玩「🔬 Lab 2」三個模式：關掉 AoC 親眼看 √2 針孔，並拉動 Lemma 2.6 天花板。',
+        '閉上眼睛默寫 1 次「用 Lemma 2.6 證 sup{2−1/n}=2」與「為什麼 (0,1/n) 違反 NIP」。'
+      ]},
+    { day:'Day 2', focus:'徹底馴服 Ch 3 數列三大件（ε-N 攻防、MCT 遞迴、B-W 與 Cauchy 準則）',
+      tasks:[
+        '玩「⚔️ Lab 1」數列兩關＋「✂️ Lab 3」Bolzano–Weierstrass 切牢籠 5 次，記住鴿籠原理＋NIP。',
+        '對照「🧭 破題雷達」Ch3 四張卡，手寫 1 題遞迴數列 MCT 證明（如 aₙ₊₁=√(2+aₙ)）與 1 題 Cauchy 壓縮數列。',
+        '在「Ch3 數列與級數」講義分頁快速確認開集／閉集／緊緻集（閉且有界）的 3 個經典反例。'
+      ]},
+    { day:'Day 3', focus:'拿下 Ch 4 函數極限、連續性、IVT / EVT / 一致連續',
+      tasks:[
+        '玩「⚔️ Lab 1」x² 非線性兩把鎖＋sin(1/x) 陷阱，再玩「🪟 Lab 4」把 δ 窗口滑向 1/x 的 0 點！',
+        '在「🗺️ 腦圖」點開故事線 ②，看懂 Sequential & Divergence Criterion 如何幫你省下 80% 硬算。',
+        '手寫 3 題必考骨架：① x² 的 ε-δ；② cos(1/x) 極限不存在；③ 1/x 或 x² 非一致連續雙胞胎反證。'
+      ]},
+    { day:'Day 4', focus:'把 Ch 5–6 刷熟並連回 Ch 4（紙本 75 題重點收割！）',
+      tasks:[
+        '用「🗺️ 腦圖」故事線 ① 看懂 EVT → Fermat → Rolle → MVT → Cauchy MVT → L’Hôpital 一條龍。',
+        '刷紙本 A4 題卷的 ★★★ HW Level 題（特別是 5.1-4, 5.2-5, 5.6-3/4, 6.5-3/4/5, 6.6-5/6 與 5.9/6.7 Boss）。',
+        '用「📝 對答案」分頁快速改卷，把錯題全標 ✗ 並抄進紙本第 40 頁錯題本！'
+      ]},
+    { day:'Day 5（考前衝刺）', focus:'只刷錯題 ＋ 條件反射特訓 12/12 全對！',
+      tasks:[
+        '重刷本頁「🏋️ 選刀反射特訓」直到 12/12 全部 3 秒秒選！',
+        '只打開紙本第 40 頁錯題本與「📝 對答案」分頁的「✗ 只看錯題」做最後二刷。',
+        '考前 30 分鐘只看「🧭 破題雷達」的 ⚠️ 扣分地雷清單（閉區間連續？開區間可微？0/0 型？a=b 分開？）。'
+      ]}
+  ];
+  const P_KEY = 'ma1400_mastery_plan_v1';
+  let pChk = {};
+  try { pChk = JSON.parse(localStorage.getItem(P_KEY) || '{}') || {}; } catch(e){ pChk = {}; }
+
+  function renderPlan(){
+    $('planList').innerHTML = PLAN.map((d, di) => `
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">${d.day}</span>
+          <h3 class="text-sm sm:text-base font-bold">${d.focus}</h3>
+        </div>
+        <div class="space-y-1.5">
+          ${d.tasks.map((t, ti) => {
+            const k = `${di}-${ti}`, on = !!pChk[k];
+            return `<label class="flex items-start gap-2.5 p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer text-xs sm:text-sm leading-relaxed ${on?'opacity-60 line-through':''}">
+              <input type="checkbox" data-pk="${k}" ${on?'checked':''} class="mt-1 accent-[var(--success)] shrink-0">
+              <span>${t}</span>
+            </label>`;
+          }).join('')}
+        </div>
+      </div>`).join('');
+    R.querySelectorAll('[data-pk]').forEach(cb=>cb.addEventListener('change',()=>{
+      pChk[cb.dataset.pk] = cb.checked;
+      try { localStorage.setItem(P_KEY, JSON.stringify(pChk)); } catch(e){}
+      renderPlan();
+    }));
+  }
+
+  /* ==================== MAIN TAB SWITCHING & LIVE THEME SYNC ==================== */
+  function switchMainTab(t){
+    R.querySelectorAll('#mainTabs .tab-btn').forEach(x=>x.classList.toggle('active', x.dataset.tab===t));
+    ['map','labs','radar','quiz','plan'].forEach(p=>{
+      $('panel-'+p).classList.toggle('hidden', p!==t);
+    });
+    if(t==='map') buildMindMap();
+    if(t==='labs') redrawCurrentLab();
+    window.scrollTo({ top:0, behavior:'instant' });
+  }
+  R.querySelectorAll('#mainTabs .tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> switchMainTab(btn.dataset.tab));
+  });
+
+  function redrawVisible(){
+    if(R && R.isConnected){
+      if(!$('panel-map').classList.contains('hidden')) buildMindMap();
+      if(!$('panel-labs').classList.contains('hidden')) redrawCurrentLab();
+    }
+    LAB_ORDER.forEach(k=>{
+      const p = $('lab-'+k);
+      if(p && p.isConnected && !p.classList.contains('hidden') && (!R || !R.contains(p))){
+        LAB_DRAW[k]();
+      }
+    });
+  }
+  if(window.matchMedia){
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if(mq.addEventListener) mq.addEventListener('change', redrawVisible);
+  }
+
+  // Expose API
+  Object.assign(API, {
+    selectNode, switchMainTab, activateLab, jumpToLab, applyLabConfig,
+    redrawCurrentLab, buildMindMap, renderQuiz, renderPlan,
+    NODES, NODE_MAP, RADAR, QUIZ, xrayHTML, radarCardHTML,
+    drawLab: LAB_DRAW, syncL1Controls, LAB_ORDER,
+    getCurLab: ()=>curLab,
+    getCurTab: ()=>{
+      const on = R.querySelector('#mainTabs .tab-btn.active');
+      return on ? on.dataset.tab : 'map';
+    }
+  });
+
+  // Init all panels
+  selectNode('aoc');
+  syncL1Controls();
+  renderRadar();
+  renderQuiz();
+  renderPlan();
+
+  }
+
+  function returnAllLabsToSlot(){
+    const slot = $('mstLabSlot');
+    if(!slot) return;
+    API.LAB_ORDER.forEach(k => {
+      const p = $('lab-' + k);
+      if(p) slot.appendChild(p);
+    });
+  }
+
+  function syncInline(scope){
+    const root = scope || document;
+    root.querySelectorAll('.mst-strip').forEach(strip => {
+      const panel = strip.querySelector('.mst-strip-panel');
+      if(!panel || panel.hidden) return;
+      const activeLab = panel.dataset.activeLab;
+      if(activeLab){
+        const pane = $('lab-' + activeLab);
+        if(!pane || !panel.contains(pane)){
+          panel.hidden = true;
+          panel.dataset.activeLab = '';
+          panel.dataset.activeKey = '';
+          strip.querySelectorAll('.mst-pill.on').forEach(b => b.classList.remove('on'));
+        }
+      }
+    });
+  }
+
+  function mountStudio(host){
+    ensureInit();
+    if(!host) return;
+    host.textContent = '';
+    host.appendChild(R);
+    returnAllLabsToSlot();
+    API.activateLab(API.getCurLab());
+    syncInline(document);
+    const tab = API.getCurTab();
+    if(tab === 'map') API.buildMindMap();
+    else if(tab === 'labs') API.redrawCurrentLab();
+    else if(tab === 'quiz') API.renderQuiz();
+  }
+
+  function readQuizCorrectCount(){
+    try {
+      const ans = JSON.parse(localStorage.getItem('ma1400_mastery_quiz_v1') || '{}') || {};
+      return API.QUIZ.filter(q => ans[q.id] === q.ans).length;
+    } catch(e){ return 0; }
+  }
+
+  function buildStrip(secId, cfg){
+    const strip = document.createElement('div');
+    strip.className = 'mst-inline mst-strip';
+    strip.dataset.mstSec = secId;
+
+    const row = document.createElement('div');
+    row.className = 'mst-strip-row';
+
+    const lbl = document.createElement('span');
+    lbl.className = 'mst-strip-lbl';
+    lbl.textContent = '🧠 本節心法';
+    row.appendChild(lbl);
+
+    const panel = document.createElement('div');
+    panel.className = 'mst-strip-panel';
+    panel.hidden = true;
+
+    function collapsePanel(){
+      const oldLab = panel.dataset.activeLab;
+      if(oldLab){
+        const p = $('lab-' + oldLab);
+        const slot = $('mstLabSlot');
+        if(p && slot && panel.contains(p)){
+          p.classList.add('hidden');
+          slot.appendChild(p);
+        }
+      }
+      panel.hidden = true;
+      panel.dataset.activeKey = '';
+      panel.dataset.activeLab = '';
+      panel.textContent = '';
+      row.querySelectorAll('.mst-pill.on').forEach(b => b.classList.remove('on'));
+    }
+
+    function openPanel(key, btn, renderFn){
+      if(panel.dataset.activeKey === key && !panel.hidden){
+        collapsePanel();
+        return;
+      }
+      collapsePanel();
+      panel.dataset.activeKey = key;
+      panel.hidden = false;
+      btn.classList.add('on');
+      renderFn();
+    }
+
+    // 1) Node X-Ray buttons
+    (cfg.nodes || []).forEach(nid => {
+      const n = API.NODE_MAP[nid];
+      if(!n) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mst-pill';
+      b.dataset.mstNode = nid;
+      b.textContent = '💡 ' + n.title;
+      b.addEventListener('click', ()=>{
+        openPanel('node:' + nid, b, ()=>{
+          panel.innerHTML = `
+            <div class="mst-strip-head">
+              <div class="flex flex-wrap items-center gap-1.5"><span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full badge-${n.ch}">${n.title}</span><span class="text-xs font-mono text-[var(--muted-foreground)]">${n.sub}</span></div>
+              <button type="button" class="mst-strip-close">收合 ✕</button>
+            </div>
+            ${API.xrayHTML(n)}`;
+          const cl = panel.querySelector('.mst-strip-close');
+          if(cl) cl.addEventListener('click', collapsePanel);
+        });
+      });
+      row.appendChild(b);
+    });
+
+    // 2) In-place Lab buttons
+    (cfg.labs || []).forEach((lcfg, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mst-pill mst-pill-lab';
+      b.dataset.mstLab = lcfg.tab;
+      b.textContent = '🎮 ' + (lcfg.label || '互動實驗室');
+      b.addEventListener('click', ()=>{
+        openPanel('lab:' + idx + ':' + lcfg.tab, b, ()=>{
+          panel.dataset.activeLab = lcfg.tab;
+          const head = document.createElement('div');
+          head.className = 'mst-strip-head';
+          head.innerHTML = `<span class="text-xs font-bold text-[var(--primary)]">🎮 就地互動實驗室：${lcfg.label || ''}</span><button type="button" class="mst-strip-close">收合 ✕</button>`;
+          head.querySelector('.mst-strip-close').addEventListener('click', collapsePanel);
+          panel.appendChild(head);
+          const pane = $('lab-' + lcfg.tab);
+          if(pane){
+            pane.classList.remove('hidden');
+            panel.appendChild(pane);
+            syncInline(document);
+            API.applyLabConfig(lcfg);
+          }
+        });
+      });
+      row.appendChild(b);
+    });
+
+    // 3) Radar button (matching exact it.badge)
+    const radarBadges = cfg.radar || [];
+    const radarItems = radarBadges.length ? API.RADAR.filter(it => radarBadges.includes(it.badge)) : [];
+    if(radarItems.length){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mst-pill';
+      b.dataset.mstRadar = '1';
+      b.textContent = `🧭 破題雷達 (${radarItems.length})`;
+      b.addEventListener('click', ()=>{
+        openPanel('radar', b, ()=>{
+          panel.innerHTML = `
+            <div class="mst-strip-head">
+              <span class="text-xs font-bold text-[var(--warning)]">🧭 本節考場訊號：草稿倒推 vs 考卷滿分骨架</span>
+              <button type="button" class="mst-strip-close">收合 ✕</button>
+            </div>
+            <div class="space-y-3">${radarItems.map(API.radarCardHTML).join('')}</div>`;
+          const cl = panel.querySelector('.mst-strip-close');
+          if(cl) cl.addEventListener('click', collapsePanel);
+        });
+      });
+      row.appendChild(b);
+    }
+
+    // 4) Jump to Mind Map button
+    if(cfg.nodes && cfg.nodes.length){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mst-pill mst-pill-map';
+      b.textContent = '🗺️ 在腦圖看血緣';
+      b.addEventListener('click', ()=> open({ tab:'map', node:cfg.nodes[0] }));
+      row.appendChild(b);
+    }
+
+    strip.appendChild(row);
+    strip.appendChild(panel);
+    return strip;
+  }
+
+  function decorateLecture(mainEl, chId){
+    ensureInit();
+    if(!mainEl) return;
+    mainEl.querySelectorAll('h3[id]').forEach(h3 => {
+      const cfg = SEC_MAP[h3.id];
+      if(!cfg || h3.dataset.mstDone) return;
+      h3.dataset.mstDone = '1';
+      h3.after(buildStrip(h3.id, cfg));
+    });
+
+    if(chId === 'prac'){
+      let cta = mainEl.querySelector('#mstQuizCta');
+      const ok = readQuizCorrectCount();
+      if(!cta){
+        const h2 = mainEl.querySelector('h2');
+        if(h2){
+          cta = document.createElement('div');
+          cta.id = 'mstQuizCta';
+          cta.setAttribute('role', 'button');
+          cta.setAttribute('tabindex', '0');
+          cta.innerHTML = `
+            <div>
+              <div class="cta-title">🏋️ Ch2–4 選刀反射特訓：<span id="mstQuizCtaCnt">已答對 ${ok} / 12</span></div>
+              <div class="cta-sub">先練「看證明題幹 3 秒選出正確定理」，再刷題對答案最有效！</div>
+            </div>
+            <span class="cta-btn">去特訓 →</span>`;
+          cta.addEventListener('click', ()=> open({ tab:'quiz' }));
+          cta.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open({ tab:'quiz' }); } });
+          h2.after(cta);
+        }
+      } else {
+        const cnt = cta.querySelector('#mstQuizCtaCnt');
+        if(cnt) cnt.textContent = `已答對 ${ok} / 12`;
+      }
+    }
+
+    syncInline(mainEl);
+  }
+
+  function open(target){
+    const studioBtn = document.querySelector('#tabs button[data-id="studio"]');
+    if(studioBtn) studioBtn.click();
+    ensureInit();
+    const t = target || {};
+    API.switchMainTab(t.tab || 'map');
+    if(t.node) API.selectNode(t.node);
+    if(t.lab) API.jumpToLab(t.lab);
+  }
+
+  function guessNode(){
+    const mainEl = document.getElementById('main');
+    const activeTab = document.querySelector('#tabs button.on');
+    const chId = activeTab ? activeTab.dataset.id : '';
+    if(mainEl && chId && chId.startsWith('ch')){
+      const hs = [...mainEl.querySelectorAll('h3[id]')];
+      let picked = null;
+      for(const h of hs){
+        const cfg = SEC_MAP[h.id];
+        if(cfg && cfg.nodes && cfg.nodes.length && h.getBoundingClientRect().top < 140){
+          picked = cfg.nodes[0];
+        }
+      }
+      if(picked) return picked;
+    }
+    return { ch1:'tri', ch2:'aoc', ch3:'bw', ch4:'ivt', ch5:'deriv', ch6:'rolle' }[chId] || 'aoc';
+  }
+
+  // Bind PiP shortcut button (#refMstBtn)
+  const refMstBtn = document.getElementById('refMstBtn');
+  if(refMstBtn){
+    refMstBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      open({ tab:'map', node: guessNode() });
+    });
+  }
+
+  return { mountStudio, decorateLecture, open };
+})();
 </script>
 <script>
 /* ===== 共用繪圖工具 ===== */
@@ -8059,6 +10461,8 @@ FIG.snell=h=>{
     syncDockContext(id);
     syncAllPracUI();
     syncToggleLabel();
+    document.body.classList.toggle('mst-on',id==='studio');
+    if(window.MST){try{if(id==='studio')window.MST.mountStudio(main.querySelector('#mstHost'));else window.MST.decorateLecture(main,id);}catch(e){console.error(e)}}
     if(scrollToId){
       const tgt=document.getElementById(scrollToId);
       if(tgt)setTimeout(()=>tgt.scrollIntoView({behavior:'smooth'}),20);
