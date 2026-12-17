@@ -213,6 +213,99 @@ main{max-width:1080px;padding:20px 22px 90px}
 .nav-links{overflow-x:auto;min-width:0;scrollbar-width:none}
 .nav-links::-webkit-scrollbar{display:none}
 @media print{nav.topbar{display:none}}
+
+/* ==================== 48h DSE SPRINT & HISTORY MODULE ==================== */
+@media(min-width:900px){.nav-tab{padding:7px 8px;font-size:calc(12px*var(--fs))}.brand-btn{font-size:calc(13.5px*var(--fs));padding:5px 6px}.cn-toggle{padding:5px 9px;font-size:calc(12px*var(--fs))}}
+.nav-tab.sprint-tab{color:#b91c1c;background:#fef2f2}
+.nav-tab.sprint-tab:hover{background:#fee2e2}
+.nav-tab.sprint-tab.active{background:#dc2626;color:#fff}
+.cta-sprint{border:1px solid rgba(255,255,255,.32);background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff;padding:11px 20px;border-radius:14px;font-size:calc(14.5px*var(--fs));font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(220,38,38,.3);transition:transform .12s}
+.cta-sprint:hover{transform:translateY(-1px);filter:brightness(1.06)}
+
+.sprint-home-banner{margin-top:16px;background:linear-gradient(135deg,#fff1f2,#fff7ed);border:2px solid #fecdd3;border-left:7px solid #dc2626;border-radius:18px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.sprint-home-banner h3{margin:0;font-size:calc(17.5px*var(--fs));color:#991b1b}
+.sprint-home-banner p{margin:4px 0 0;font-size:calc(13.5px*var(--fs));color:#475569}
+.sprint-home-btns{display:flex;flex-wrap:wrap;gap:8px}
+.sprint-home-btns button{border:0;border-radius:12px;padding:9px 15px;font-size:calc(13.5px*var(--fs));font-weight:800;cursor:pointer;min-height:44px}
+.sprint-home-btns .sh-main{background:#dc2626;color:#fff}
+.sprint-home-btns .sh-sub{background:#fff;color:#991b1b;border:1px solid #fca5a5}
+
+.sp-hud{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(20,30,60,.04)}
+.sp-hud-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.sp-hud-stats{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:calc(14px*var(--fs));font-weight:700}
+.sp-hud-stats b{color:#dc2626}
+.sp-hud-bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:10px}
+.sp-hud-fill{height:100%;background:linear-gradient(90deg,#dc2626,#f59e0b,#16a34a);width:0%;transition:width .25s}
+.sp-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.sp-kpi-box{background:#fff;border:1px solid var(--line);border-top:4px solid var(--kc,#dc2626);border-radius:12px;padding:11px 14px}
+.sp-kpi-box .sk-top{display:flex;justify-content:space-between;align-items:center;font-size:calc(13px*var(--fs));font-weight:800;color:var(--kc,#dc2626)}
+.sp-kpi-box .sk-sub{font-size:calc(12.5px*var(--fs));color:var(--mut);margin-top:3px}
+
+.sp-table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow-x:auto;box-shadow:0 2px 10px rgba(20,30,60,.04)}
+table.sp-tbl{width:100%;border-collapse:collapse;min-width:720px;font-size:calc(13.5px*var(--fs))}
+table.sp-tbl th{background:#f8fafc;color:var(--mut);text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:calc(12.5px*var(--fs));font-weight:700}
+table.sp-tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.sp-tbl tr:last-child td{border-bottom:0}
+table.sp-tbl tr.sp-done{opacity:.58;background:#f8fafc}
+table.sp-tbl tr.sp-done .sp-name-btn{text-decoration:line-through}
+.sp-chk{width:20px;height:20px;accent-color:#16a34a;cursor:pointer}
+.sp-badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:calc(11.5px*var(--fs));font-weight:800;white-space:nowrap}
+.sp-p0{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+.sp-p1{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+.sp-p2{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe}
+.sp-p3{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+.sp-name-btn{border:0;background:transparent;padding:0;text-align:left;font-weight:700;font-size:calc(14px*var(--fs));color:#1d4ed8;cursor:pointer}
+.sp-name-btn:hover{text-decoration:underline}
+.sp-ch-pill{border:1px solid var(--line);background:#f8fafc;color:var(--ink);border-radius:8px;padding:4px 9px;font-size:calc(12px*var(--fs));font-weight:700;cursor:pointer;white-space:nowrap}
+.sp-ch-pill:hover{border-color:#2563eb;color:#2563eb;background:#eef2ff}
+
+.sp-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;margin-top:16px}
+.sp-plan-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--pc,#dc2626);border-radius:16px;padding:16px 18px}
+.sp-plan-card h4{margin:4px 0 8px;font-size:calc(16.5px*var(--fs));color:var(--ink)}
+.sp-plan-card ol,.sp-plan-card ul{margin:0;padding-left:20px;font-size:calc(13.5px*var(--fs));color:#334155}
+.sp-plan-card li{margin:6px 0}
+.sp-plan-tag{font-size:calc(12px*var(--fs));font-weight:800;color:var(--pc,#dc2626);letter-spacing:.4px}
+.sp-plan-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sp-plan-actions button{border:1px solid var(--line);background:#f8fafc;color:var(--ink);border-radius:9px;padding:6px 11px;font-size:calc(12.5px*var(--fs));font-weight:700;cursor:pointer;min-height:40px}
+.sp-plan-actions button:hover{border-color:var(--pc,#dc2626);color:var(--pc,#dc2626)}
+
+.sp-card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--sc,#dc2626);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 2px 8px rgba(20,30,60,.04)}
+.sp-card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.sp-card-head h4{margin:4px 0 0;font-size:calc(17px*var(--fs));color:var(--ink);line-height:1.3}
+.sp-card-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sp-done-btn{border:1px solid var(--line);background:#f8fafc;color:var(--ink);border-radius:10px;padding:6px 12px;font-size:calc(12.5px*var(--fs));font-weight:700;cursor:pointer;min-height:40px}
+.sp-done-btn.is-done{background:#16a34a;color:#fff;border-color:#16a34a}
+.sp-formula-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.sp-formula-chip{background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:6px 11px;font-size:calc(13.5px*var(--fs));color:#1e293b}
+.sp-formula-chip b{color:#1d4ed8;margin-right:6px;font-family:-apple-system,sans-serif;font-size:.88em}
+.sp-card ul{margin:0 0 10px;padding-left:20px;font-size:calc(14.5px*var(--fs));color:#2c3547}
+.sp-card li{margin:6px 0}
+
+.hist-toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.hist-toggles{display:flex;flex-wrap:wrap;gap:8px}
+.hist-toggles button{border:1px solid var(--line);background:#f8fafc;color:var(--ink);border-radius:10px;padding:7px 13px;font-size:calc(13px*var(--fs));font-weight:700;cursor:pointer;min-height:42px}
+.hist-toggles button.on-blur{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.hist-toggles button.on-star{background:#d97706;color:#fff;border-color:#d97706}
+.hist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px}
+.hist-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .15s}
+.hist-card.star{border-left:5px solid #f59e0b}
+.hist-card.blur-mode{cursor:pointer}
+.hist-card.blur-mode:hover{border-color:#7c3aed}
+.hist-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;margin-bottom:7px}
+.hist-name{font-weight:800;font-size:calc(15px*var(--fs));color:var(--ink)}
+.hist-meta{display:flex;gap:5px;flex-shrink:0;align-items:center}
+.hist-yr{font-size:calc(12px*var(--fs));font-weight:700;color:#475569;background:#f1f5f9;padding:2px 8px;border-radius:99px}
+.hist-body{font-size:calc(13.5px*var(--fs));color:#334155;line-height:1.55;transition:filter .18s}
+.hist-body.blurred{filter:blur(6px);user-select:none}
+.hist-mcq{margin-top:5px;font-size:calc(12.5px*var(--fs));color:#64748b}
+
+.blind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.blind-card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--ac);border-radius:14px;padding:15px 16px;text-align:left;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.blind-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,30,60,.08)}
+.blind-card h4{margin:4px 0 4px;font-size:calc(16px*var(--fs));color:var(--ink)}
+.blind-card p{margin:0;font-size:calc(13px*var(--fs));color:var(--mut)}
+.qz-seg button.blind-on{background:#dc2626;color:#fff;box-shadow:0 2px 6px rgba(220,38,38,.25)}
+
 </style>
 </head>
 <body>
@@ -223,13 +316,14 @@ main{max-width:1080px;padding:20px 22px 90px}
     <button type="button" class="brand-btn" data-go="home">⚛ Physics Rev</button>
     <div class="nav-links" id="navLinks">
       <button type="button" class="nav-tab active" data-go="home">Home</button>
+      <button type="button" class="nav-tab sprint-tab" data-go="sprint">🔥 Sprint</button>
       <button type="button" class="nav-tab" data-go="c1">1 Motion</button>
       <button type="button" class="nav-tab" data-go="c2">2 Thermal</button>
       <button type="button" class="nav-tab" data-go="c3">3 E&amp;M</button>
       <button type="button" class="nav-tab" data-go="c4">4 Waves</button>
       <button type="button" class="nav-tab" data-go="c5">5 Quantum</button>
       <button type="button" class="nav-tab" data-go="c6">6 Nuclear</button>
-      <button type="button" class="nav-tab quiz-tab" data-go="qz">Quiz &amp; Exam</button>
+      <button type="button" class="nav-tab quiz-tab" data-go="qz">Quiz</button>
     </div>
     <button type="button" class="fsb" id="fsDn" aria-label="Smaller text">A−</button><button type="button" class="fsb" id="fsUp" aria-label="Larger text">A+</button><button type="button" id="cnToggleBtn" class="cn-toggle">Hide 中</button>
   </div>
@@ -249,12 +343,26 @@ main{max-width:1080px;padding:20px 22px 90px}
         </p>
         <div class="cover-cta">
           <button type="button" class="cta-primary" data-go="c1">Start Studying Ch 1 →</button>
+          <button type="button" class="cta-sprint" data-go="sprint">🔥 48h DSE Sprint &amp; History</button>
           <button type="button" class="cta-exam" id="coverLaunchExamBtn">🏆 60-Q Random Exam</button>
         </div>
       </div>
     </div>
 
-    <div class="home-sec-title">
+        <div class="sprint-home-banner">
+      <div>
+        <h3>🔥 48h HKDSE (Compulsory + E3 + E4) Gap &amp; History Sprint</h3>
+        <p>Priority Table (P0–P3), Non-DSE Crash Notes, 35-Scientist Recall Blur Mode &amp; 135 Non-DSE MCQs · <b id="homeSprintProgress" style="color:#dc2626;white-space:nowrap"></b>
+          <span class="cn">針對你讀過 DSE（必修＋E3＋E4）的專屬考前急救：緊急程度表、非 DSE 核心考點、35 位物理史遮罩默背與 135 題盲點真題。</span>
+        </p>
+      </div>
+      <div class="sprint-home-btns">
+        <button type="button" class="sh-main" data-go="sprint">Open 48h Sprint →</button>
+        <button type="button" class="sh-sub" data-launch-blind="all">🔥 Drill 135 Blind-Spot MCQs</button>
+      </div>
+    </div>
+
+<div class="home-sec-title">
       <h2>Chapters <span class="cn-inline cn">課程章節</span></h2>
       <span>Tap any chapter to jump directly</span>
     </div>
@@ -279,6 +387,9 @@ main{max-width:1080px;padding:20px 22px 90px}
   <section class="view c5" id="view-c5"></section>
   <section class="view c6" id="view-c6"></section>
 
+  <!-- ==================== VIEW: 48h DSE SPRINT & HISTORY ==================== -->
+  <section class="view" id="view-sprint" style="--ac:#dc2626"></section>
+
   <!-- ==================== VIEW: QUIZ & 60-Q EXAM ==================== -->
   <section class="view" id="view-qz" style="--ac:#0f766e">
     <div class="chh">
@@ -292,6 +403,7 @@ main{max-width:1080px;padding:20px 22px 90px}
     <div class="qz-mode-bar">
       <div class="qz-seg">
         <button type="button" id="qzPracticeBtn" class="on">⚡ Chapter Practice (228)</button>
+        <button type="button" id="qzBlindBtn">🔥 DSE Blind-Spots (135)</button>
         <button type="button" id="qzExamBtn">🏆 60-Q Random Exam</button>
       </div>
     </div>
@@ -920,8 +1032,9 @@ const CH_TITLES = {
   4: 'Ch 4: Waves & Optics', 5: 'Ch 5: Quantum Physics', 6: 'Ch 6: Atoms, Nuclear & Particles'
 };
 const LETTERS = ['A','B','C','D','E'];
-let qzMode = 'practice'; // 'practice' | 'exam'
+let qzMode = 'practice'; // 'practice' | 'blind' | 'exam'
 let qzCh = 1;
+let qzBlindCh = 'all';
 let qzFilter = 'all';
 let activeQs = [];
 let userSel = {};
@@ -959,7 +1072,9 @@ function mkQ(ch,item){
   return {ch:ch,q:item[0],opts:opts,ans:ans,cn:item[3],en:item[4]};
 }
 function loadQuizDeck(mode, chNum, doShuffle){
-  qzMode = mode; if(chNum) qzCh = chNum;
+  qzMode = mode;
+  if(mode === 'practice' && chNum) qzCh = chNum;
+  if(mode === 'blind' && chNum !== undefined && chNum !== null) qzBlindCh = chNum;
   userSel = {}; examDone = false; qzFilter = 'all';
   stopTimer(); timerSec = 60 * 60; updateTimerText();
   document.getElementById('examSummary').classList.remove('show');
@@ -972,14 +1087,24 @@ function loadQuizDeck(mode, chNum, doShuffle){
       pool = pool.concat(picked);
     }
     activeQs = shuffle(pool);
+  } else if(mode === 'blind'){
+    let pool = [];
+    const chs = qzBlindCh === 'all' ? [5,6,2,3,4,1] : [+qzBlindCh];
+    chs.forEach(c => {
+      SPRINT_DATA.blindIndices[c].forEach(idx => {
+        if(MERGED_QUIZ_BANK[c][idx]) pool.push(mkQ(c, MERGED_QUIZ_BANK[c][idx]));
+      });
+    });
+    activeQs = doShuffle ? shuffle(pool) : pool;
   } else {
     let list = MERGED_QUIZ_BANK[qzCh].map(item => mkQ(qzCh,item));
     activeQs = doShuffle ? shuffle(list) : list;
   }
 
   document.getElementById('qzPracticeBtn').className = mode === 'practice' ? 'on' : '';
+  document.getElementById('qzBlindBtn').className = mode === 'blind' ? 'blind-on' : '';
   document.getElementById('qzExamBtn').className = mode === 'exam' ? 'exam-on' : '';
-  document.getElementById('qzChTabs').style.display = mode === 'practice' ? 'flex' : 'none';
+  document.getElementById('qzChTabs').style.display = (mode === 'practice' || mode === 'blind') ? 'flex' : 'none';
   document.getElementById('timerWrap').style.display = mode === 'exam' ? 'inline' : 'none';
   document.getElementById('qzTimerBtn').style.display = mode === 'exam' ? 'inline-block' : 'none';
   document.getElementById('qzSubmitBtn').style.display = mode === 'exam' ? 'inline-block' : 'none';
@@ -993,9 +1118,17 @@ function loadQuizDeck(mode, chNum, doShuffle){
 
 function renderChTabs(){
   const wrap = document.getElementById('qzChTabs');
-  wrap.innerHTML = [1,2,3,4,5,6].map(c =>
-    `<button type="button" data-qch="${c}" class="${c===qzCh?'on':''}">${CH_TITLES[c]} (${MERGED_QUIZ_BANK[c].length})</button>`
-  ).join('');
+  if(qzMode === 'blind'){
+    const tot = Object.values(SPRINT_DATA.blindIndices).reduce((a,b)=>a+b.length, 0);
+    wrap.innerHTML = `<button type="button" data-qch="all" class="${qzBlindCh==='all'?'on':''}">🔥 All Non-DSE (${tot})</button>` +
+      [5,6,2,3,4,1].map(c =>
+        `<button type="button" data-qch="${c}" class="${String(qzBlindCh)===String(c)?'on':''}">Ch ${c} (${SPRINT_DATA.blindIndices[c].length})</button>`
+      ).join('');
+  } else {
+    wrap.innerHTML = [1,2,3,4,5,6].map(c =>
+      `<button type="button" data-qch="${c}" class="${c===qzCh?'on':''}">${CH_TITLES[c]} (${MERGED_QUIZ_BANK[c].length})</button>`
+    ).join('');
+  }
 }
 
 function updateFilterUI(){
@@ -1003,7 +1136,7 @@ function updateFilterUI(){
 }
 
 function applyFilter(){
-  const rev = qzMode === 'practice' || examDone;
+  const rev = qzMode !== 'exam' || examDone;
   document.querySelectorAll('.qq').forEach(card => {
     const i = +card.dataset.qi, sel = userSel[i], isAns = sel !== undefined;
     const isWrong = isAns && rev && sel !== activeQs[i].ans;
@@ -1024,7 +1157,7 @@ function buildOptsHtml(item, qi, sel, rev){
 }
 
 function renderQuestions(){
-  const rev = qzMode === 'practice' || examDone;
+  const rev = qzMode !== 'exam' || examDone;
   document.getElementById('qzList').innerHTML = activeQs.map((item, i) => {
     const sel = userSel[i], showExp = rev && sel !== undefined;
     const mark = sel === item.ans ? '✅ 正確 Correct · ' : `❌ 正確答案 Correct Answer: ${LETTERS[item.ans]} · `;
@@ -1043,7 +1176,7 @@ function renderQuestions(){
 }
 
 function renderGrid(){
-  const rev = qzMode === 'practice' || examDone;
+  const rev = qzMode !== 'exam' || examDone;
   document.getElementById('qzGrid').innerHTML = activeQs.map((item, i) => {
     const sel = userSel[i];
     let cls = '';
@@ -1054,7 +1187,7 @@ function renderGrid(){
 
 function updateStats(){
   const tot = activeQs.length, keys = Object.keys(userSel), ans = keys.length;
-  const rev = qzMode === 'practice' || examDone;
+  const rev = qzMode !== 'exam' || examDone;
   let cor = 0;
   if(rev) keys.forEach(k => { if(userSel[k] === activeQs[k].ans) cor++; });
   document.getElementById('stAns').textContent = `${ans} / ${tot}`;
@@ -1083,6 +1216,321 @@ function submitExam(){
   window.scrollTo(0, 0);
 }
 
+
+/* ==================== 48h DSE SPRINT & HISTORY CONTROLLER ==================== */
+const SPRINT_DATA = {"blindIndices": {"1": [12, 22, 23, 27, 32, 33, 34, 35, 36, 37], "2": [4, 6, 7, 9, 10, 12, 13, 15, 16, 17, 18, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37], "3": [6, 7, 8, 11, 12, 13, 14, 15, 16, 19, 21, 26, 30, 31, 32, 33, 34, 35], "4": [3, 6, 7, 16, 17, 18, 19, 24, 25, 26, 27, 30, 32, 33, 34, 35, 36, 37], "5": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37], "6": [1, 5, 6, 8, 9, 10, 11, 14, 15, 17, 18, 19, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]}, "items": [{"id": "s1", "tier": "P0", "ch": "c5", "chNum": 5, "mins": 35, "en": "Photoelectric Effect & Compton Scattering", "cn": "光電效應與康普頓散射", "dse": "❌ DSE E2 未選 ＋ 大學專屬", "summary": "E = 1240/λ, K_max = hν − φ = eV₀, SPF 30 (29/30 UV); Compton λ′−λ = (h/mₑc)(1−cosφ)", "formulas": [["Photon Energy", "E = hν = hc/λ &nbsp;|&nbsp; E(eV) = 1240 / λ(nm)"], ["Photoelectric", "K<sub>max</sub> = eV₀ = hν − φ (ν ≥ ν_c = φ/h)"], ["Compton Shift", "λ′ − λ = (h / mₑc)(1 − cos φ) ⇒ λ′ &gt; λ"]], "bullets": [["<b>Frequency ν</b> alone decides threshold (ν ≥ ν_c = φ/h) and electron K_max; <b>Intensity I</b> decides ONLY the number of photoelectrons per second.", "入射光頻率單獨決定是否逸出與最大動能；光強只改變每秒光電子數目（光電流），絕不改變 K_max！"], ["Classical E&amp;M fails because it predicts bright low-frequency light should shake electrons free — contradicted by experiment. Classical light = <b>coherent state</b> of many photons.", "古典波動論誤以為提高光強就能打出電子而失敗；古典光是大量光子的相干態。"], ["<b>SPF 30 sunscreen</b> blocks 29/30 of high-energy UV photons (that break DNA bonds) while letting visible light through. Class example: 550 nm green (2.25 eV) cannot eject e⁻ from Na (φ = 2.3 eV); 300 nm UV (4.13 eV) gives K_max = 1.83 eV.", "SPF 30 阻擋 29/30 傷 DNA 的高能紫外光同時透可見光；550 nm 綠光打不出鈉的電子。"], ["<b>Compton scattering</b>: photon is <i>scattered</i> (not absorbed!), transfers energy &amp; momentum to an electron so λ′ &gt; λ — proves photons carry discrete momentum <b>p = h/λ</b>.", "康普頓散射中光子被散射而非吸收，能量降低故波長變長 λ′ &gt; λ，直接證實光子具離散動量 p = h/λ。"]], "trap_en": "Photoelectric = photon ABSORBED; Compton = photon SCATTERED (λ′ > λ). Doubling light intensity NEVER doubles K_max or stopping potential V₀!", "trap_cn": "光電效應＝光子被吸收；康普頓＝光子被散射且波長變長。光強加倍絕不會令 K_max 或截止電壓加倍！"}, {"id": "s2", "tier": "P0", "ch": "c5", "chNum": 5, "mins": 30, "en": "Double-Slit, de Broglie Waves, Wavefunction & Uncertainty", "cn": "單粒子雙縫、德布羅意波、波函數與海森堡不確定性", "dse": "❌ DSE E2 未選 ＋ 大學專屬", "summary": "λ = h/mv (λ_p = λ_e/1836), |ψ₁+ψ₂|², Δx·Δp ≥ ħ/2, E = ħω, p = ħk", "formulas": [["de Broglie &amp; Links", "λ = h/p = h/(mv) &nbsp;|&nbsp; E = ħω, p = ħk (ħ = 1.05×10⁻³⁴ J·s)"], ["Heisenberg", "Δx · Δp ≥ ħ / 2 &nbsp;|&nbsp; P(a ≤ x ≤ b) = ∫|ψ(x,t)|² dx"]], "bullets": [["<b>Single-photon / electron double slit</b> (Taylor 1909): quanta arrive one-by-one as particle dots yet accumulate into wave interference fringes. Detecting <b>which slit</b> collapses ψ and destroys fringes!", "單粒子逐顆留下點狀痕跡，累積形成明暗干涉條紋；一旦加探測器測量走哪條縫，波函數坍縮、干涉條紋立即消失！"], ["<b>Wavefunction superposition</b>: add amplitudes first, then square: |ψ₁ + ψ₂|². At dark fringes ψ₁ = −ψ₂ → zero probability even though both slits are open.", "先疊加振幅再平方：暗紋處 ψ₁ + ψ₂ = 0，因此機率密度為零。"], ["<b>de Broglie scaling</b>: at equal speed, proton λ_p = λ_e / 1836; tripling speed makes λ become 1/3. Confirmed by 1927 electron crystal diffraction.", "同速下質子質量為電子 1836 倍，故波長為 1/1836；速率變 3 倍則波長變 1/3。"], ["<b>Heisenberg Uncertainty</b>: narrow localized spike (tiny Δx) forces huge Δp; widely extended sinusoidal plane wave has sharp momentum (tiny Δp) but huge Δx.", "波包越窄（Δx 極小）動量越不確定（Δp 極大）；無限延伸平面波則動量精準（Δp 極小）、位置最不確定。"]], "trap_en": "Asking 'which slit did the electron go through?' is meaningless without a detector; placing a slit detector collapses ψ into a classical two-band pattern.", "trap_cn": "未觀測時不能說電子只走某一縫；加裝路徑探測器會使干涉完全消失變成兩條亮帶。"}, {"id": "s3", "tier": "P0", "ch": "c5", "chNum": 5, "mins": 25, "en": "Bohr Atom & Hydrogen-Like Spectra", "cn": "玻爾原子模型與類氫光譜計算", "dse": "❌ DSE E2 未選", "summary": "2πr = nλ → E_{n,Z} = −13.6 Z²/n² eV; Lyman (n=1 UV), Balmer (n=2 Vis), Paschen (n=3 IR)", "formulas": [["Standing-Wave Orbit", "2πr = nλ = nh/(mv) &nbsp;⇒&nbsp; r_n ∝ n²"], ["Energy Levels", "E<sub>n,Z</sub> = −13.6 Z² / n² eV &nbsp;|&nbsp; hν = E_m − E_n"]], "bullets": [["<b>Why Rutherford's model failed</b>: classically, an orbiting accelerating electron continuously radiates EM waves and collapses into the nucleus in a tiny fraction of a second.", "盧瑟福有核模型致命傷：按古典電磁學，繞核加速電子會不斷輻射能量並瞬間墜入原子核。"], ["<b>Hydrogen series</b>: transitions ending at <b>n = 1 → Lyman (UV)</b>; <b>n = 2 → Balmer (Visible)</b>; <b>n = 3 → Paschen (IR)</b>. Example: n = 2 → 1 emits ΔE = 10.2 eV → λ = 1240/10.2 ≈ <b>121.6 nm (UV Lyman)</b>.", "躍遷終點 n=1 萊曼（紫外）、n=2 巴爾末（可見）、n=3 帕申（紅外）；n=2→1 放 10.2 eV（121.6 nm）。"], ["<b>Class exam problem (Z²)</b>: highest-energy photon (n = ∞ → 1) of a hydrogen-like ion has λ = 5.698 nm → E = 1240/5.698 ≈ 217.6 eV = 13.6 Z² → <b>Z = 4</b>!", "講義必背例題：類氫離子最高能量光子（n=∞→1）波長 5.698 nm → E = 217.6 eV = 13.6 Z² → Z = 4！"], ["At large n, energy levels pack tightly together, recovering classical continuity (correspondence principle).", "當主量子數 n 很大時相鄰能級極密集，過渡到古典連續能譜。"]], "trap_en": "Don't forget the Z² factor for hydrogen-like ions (He⁺ Z=2, Li²⁺ Z=3, Be³⁺ Z=4)! And ionization energy from n=1 is +13.6 Z² eV.", "trap_cn": "類氫離子一定要乘 Z²！從基態 n=1 電離（最高能躍遷）的能量就是 13.6 Z² eV。"}, {"id": "s4", "tier": "P0", "ch": "c5", "chNum": 5, "mins": 25, "en": "Quantum Spin, Stern–Gerlach & Schrödinger's Cat", "cn": "量子自旋、史特恩–革拉赫實驗與薛丁格的貓", "dse": "❌ 100% 大學專屬（連 E2 都沒有！）", "summary": "2 discrete spots (S_z = ±1), |→⟩ = (|↑⟩+|↓⟩)/√2, 10,000 → 5,000 → 2,500 → 1,250", "formulas": [["State &amp; Probability", "|Ψ⟩ = α|↑⟩ + β|↓⟩ &nbsp;⇒&nbsp; P(↑) = α², P(↓) = β² (α²+β² = 1)"], ["x-Basis Change", "|→⟩ = (|↑⟩ + |↓⟩)/√2 &nbsp;|&nbsp; |←⟩ = (|↑⟩ − |↓⟩)/√2"]], "bullets": [["<b>Stern–Gerlach experiment</b>: neutral silver atoms in an <i>inhomogeneous</i> B-field (F_z ≈ μ_z ∂B_z/∂z) split into <b>exactly 2 discrete spots</b> (S_z = ±1), not a continuous band → direct proof of spin quantization.", "中性銀原子穿過「非均勻」磁場分裂成剛好兩個離散亮點（而非連續帶），直接證明自旋量子化！"], ["<b>Same-axis vs Orthogonal measurement</b>: once collapsed to |↑⟩, repeating SG-z gives <b>100% |↑⟩</b>; passing into orthogonal SG-x gives <b>50% |→⟩, 50% |←⟩</b> and <b>erases prior z-spin information</b>.", "同軸立即重測機率 100%；正交軸（z→x 或 x→z）永遠 50/50 並徹底抹去先前軸的狀態資訊！"], ["<b>Must-know class chain</b>: 10,000 |z↑⟩ → SG-x (select →) → SG-z (select ↓) → SG-x (select →) gives <b>10,000 → 5,000 → 2,500 → 1,250</b>! Also practice α = √3/2 → P(↑) = (√3/2)² = <b>75%</b>.", "課堂必考連環過濾：每過一級正交 SG 乘 ½（10,000→5,000→2,500→1,250）；係數平方才是機率（(√3/2)² = 75%）。"], ["<b>Schrödinger's cat</b>: |cat⟩ = α|dead⟩ + β|alive⟩ illustrates superposition before observation and measurement collapse.", "薛丁格的貓凸顯「觀測前處於疊加態、觀測後坍縮為單一結果」的量子弔詭。"]], "trap_en": "Probability is α² (SQUARED amplitude), NOT α! And remember SG requires an INHOMOGENEOUS magnetic field (∂B_z/∂z ≠ 0) to deflect neutral magnetic dipoles.", "trap_cn": "機率一定要把係數「平方」（α²）！且 SG 實驗必須是非均勻磁場才會對中性磁偶極施力偏折。"}, {"id": "s5", "tier": "P0", "ch": "c6", "chNum": 6, "mins": 35, "en": "Four Fundamental Forces, Antiparticles & Standard Model", "cn": "四種基本力、反粒子（狄拉克之海）與標準模型（夸克/輕子/色荷）", "dse": "❌ 100% 大學專屬（DSE 完全無）", "summary": "Strong > EM > Weak (β decay, W±/Z⁰) > Gravity; Pair prod. ≥ 1.022 MeV; p=uud, n=udd; QCD R,G,B", "formulas": [["4 Forces Strength", "Strong (1, gluon) &gt; EM (10⁻², γ) &gt; Weak (10⁻⁵, W± 80.4 / Z⁰ 91.2 GeV) &gt; Gravity (10⁻³⁸)"], ["Pair Production", "γ → e⁻ + e⁺ requires E ≥ 2mₑc² = <b>1.022 MeV</b> &nbsp;|&nbsp; Annihilation: e⁻ + e⁺ → 2γ"], ["Quark Charges", "u, c, t = +2/3 e &nbsp;|&nbsp; d, s, b = −1/3 e &nbsp;⇒&nbsp; <b>p = uud (+1), n = udd (0)</b>"]], "bullets": [["<b>Weak interaction</b> (W± 80.4 GeV, Z⁰ 91.2 GeV, range ~0.01 fm, spin 1) governs <b>beta decay</b>. Electroweak unification ~100 GeV; GUT ~10¹⁹ GeV. Graviton (hypothetical) has spin 2.", "弱作用力（W± / Z⁰ 玻色子，力程 ~0.01 fm）負責 β 衰變；假想引力子自旋為 2，其餘規範玻色子自旋為 1。"], ["<b>Dirac Sea &amp; Positron</b>: Dirac (1920s) predicted negative-energy sea; a ≥1.022 MeV photon lifts an e⁻ leaving a +hole = <b>positron</b> (Anderson 1932). Pair production needs a nearby nucleus for momentum conservation.", "狄拉克之海預言反粒子，安德森 1932 發現正電子；成對產生需 ≥ 1.022 MeV 且須在原子核附近滿足動量守恆。"], ["<b>Leptons (6)</b>: e, μ, τ + 3 neutrinos; spin ½, truly fundamental, <b>NO strong force</b>. <b>Hadrons</b> (feel strong force, made of quarks): <b>Mesons</b> = q q̄ (integer spin, e.g. π, K, J/ψ) vs <b>Baryons</b> = qqq (half-integer spin, e.g. p, n, Δ⁺⁺, Ω⁻).", "輕子（6 種）自旋 ½、無內部結構且不受強力；強子由夸克構成——介子 q q̄（整數自旋）、重子 qqq（半整數自旋）。"], ["<b>6 Quark Flavors &amp; Color Charge (QCD)</b>: u, d, s, c, b, t. Color charge (R, G, B) resolves the <b>Pauli exclusion paradox</b> for Δ⁺⁺ (uuu) and Ω⁻ (sss) with 3 parallel spins, and enforces <b>quark confinement</b> (only color-neutral 'white' hadrons exist; gluons swap quark colors).", "色荷（紅綠藍）解決 Δ⁺⁺(uuu) 與 Ω⁻(sss) 看似違反包立不相容原理的難題，並導致夸克禁閉（無孤立夸克）。"], ["<b>Accelerators &amp; Detectors</b>: Linear (SLAC) vs Cyclic — Cyclotron (Lawrence 1930) &amp; Synchrotron (27 km LHC at CERN); underground neutrino detectors: Super-Kamiokande (Japan) &amp; <b>JUNO</b> (Jiangmen, China).", "直線（SLAC）vs 環形（勞倫斯 1930 迴旋加速器、CERN LHC 同步加速器）；地下中微子偵測器：超級神岡與中國江門 JUNO。"]], "trap_en": "Don't swap Mesons vs Baryons or Proton vs Neutron! Meson = 2 (q q̄, integer spin); Baryon = 3 (qqq, half-integer spin). Proton = uud (+1), Neutron = udd (0). Leptons NEVER feel the strong force.", "trap_cn": "切勿搞混：介子 2 顆（q q̄ 整數自旋）、重子 3 顆（qqq 半整數自旋）；質子 uud、中子 udd；輕子不受強核力！"}, {"id": "s6", "tier": "P0", "ch": "c6", "chNum": 6, "mins": 25, "en": "Fusion Engineering & Radiation Units/Sources", "cn": "核融合工程細節與輻射劑量／天然輻射數據", "dse": "⚠️ 遠超 DSE E3 & E4 深度", "summary": "D+T (17.59 MeV → 14 MeV n), Lawson nτ ≥ 10²⁰, Tokamak vs Inertial, Li blanket; rem = rad×Q (α Q=20), K-40 4300 Bq, Radon-222", "formulas": [["D–T Energy Split", "D + T → ⁴He (3.5 MeV) + n (<b>14 MeV</b>) &nbsp;[Q = 17.59 MeV; n gets 4/5]"], ["Lawson &amp; Li Blanket", "nτ ≥ 10²⁰ s/m³ &nbsp;|&nbsp; n + ⁶Li → ⁴He + T (heat + Tritium breeding)"], ["Dose Units", "rem = rad × Q &nbsp;|&nbsp; 1 Sv = 100 rem &nbsp;|&nbsp; 1 Gy = 100 rad (α: Q = 20)"]], "bullets": [["<b>Why neutron gets ~14 MeV of 17.59 MeV</b>: equal &amp; opposite momenta ⇒ KE = p²/(2m) ∝ 1/m. Since m(⁴He) ≈ 4 m(n), neutron takes 4/5 ≈ <b>14 MeV</b> (escapes B-field!) while charged ⁴He (3.5 MeV) stays &amp; heats plasma.", "由動量守恆得動能反比於質量：⁴He 質量約中子 4 倍，故中子帶走 4/5 ≈ 14 MeV 並逃出磁場，⁴He 留住加熱電漿。"], ["<b>Magnetic vs Inertial Confinement</b>: <b>Tokamak</b> (JET, ITER) combines toroidal + poloidal B → twisted <b>helical field</b>. <b>Inertial</b> hits a 1 mm fuel pellet with focused lasers (τ ~ 10⁻¹¹–10⁻⁹ s, huge n).", "托卡馬克結合環向＋極向磁場形成螺旋磁場籠；慣性約束以雷射轟擊 1 mm 靶丸（極短時間極高密度）。"], ["<b>~1 m Molten Lithium blanket</b>: stops escaping 14 MeV neutrons for heat AND breeds scarce Tritium fuel. Pros: abundant fuel, no meltdown, non-radioactive He; Cons: neutron structural damage &amp; <b>limited He for superconducting magnets</b>.", "1 m 液態鋰包層兼顧吸熱與增殖氚；挑戰為中子損傷器壁及超導磁鐵液氦有限。"], ["<b>Exact Radiation Numbers (Ch 6 MCQs!)</b>: Q factors: X/γ/β = <b>1</b>, n/p = <b>10</b>, α = <b>20</b>. Worker limit: <b>20 mSv (2 rem)/yr</b> (5-yr avg, max 30 mSv/yr). Lethal 50% untreated ≈ <b>300 rem</b>. Largest natural internal radioactivity: <b>K-40</b> (~0.0164 g → <b>~4,300 Bq</b>, also in KCl salt); <b>Radon-222 (Z=86)</b> = #2 lung cancer overall &amp; #1 in non-smokers. Heavy water = <b>D₂O</b>.", "必背數據：α 品質因數 Q=20；工作人員限值 20 mSv/年（單年上限 30 mSv）；人體最大天然放射源 K-40（~4300 Bq）；非吸煙者肺癌頭號元兇氡-222（Z=86）；重水 D₂O。"]], "trap_en": "Neutron shielding requires hydrogen-rich water or concrete (NOT lead/paper!). And 1 rem = 0.01 Sv, so 2 rem/yr = 20 mSv/yr.", "trap_cn": "屏蔽中子要用含氫的水或混凝土（不是鉛板！）；注意 1 Sv = 100 rem，所以 2 rem = 20 mSv。"}, {"id": "s7", "tier": "P0", "ch": "c2", "chNum": 2, "mins": 30, "en": "1st & 2nd Laws of Thermodynamics, Carnot Cycle, Entropy & COP", "cn": "熱力學第一／第二定律、卡諾循環、T–S 圖、熵與冰箱 COP", "dse": "❌ DSE 明確剔除（ΔU=Q−W、熵、卡諾）", "summary": "ΔU = Q − W, W = ∫p dV, η = 1 − T_C/T_H (K!), T–S rectangle, ΔS = Q/T, COP = T_C/(T_H − T_C)", "formulas": [["1st Law &amp; Work", "ΔU = Q − W &nbsp;|&nbsp; W = ∫p dV (clockwise p–V loop = net work &gt; 0)"], ["Carnot Engine", "η<sub>max</sub> = 1 − T<sub>C</sub> / T<sub>H</sub> &nbsp;(<b>MUST use Kelvin!</b>) &nbsp;|&nbsp; Q<sub>H</sub>/T<sub>H</sub> = Q<sub>C</sub>/T<sub>C</sub>"], ["Entropy &amp; Fridge", "ΔS = Q / T &nbsp;|&nbsp; Ideal Fridge COP = T<sub>C</sub> / (T<sub>H</sub> − T<sub>C</sub>)"]], "bullets": [["<b>Zeroth Law</b>: thermal equilibrium transitivity (thermometers). <b>Isothermal</b> (T const): ideal gas ΔU = 0, Q = W. <b>Adiabatic</b> (Q = 0): ΔU = −W (expansion cools gas).", "第零定律定義同溫；等溫過程理想氣體 ΔU = 0、吸熱全作功；絕熱過程無熱交換（ΔQ = 0）、膨脹降溫。"], ["<b>Carnot 4-step cycle</b>: A→B isothermal expansion (+Q_H), B→C adiabatic expansion (cool), C→D isothermal compression (−Q_C), D→A adiabatic compression (heat). On a <b>T–S diagram</b>, Carnot cycle is a <b>rectangle</b>!", "卡諾循環由兩等溫＋兩絕熱構成，在 T–S 圖上是一個長方形，圍成面積＝淨功 W。"], ["<b>Why 1 reservoir fails</b>: returning along the same isotherm encloses zero p–V area (net work = 0); two temperatures (T_H &gt; T_C) are mandatory by the 2nd Law.", "單一熱源沿同一等溫線壓縮回原點所圍面積為零，無法輸出淨功。"], ["<b>Entropy S</b>: state function — after one full reversible Carnot cycle, <b>ΔS_gas = 0</b>! Isothermal expansion increases S (more spatial positions). For real irreversible processes, ΔS_total ≥ 0.", "熵是狀態函數：完成可逆循環後氣體淨熵變為 0；等溫膨脹微觀態增多故熵增加；真實過程總熵不減。"], ["<b>Refrigerator (Reverse Carnot)</b>: Compressor → Condenser (rejects Q_H) → Expansion valve → Evaporator (absorbs Q_C); ideal COP = T_C / (T_H − T_C). Smaller ΔT gives higher COP.", "冰箱為反向卡諾循環，溫差 T_H − T_C 越小 COP 越高（注意 E3 只教實測 COP，沒教卡諾極限公式！）。"]], "trap_en": "Carnot 0°C to 100°C trap: ALWAYS convert to Kelvin (273.15 K & 373.15 K) ⇒ η_max = 1 − 273/373 ≈ 27% (NOT 100%!).", "trap_cn": "算卡諾效率與 COP 務必轉 Kelvin（+273.15）！0°C 與 100°C 之間的最高效率只有 27%，絕不是 100%！"}, {"id": "s8", "tier": "P1", "ch": "c2", "chNum": 2, "mins": 20, "en": "Thermal Expansion, ZrW₂O₈, Units & Stefan–Boltzmann Law", "cn": "熱膨脹公式與負膨脹材料、熱量單位、斯特藩–玻爾茲曼 T⁴ 定律", "dse": "❌ DSE 無量化膨脹；T⁴ 屬 E1 未選", "summary": "ΔL = αLΔT, β = 3α, asymmetric V(r), ZrW₂O₈ negative expansion, water 4°C, P = σεAT⁴ (2T→16P)", "formulas": [["Expansion", "ΔL = αL₀ΔT &nbsp;|&nbsp; ΔA ≈ 2αAΔT &nbsp;|&nbsp; ΔV ≈ 3αVΔT (β = 3α)"], ["Radiation &amp; Units", "P = σεAT⁴ &nbsp;|&nbsp; 1 cal = 4.184 J, 1 kcal = 4184 J, 1 BTU ≈ 1055 J"]], "bullets": [["<b>Microscopic reason solids expand</b>: interatomic potential V(r) is <b>asymmetric</b> (steep repulsion at short range, gentler attraction at long range) → stronger vibration increases average spacing.", "固體熱脹冷縮的微觀原因：原子間位能曲線 V(r) 不對稱（近距斥力急升、遠距引力緩降），振動加劇使平均間距增大。"], ["<b>Exceptions</b>: <b>ZrW₂O₈</b> (Zirconium tungstate) shows <b>negative thermal expansion</b> from 0.3 K to 1050 K; liquid water contracts 0–4 °C, peaking in density at <b>4 °C</b> so ice floats.", "兩大特例：ZrW₂O₈ 在 0.3–1050 K 熱縮冷脹；水在 0–4 °C 收縮、4 °C 密度最大使冰浮水面。"], ["<b>Stefan–Boltzmann Law</b>: P = σεAT⁴ — doubling absolute temperature T multiplies radiated power by <b>2⁴ = 16×</b>!", "絕對溫度變 2 倍，熱輻射功率暴增 2⁴ = 16 倍！"], ["<b>Temperature &amp; Energy units</b>: °F = (9/5)°C + 32 (e.g., 69 °F ≈ 21 °C); human daily intake ~2000 kcal/day ≈ 100 W; 100 kJ/mol ≈ 1 eV/atom.", "熟記華氏換算與 1 cal = 4.184 J、人體約 100 W。"]], "trap_en": "Diesel truck volume problem uses β (volume coeff, not α)! And check whether a question gives °C or °F before converting.", "trap_cn": "體積膨脹係數 β = 3α，計算油罐車液體膨脹時直接用 β；看到 °F 記得用 C = (F − 32)/1.8。"}, {"id": "s9", "tier": "P1", "ch": "c3", "chNum": 3, "mins": 25, "en": "Capacitors, RC Circuits, CCD, Faraday Cage & Equipotentials", "cn": "電容器、RC 電路、CCD 感光元件、法拉第籠、避雷針與等位面", "dse": "❌ DSE 明確剔除電容與 RC（屬舊 AL）", "summary": "Q = CV, C = ε₀A/d, U = ½CV², τ = RC (63% / 5τ), CCD bucket-brigade, E⊥equipotential, Fe/Fg ≈ 4.17×10⁴²", "formulas": [["Capacitor", "Q = CV &nbsp;|&nbsp; C = ε₀A/d (geometry only!) &nbsp;|&nbsp; U = ½CV²"], ["RC Time Constant", "τ = RC &nbsp;(1τ → 63% charged; ~5τ → full)"]], "bullets": [["<b>Capacitance C</b> depends ONLY on plate geometry &amp; dielectric (independent of Q or V). <b>CCD sensor</b>: photodiodes create e⁻ → stored in pixel capacitors → shifted row-by-row ('bucket brigade') &amp; cryo-cooled to cut noise.", "電容 C 僅取決於幾何與介質；CCD 靠光電二極管＋像素電容儲存電荷並逐行水桶接力讀取。"], ["<b>Equipotentials &amp; Conductors</b>: E-field lines are always <b>⊥ equipotential surfaces</b>; <b>V = 0 does NOT mean E = 0</b> (e.g., midpoint of +q and −q). In static equilibrium, <b>E = 0 inside a conductor</b> → <b>Faraday cage</b> (cars/planes protect from lightning).", "電場線處處垂直等位面；V=0 不保證 E=0；導體靜電平衡內部 E=0（法拉第籠保護車內與機艙）。"], ["<b>Lightning rod 3 steps</b>: (1) sharp tip concentrates E → tip discharge ionizes air; (2) ionized air forms conducting path; (3) wire conducts charge safely to ground. Ink-jet printer deflects charged drops via E.", "避雷針三步：尖端強電場使空氣游離 → 形成導電通道 → 導線安全導入大地。"], ["<b>Exact Ch 3 facts</b>: F_e / F_g ≈ <b>4.17×10⁴²</b> between two electrons; finger spark reaches 40–100 kV but harmless (tiny charge/current); coaxial outer mesh = return loop; Silicon = key semiconductor.", "兩電子電力/重力 ≈ 4.17×10⁴²；門把靜電 4–10 萬伏但電荷極微無害；同軸電纜外網為電流回流路徑；矽是核心半導體。"]], "trap_en": "Two classic traps: (1) Doubling voltage on a capacitor does NOT change C (it doubles Q and quadruples U = ½CV²); (2) Cars protect from lightning because of the metal Faraday cage, NOT the rubber tires!", "trap_cn": "兩大陷阱：(1) 改變電壓不會改變電容 C（只改 Q 與 U）；(2) 汽車防雷靠金屬車殼法拉第籠，不是靠橡膠輪胎！"}, {"id": "s10", "tier": "P1", "ch": "c3", "chNum": 3, "mins": 25, "en": "Magnetic Materials, Helical Motion & Earth's Magnetic Field", "cn": "抗磁／順磁／鐵磁與磁滯、螺旋運動、地磁結構與極光", "dse": "❌ DSE 完全無磁性材料與地磁細節", "summary": "Dia (repel) < Para (attract) < Ferro (domains & hysteresis); Earth 90% outer core, 11.5° tilt, S pole in North, Vatican 1740, Van Allen Auroras", "formulas": [["Parallel Wires &amp; Orbit", "F = μ₀L i₁i₂ / (2πd) &nbsp;|&nbsp; R = mv/(qB), T = 2πm/(qB) (indep. of v!)"]], "bullets": [["<b>Atomic origin of magnetism</b>: electron <b>spin</b> &amp; orbital angular momentum. <b>Diamagnetism</b> (universal, weakest, repelled by BOTH poles); <b>Paramagnetism</b> (weakly attracted); <b>Ferromagnetism</b> (Fe, Ni, Co: domains align irreversibly → <b>hysteresis loop</b> → permanent magnets &amp; hard disks).", "磁性源於電子自旋與軌道運動；抗磁普遍存在且對兩極皆弱排斥；鐵磁具磁疇與不可逆磁滯，可製永久磁鐵與硬碟。"], ["<b>Helical (spiral) motion</b>: if v has components both ⊥ and ∥ to B, charge spirals along B-lines; cyclotron period T = 2πm/(qB) is <b>independent of speed v</b>.", "速度同時有垂直與平行 B 的分量時作螺旋運動；圓周週期 T 與速度無關。"], ["<b>Earth's Magnetic Field (exact numbers!)</b>: <b>~90%</b> liquid-metal outer core + ~10% atmosphere ions; axis tilted <b>11.5°</b>; internal dipole's <b>magnetic S pole is in the Northern Hemisphere</b>!", "地磁約 90% 來自液態外核、傾角 11.5°；因異極相吸，地球內部等效磁鐵的 S 極位在北半球！"], ["<b>Reversals &amp; Auroras</b>: 1740 Vatican mural hematite grains lock in field direction; Mid-Atlantic Ridge seafloor stripes show reversals ~every <b>1 million years</b>. <b>Van Allen belts</b> trap solar ions spiraling into polar air → <b>Auroras</b>.", "1740 梵蒂岡壁畫赤鐵礦與大西洋中洋脊磁條帶記錄地磁每百萬年反轉；范艾倫帶捕獲粒子衝入極區大氣形成極光。"]], "trap_en": "Compass N pole points geographically North ⇒ Earth's internal magnetic SOUTH pole is near the Geographic North Pole!", "trap_cn": "指南針 N 極指地理北方 ⇒ 地球內部等效磁鐵的「南極（S 極）」在地理北極附近！"}, {"id": "s11", "tier": "P1", "ch": "c4", "chNum": 4, "mins": 25, "en": "Beats, String Speed, Fourier, Doppler & Shock Waves", "cn": "拍頻、弦波速公式、傅立葉分析、都卜勒效應與音爆衝擊波", "dse": "❌ DSE 無拍頻/聲學都卜勒/音爆/弦速公式", "summary": "f_beat = |f₁ − f₂|, v = √(τ/ρ), Fourier timbre, f′ = f(v ± v_o)/(v ∓ v_s), Mach cone (M > 1)", "formulas": [["Beats &amp; String", "f<sub>beat</sub> = |f₁ − f₂| &nbsp;|&nbsp; v = √(τ / ρ) &nbsp;(τ tension, ρ linear density)"], ["Doppler Effect", "Toward: f′ = f (v + v<sub>obs</sub>)/(v − v<sub>src</sub>) &nbsp;|&nbsp; Away: f′ = f (v − v<sub>obs</sub>)/(v + v<sub>src</sub>)"]], "bullets": [["<b>Beats</b>: two close frequencies superpose into periodic loudness pulses f_beat = |f₁ − f₂|. Piano tuners adjust until zero beat (256 Hz fork + 3 beats/s → 253 or 259 Hz).", "拍頻等於兩頻率差絕對值；調音師藉此把弦調到拍聲消失。"], ["<b>String speed v = √(τ/ρ)</b>: higher tension τ → faster wave &amp; higher pitch; thicker/denser string ρ → slower &amp; lower pitch. <b>Fourier analysis</b>: any periodic wave = sum of sine waves (explains timbre).", "拉緊弦線（τ↑）波速加快音調升，粗弦（ρ↑）波速慢音調低；任何週期波皆可傅立葉拆成正弦波之和（決定音色）。"], ["<b>Doppler calculation</b>: 700 Hz siren moving toward you at 20 m/s (v = 343) → 700 × 343/(343−20) ≈ <b>743 Hz</b>; receding → <b>661 Hz</b>.", "靠近分母減（頻率升高），遠離分母加（頻率降低）；聲波在空氣中波速本身不變。"], ["<b>Supersonic Shock Waves (M &gt; 1)</b>: constructive pile-up forms a 3D Mach cone (high-pressure cone at bow + low-pressure cone at tail → N-shaped pressure wave / sonic boom).", "超音速飛機形成機頭高壓錐與機尾低壓錐組成的三維衝擊波（地面呈現 N 形氣壓波音爆）。"]], "trap_en": "For a moving source, remember 'Approaching → smaller denominator (v − v_s) → HIGHER frequency f′'; don't confuse 743 Hz vs 661 Hz!", "trap_cn": "聲源靠近時分母要「減」v_s 才會讓頻率變高！波源遠離時分母才「加」v_s。"}, {"id": "s12", "tier": "P1", "ch": "c4", "chNum": 4, "mins": 25, "en": "AR Coating, Rayleigh Scattering, Mirages, 3D Polarization & RGB/CMYK", "cn": "減反射鍍膜、瑞利散射、海市蜃樓、3D 偏振與 RGB/CMYK 色彩", "dse": "❌ DSE 明確剔除薄膜干涉、散射與偏振", "summary": "AR d = λ/(4n), Rayleigh ∝ 1/λ⁴, superior vs inferior mirage, 3D polarizers, RGB additive vs CMYK subtractive, compound lenses", "formulas": [["AR Coating", "d = λ<sub>air</sub> / (4n) &nbsp;(~100 nm → destructive interference of reflections)"], ["Rayleigh Scattering", "I<sub>scattered</sub> ∝ 1 / λ⁴ &nbsp;(blue scatters ~6× more strongly than red)"]], "bullets": [["<b>Anti-Reflective (AR) Coating</b>: thickness λ/(4n) creates a λ/2 round-trip path difference so reflections from top &amp; bottom interfaces cancel destructively.", "減反射鍍膜厚度 λ/(4n) 使上下兩界面反射光相消干涉以消除反光。"], ["<b>Rayleigh Scattering &amp; Dispersion</b>: short-λ blue/violet scatters ~6× stronger than red → blue daytime sky; at sunset thicker air scatters out blue leaving red/orange. Dispersion (n varies with f) splits sunlight into rainbows.", "瑞利散射 ∝ 1/λ⁴ 解釋藍天與紅夕陽；折射率隨頻率變（色散）形成稜鏡分光與彩虹。"], ["<b>Mirages</b>: n_cool &gt; n_warm. <b>Inferior mirage</b> = hot ground below cool air (road shimmer); <b>Superior mirage</b> = warm air sitting OVER cold sea water ('flying ship' elevated above horizon).", "下現蜃景（柏油路下熱上冷）；上現蜃景（冷海上覆暖空氣，形成「飛船」懸空幻象）。"], ["<b>RGB vs CMYK &amp; 3D Polarization</b>: screens emit additive <b>RGB</b> ('false white', eye peaks in yellowish-green, cameras use Bayer filter); printing uses subtractive <b>CMYK</b> (Cyan absorbs Red, Magenta absorbs Green, Yellow absorbs Blue). Modern <b>3D cinema</b> separates left/right views via <b>orthogonal polarizers</b>. <b>Compound lenses</b> reduce spherical &amp; chromatic aberrations.", "螢幕 RGB 加色、印刷 CMYK 減色（青吸紅、洋紅吸綠、黃吸藍）；現代 3D 電影用正交偏振片；複合透鏡降球面像差與色差。"]], "trap_en": "Superior mirage ('flying ship') = WARM air over COLD sea! And remember CMYK absorbs its complement: Cyan absorbs Red, Magenta absorbs Green, Yellow absorbs Blue.", "trap_cn": "上現蜃景（「飛船」）是「上熱下冷」（暖空氣蓋在冷海上）！印刷減色記法：青吸紅、洋紅吸綠、黃吸藍。"}, {"id": "s13", "tier": "P1", "ch": "c4", "chNum": 4, "mins": 20, "en": "Blackbody (Wien), LED, UV Bands, Microwaves/FAST & Dose Table", "cn": "黑體輻射（維恩）、LED 7.5×、UV 三波段、FAST 與醫療劑量表", "dse": "❌ 黑體屬 E1 未選；劑量與 UV 細節超綱", "summary": "Hotter → shorter λ_max; LED 7.5× tungsten (<5% vis); UVA/UVB/UVC; FAST 500 m; Dental 0.005 / Chest 0.1 / Bg 2.4 / CT 6 mSv", "formulas": [["Blackbody Peaks", "37 °C → IR &nbsp;|&nbsp; 3000 K Tungsten (&lt;5% vis) &nbsp;|&nbsp; 5800 K Sun (vis peak)"], ["Dose Ladder (mSv)", "Dental 0.005 &lt; Chest X-ray 0.1 &lt; Aircrew 0.3–3/yr &lt; Background <b>2.4/yr</b> &lt; Chest CT <b>6</b>"]], "bullets": [["<b>Blackbody &amp; Lighting</b>: every object &gt; 0 K radiates thermal EM waves; higher T → shorter peak λ_max (Wien's law). Tungsten bulbs (~2500–3000 K) waste &gt;95% as IR heat; semiconductor <b>LEDs are ~7.5× more efficient</b>.", "溫度越高峰值波長越短；白熾燈可見光 &lt;5%，LED 效率高約 7.5 倍。"], ["<b>UV Bands (exact lecture specs!)</b>: <b>UVA</b> (315–400 nm, 95% sunlight UV, fast tanning/aging, 3.10–3.94 eV); <b>UVB</b> (280–315 nm, 5%, sunburn/skin cancer + <b>Vitamin D</b>, 3.94–4.43 eV); <b>UVC</b> (100–280 nm, <b>germicidal DNA mutation</b>, blocked by atmosphere, 4.43–12.4 eV).", "UVA 佔日光 95% 致黑老化；UVB 致曬傷但合成維他命 D；UVC 最短最能殺菌（被大氣阻擋）。"], ["<b>Radio &amp; Microwaves</b>: AM (~100 kHz–30 MHz, &lt;300 km), FM (88–106 MHz, ~60 km), TV (500–800 MHz); Microwave oven = <b>2.45 GHz (λ = 122 mm)</b>; <b>FAST</b> (Guizhou) = 500 m passive radio astronomy dish.", "AM 傳較遠但音質差、FM ~60 km；微波爐 2.45 GHz；貴州 FAST 口徑 500 m。"], ["<b>Medical X-ray / CT Doses</b>: Dental 0.005 mSv, Chest X-ray 0.1 mSv, Natural background <b>2.4 mSv/yr</b>, Chest CT <b>~6 mSv</b> (~2.5× annual background!).", "胸部 CT 約 6 mSv，約為全球年均自然本底（2.4 mSv/年）的 2.5 倍！"]], "trap_en": "Don't swap UVB vs UVC! UVC is germicidal (water disinfection), while UVB makes Vitamin D and causes sunburn.", "trap_cn": "別搞混：UVC 殺菌淨水，UVB 曬傷＋合成維他命 D，UVA 佔日光 95% 致黑老化！"}, {"id": "s14", "tier": "P2", "ch": "c1", "chNum": 1, "mins": 15, "en": "General Relativity, G Precision, Black Holes, Tidal Locking & AM/FM", "cn": "廣義相對論、G 精度、黑洞/引力波、潮汐鎖定與 AM/FM", "dse": "❌ DSE 完全沒有（除基本萬有引力外）", "summary": "Spacetime curvature & geodesics; r_s = 2GM/c²; G worst uncertainty (2.2×10⁻⁵); Luminet 1979, M87 EHT 2017, LIGO GW150914", "formulas": [["GR → Newton Limits", "v ≪ c, &nbsp; r ≫ r<sub>s</sub> = 2GM/c², &nbsp; quasi-static field"], ["CODATA Precision", "c &amp; k<sub>B</sub> exact &nbsp;|&nbsp; <b>G = 6.67430×10⁻¹¹</b> worst uncertainty (<b>2.2×10⁻⁵</b>)"]], "bullets": [["<b>General Relativity</b>: mass curves spacetime; planets &amp; massless light follow shortest paths (geodesics), explaining starlight deflection near the Sun. Reduces to Newton when v ≪ c, r ≫ r_s = 2GM/c², and fields are static.", "質量彎曲時空，無質量的光亦沿彎曲測地線偏折；低速弱場靜態時退化為牛頓引力。"], ["<b>Why G has the worst precision</b>: gravity is extraordinarily weak at lab scales (two 1 kg masses 10 cm apart attract with only 6.67×10⁻⁹ N), measured via Cavendish torsion balance.", "因重力極弱，卡文迪西扭秤測得的 G 至今相對不確定度最大（2.2×10⁻⁵）。"], ["<b>Black Holes &amp; LIGO</b>: Luminet 1979 (first simulated BH image); <b>M87</b> imaged 2017 by <b>EHT</b> (8 radio telescopes); <b>GW150914</b> binary black hole merger (~0.33 s) detected by <b>LIGO</b> (Hanford &amp; Livingston).", "Luminet 1979 首張黑洞模擬圖；EHT 2017 拍到 M87；LIGO 偵測雙黑洞合併引力波 GW150914。"], ["<b>Ch 1 quickies</b>: <b>Tidal locking</b> syncs Moon's rotation &amp; orbit; <b>μ_k &lt; μ_s</b> (static friction matches push up to μ_s N); seismic <b>P-wave</b> = longitudinal, <b>S-wave</b> = transverse; <b>AM</b> varies amplitude, <b>FM</b> varies frequency.", "潮汐鎖定令月球同面朝地；動摩擦 μ_k &lt; 靜摩擦 μ_s；地震 P 波縱波、S 波橫波；AM 調幅、FM 調頻。"]], "trap_en": "When you push a stationary box with 20 N and f_{s,max} = 50 N, static friction is 20 N (NOT 50 N)! And static friction accelerates you forward when walking.", "trap_cn": "外力未達最大靜摩擦時，實際靜摩擦力「等於外力」（不是上限值！）；走路向前加速靠的是「向前的靜摩擦力」。"}, {"id": "s15", "tier": "P3", "ch": "c6", "chNum": 6, "mins": 15, "en": "DSE-Overlap High-Yield Trap Check (Your Existing Strengths)", "cn": "DSE 必修＋E3＋E4 已有重合區——最後 4 個防粗心檢查", "dse": "✅ 你已學過（快掃防手滑即可）", "summary": "K = ½mv², Latent heat J/kg (no K⁻¹), Faraday–Lenz minus sign, Fe-56 peak (~8.8 MeV/nucleon)", "formulas": [["Core Checks", "K = ½mv² &nbsp;|&nbsp; L unit: <b>J/kg</b> &nbsp;|&nbsp; ε = −N ΔΦ/Δt &nbsp;|&nbsp; ⁵⁶Fe ≈ <b>8.8 MeV/nucleon</b>"]], "bullets": [["<b>Kinetic Energy</b>: doubling speed v quadruples K = ½mv² (and quadruples stopping distance at fixed braking force).", "速度加倍，動能與煞車距離均變為 4 倍。"], ["<b>Latent Heat SI Unit</b>: Q = mL occurs at constant T (ΔT = 0), so L has unit <b>J/kg</b> (NOT J/kg·K!). Water L_v = 2260 kJ/kg (~7× heating 20→100 °C).", "相變溫度不變，潛熱單位是 J/kg（沒有 K⁻¹）；水汽化潛熱遠大於升溫所需熱量。"], ["<b>Faraday–Lenz Law</b>: ε = −N ΔΦ/Δt; induced B opposes the <b>CHANGE</b> in flux (not always opposite to original B!). Static magnet inside a coil induces 0 V.", "楞次定律反抗磁通的「變化」，而非永遠反抗原磁場本身；靜止磁鐵不產生感應電動勢。"], ["<b>Iron-56 (⁵⁶Fe) Peak</b>: highest binding energy per nucleon (~8.8 MeV/nucleon, most stable). Lighter nuclei fuse &amp; heavier nuclei fission toward ⁵⁶Fe to release Δmc².", "鐵-56 位於比結合能曲線最高點（~8.8 MeV/核子）；輕核融合與重核分裂均往鐵-56 靠攏並釋放 Δmc²。"]], "trap_en": "Everything else in Mechanics, Ideal Gas, Basic Circuits, Lenses, Decibels (E4), and Half-Life/Binding Curve (E3) is already in your DSE toolkit — spend 80% of your remaining 48 hours on P0, P1, and History!", "trap_cn": "其餘力學、氣體定律、基礎電路、薄透鏡、分貝（E4）、半衰期與結合能曲線（E3）都是你的 DSE 強項，最後 48 小時請把 80% 精力全砸在 P0、P1 與物理史！"}], "history": [{"ch": "Ch 1", "star": true, "era": "Ancient Greece", "name": "Aristotle (亞里斯多德)", "work": "Claimed natural state is rest and objects stop once pushing force ceases.", "cn": "認為靜止是自然狀態、撤力即停；被伽利略與牛頓慣性定律推翻的經典反例。"}, {"ch": "Ch 1", "star": true, "era": "17th c.", "name": "Galileo Galilei (伽利略)", "work": "Introduced inertia (level-surface constant motion) and made mathematics/experiment the core tool of physics.", "cn": "推翻亞里斯多德，提出慣性概念（物體停下是因為摩擦力），開啟現代實驗物理。"}, {"ch": "Ch 1", "star": true, "era": "1687 / 1704", "name": "Isaac Newton (牛頓)", "work": "Three Laws of Motion, Universal Gravitation (F = Gm₁m₂/r²), prism dispersion (1666) & particle theory of light (Opticks 1704).", "cn": "三大運動定律、萬有引力定律、1666 稜鏡色散與 1704《光學》微粒說。"}, {"ch": "Ch 1", "star": true, "era": "1798", "name": "Henry Cavendish (卡文迪西)", "work": "Torsion-balance experiment measuring gravitational constant G (6.67430×10⁻¹¹; still worst CODATA precision 2.2×10⁻⁵).", "cn": "以扭秤法測出萬有引力常數 G（因重力極弱，至今仍是相對不確定度最大的基本常數）。"}, {"ch": "Ch 1", "star": false, "era": "1979", "name": "Jean-Pierre Luminet", "work": "Produced the first simulated image of a black hole.", "cn": "製作人類史上第一張黑洞電腦模擬影像。"}, {"ch": "Ch 1", "star": true, "era": "2015 / 2017", "name": "LIGO (GW150914) & EHT (M87)", "work": "LIGO (Hanford & Livingston) detected binary black hole merger gravitational waves (~0.33 s); EHT (8 radio telescopes) imaged M87 black hole (2017).", "cn": "LIGO 偵測雙黑洞合併引力波 GW150914；EHT 八台電波望遠鏡陣列 2017 年拍出 M87 黑洞影像。"}, {"ch": "Ch 2", "star": true, "era": "1824", "name": "Sadi Carnot (卡諾)", "work": "Analyzed ideal reversible heat-engine limits: η_max = 1 − T_C/T_H.", "cn": "建立理想熱機卡諾循環，證明任何熱機效率都不可能超過 1 − T_C/T_H。"}, {"ch": "Ch 2", "star": true, "era": "1800s", "name": "Kelvin & Boltzmann (克耳文與波茲曼)", "work": "Connected macroscopic heat/work/absolute temperature to microscopic molecular motion & statistical entropy.", "cn": "連結宏觀熱功、絕對溫標（K）與微觀分子熱運動及統計物理。"}, {"ch": "Ch 2", "star": false, "era": "20th c.", "name": "Richard Feynman (費曼)", "work": "Highlighted Q_H/T_H = Q_C/T_C for reversible engines — zero net entropy change over a reversible cycle.", "cn": "講義引用費曼推導可逆熱機 Q_H/T_H = Q_C/T_C，說明可逆循環淨熵變為零。"}, {"ch": "Ch 3", "star": true, "era": "1800s", "name": "Michael Faraday (法拉第)", "work": "Electromagnetic induction (ε = −N dΦ/dt) and electrostatic shielding (Faraday cage: E = 0 inside conductor).", "cn": "發現電磁感應定律（發電機基礎）與法拉第籠靜電屏蔽原理。"}, {"ch": "Ch 3", "star": true, "era": "1861", "name": "James Clerk Maxwell (馬克士威)", "work": "Unified electricity and magnetism; showed light is an oscillating E & B electromagnetic wave (c = 299,792,458 m/s).", "cn": "統一電與磁，指出光即電場與磁場振盪傳播的電磁波。"}, {"ch": "Ch 3", "star": false, "era": "1740", "name": "Vatican Mural Hematite & Seafloor", "work": "Hematite grains in 1740 Vatican mural paint record past geomagnetic direction; Mid-Atlantic Ridge stripes show reversals every ~1M yrs.", "cn": "1740 年梵蒂岡壁畫赤鐵礦顆粒與大西洋中洋脊海底磁條帶，記錄地磁方向與百萬年反轉史。"}, {"ch": "Ch 3", "star": false, "era": "19th–20th c.", "name": "Nikola Tesla (特斯拉)", "work": "Pioneered AC systems; SI unit of magnetic field B is named the tesla (1 T = 1 N/(A·m)).", "cn": "磁場強度 SI 單位特斯拉（T）以他命名：1 T = 1 N/(A·m)。"}, {"ch": "Ch 4", "star": false, "era": "1837 / 1884 / 1889", "name": "Daguerre & George Eastman (Kodak)", "work": "Daguerre (1837) silver compound photography (minutes exposure); Eastman (1884) flexible film, founded Kodak (1889) before CCD/CMOS.", "cn": "攝影演進：針孔暗箱 → 1837 達蓋爾銀版 → 1884 伊士曼軟片與 1889 柯達 → 現代 CCD/CMOS。"}, {"ch": "Ch 4", "star": true, "era": "1966", "name": "Sir Charles Kuen Kao (高錕爵士)", "work": "Pioneered optical fibre communication using Total Internal Reflection (TIR).", "cn": "1966 年提出利用全內反射實現光纖通訊，被譽為「光纖之父」。"}, {"ch": "Ch 5", "star": false, "era": "~440–400 BC", "name": "Leucippus & Democritus (德謨克利特)", "work": "Proposed 'atomos' (indivisible atoms), including light made of particles.", "cn": "提出「原子（atomos，不可分割）」哲學概念，認為萬物包含光皆由微粒構成。"}, {"ch": "Ch 5", "star": false, "era": "1630s / 1660", "name": "Descartes & Grimaldi", "work": "Descartes (1630s) proposed light as a wave; Grimaldi (1660) first observed light diffraction.", "cn": "笛卡兒提出光波動說；格里馬爾迪 1660 年率先發現光的繞射現象。"}, {"ch": "Ch 5", "star": true, "era": "1801", "name": "Thomas Young (托馬斯·楊) & Poisson", "work": "Double-slit interference experiment (1801) + Poisson bright spot revived the wave theory of light over Newton's corpuscles.", "cn": "1801 年雙縫干涉實驗加上泊松亮斑，證實光具波動性並扭轉牛頓微粒說主導地位。"}, {"ch": "Ch 5", "star": true, "era": "1808", "name": "John Dalton (道爾頓)", "work": "Showed chemical compounds (CO vs CO₂) combine in small whole-number mass ratios (1:2) — early chemical proof of atoms.", "cn": "由 CO 與 CO₂ 氧量比 1:2 等簡單整數比，提出近代原子論化學證據。"}, {"ch": "Ch 5", "star": true, "era": "1827 / 1905", "name": "Robert Brown & Albert Einstein", "work": "Brown (1827) observed erratic pollen jiggling in water; Einstein (1905) proved mathematically it comes from random molecular collisions.", "cn": "布朗 1827 發現水中花粉隨機抖動，愛因斯坦 1905 以分子熱碰撞數學證明原子真實存在。"}, {"ch": "Ch 5", "star": true, "era": "1887 / 1902", "name": "Hertz & Philipp Lenard (赫茲與勒納)", "work": "Hertz (1887) observed UV knocking out photoelectrons; Lenard (1902) showed electron energy depends ONLY on frequency ν (with cutoff ν₀), NOT intensity.", "cn": "赫茲發現紫外光打出光電子；勒納證實電子動能與截止門檻只看頻率、與光強無關。"}, {"ch": "Ch 5", "star": true, "era": "1900", "name": "Max Planck (普朗克)", "work": "Introduced energy quantum hypothesis (E = hν, h = 6.63×10⁻³⁴ J·s), launching quantum physics.", "cn": "1900 年提出能量量子化假說，開啟量子物理時代。"}, {"ch": "Ch 5", "star": true, "era": "1905", "name": "Albert Einstein (愛因斯坦)", "work": "Explained photoelectric effect with photons (K_max = hν − φ), Special Relativity, Brownian motion; later General Relativity.", "cn": "1905 奇蹟年以光子論解釋光電效應（獲諾貝爾獎）、提出相對論與布朗運動理論。"}, {"ch": "Ch 5", "star": false, "era": "1909", "name": "G. I. Taylor (泰勒)", "work": "Single-photon double-slit experiment: individual dots accumulate into wave interference fringes.", "cn": "單光子雙縫實驗：光子逐顆留下點狀痕跡，大量累積仍形成波干涉條紋。"}, {"ch": "Ch 5", "star": true, "era": "1913", "name": "Niels Bohr (玻爾)", "work": "Quantized hydrogen atom (L = nħ / 2πr = nλ → E_n = −13.6/n² eV), explaining stability & discrete line spectra.", "cn": "提出氫原子量子化模型，解決盧瑟福模型崩塌難題並精準解釋氫光譜。"}, {"ch": "Ch 5", "star": true, "era": "1923 / 1924", "name": "Compton & Louis de Broglie", "work": "Compton proved photons carry momentum p = h/λ (λ′ > λ); de Broglie (1924) proposed matter waves λ = h/p (confirmed 1927 by electron crystal diffraction).", "cn": "康普頓散射證實光子具動量；德布羅意提出物質波 λ = h/p（1927 電子晶體繞射證實）。"}, {"ch": "Ch 5", "star": true, "era": "1922 / 1925–27", "name": "Stern–Gerlach, Schrödinger & Heisenberg", "work": "Stern–Gerlach proved quantized spin (2 spots); Schrödinger (1925/26) derived matter-wave equation & cat paradox; Heisenberg formulated Δx·Δp ≥ ħ/2.", "cn": "SG 實驗證實自旋量子化；薛丁格導出波動方程與貓悖論；海森堡提出不確定性原理。"}, {"ch": "Ch 6", "star": true, "era": "1895", "name": "Wilhelm Röntgen (倫琴)", "work": "Discovered X-rays; took first medical X-ray (his wife's hand) on 22 Dec 1895.", "cn": "1895 年 12 月 22 日拍攝第一張醫學 X 光片（妻子手骨），發現 X 射線。"}, {"ch": "Ch 6", "star": true, "era": "1896 / 1898", "name": "Becquerel & Pierre/Marie Curie", "work": "Becquerel (1896) discovered radioactivity; Curies (1898) coined 'radioactivity' and discovered Polonium & Radium (shared 1903 Nobel).", "cn": "貝克勒發現天然放射性；居禮夫婦命名放射性並發現釙與鐳（三人共享 1903 諾貝爾獎）。"}, {"ch": "Ch 6", "star": true, "era": "1897 / 1904", "name": "J. J. Thomson (湯姆森)", "work": "Discovered the electron (1897) and proposed the 'plum pudding' atomic model (1904).", "cn": "1897 發現電子，1904 提出正負電荷均勻分佈的「葡萄乾布丁模型」。"}, {"ch": "Ch 6", "star": true, "era": "1899 / 1909–11", "name": "Geiger, Marsden & Rutherford (盧瑟福)", "work": "Rutherford identified α particles (1899); Geiger–Marsden gold/Pt foil α-scattering (1909, ~1 in 8000 turned ≥ 90°) → Rutherford nuclear model (1911).", "cn": "金箔 α 散射（約 1/8000 大角度反彈 ≥ 90°）推翻布丁模型，發現原子核（半徑僅原子 10⁻⁵）。"}, {"ch": "Ch 6", "star": true, "era": "1920s / 1932", "name": "Paul Dirac & Carl Anderson", "work": "Dirac (Nobel 1933) predicted antiparticles via 'Dirac sea'; Anderson (1932, Nobel 1936) discovered the positron.", "cn": "狄拉克以「狄拉克之海」預言反粒子；安德森 1932 年實驗發現正電子。"}, {"ch": "Ch 6", "star": false, "era": "1930", "name": "Ernest Lawrence (勞倫斯)", "work": "Invented the cyclotron (cyclic particle accelerator reusing the accelerating region).", "cn": "1930 年發明迴旋加速器（Cyclotron），開啟環形高能加速器時代。"}, {"ch": "Ch 6", "star": true, "era": "1963", "name": "Gell-Mann & George Zweig", "work": "Proposed quarks (u, d, s with fractional charges) to explain the Eightfold Way hadron patterns.", "cn": "1963 年提出夸克模型（帶分數電荷的 u、d、s）解釋強子八重態規律。"}, {"ch": "Ch 6", "star": false, "era": "1974", "name": "Burton Richter & Samuel Ting (丁肇中)", "work": "Co-discovered the J/ψ meson (charm-anticharm c c̄), confirming the 4th quark flavor (Nobel 1976).", "cn": "1974 年共同發現 J/ψ 介子（c c̄），證實魅夸克存在（獲 1976 諾貝爾物理學獎）。"}]};
+let spSubTab = 'plan'; // 'plan' | 'notes' | 'history' | 'blind'
+let spNoteTier = 'all';
+let spHistCh = 'All';
+let spHistStar = false;
+let spHistBlur = false;
+let spHistRev = {};
+let spDone = {};
+try { const sd = JSON.parse(localStorage.getItem('pr_sprint_done_v1') || '{}'); if (sd && typeof sd === 'object') spDone = sd; } catch (e) {}
+
+function saveSpDone() {
+  try { localStorage.setItem('pr_sprint_done_v1', JSON.stringify(spDone)); } catch (e) {}
+}
+
+function getSprintCounts() {
+  let done = 0, rem = 0, total = SPRINT_DATA.items.length + 1; // +1 for Physics History
+  SPRINT_DATA.items.forEach(it => { if (spDone[it.id]) done++; else rem += it.mins; });
+  if (spDone['hist']) done++; else rem += 40;
+  return { done, total, rem, pct: Math.round(done / total * 100) };
+}
+
+function updateHomeSprintBanner() {
+  const el = document.getElementById('homeSprintProgress');
+  if (!el) return;
+  const c = getSprintCounts();
+  el.textContent = `Mastered ${c.done}/${c.total} (${c.pct}%) · ~${c.rem} min left`;
+}
+
+function toggleSpDone(id) {
+  spDone[id] = !spDone[id];
+  saveSpDone();
+  updateHomeSprintBanner();
+  renderSprintView();
+}
+
+function tierBadgeClass(t) {
+  return t === 'P0' ? 'sp-p0' : t === 'P1' ? 'sp-p1' : t === 'P2' ? 'sp-p2' : 'sp-p3';
+}
+function tierColor(t) {
+  return t === 'P0' ? '#dc2626' : t === 'P1' ? '#d97706' : t === 'P2' ? '#2563eb' : '#16a34a';
+}
+function tierLabel(t) {
+  return t === 'P0' ? 'P0 必急救' : t === 'P1' ? 'P1 高頻' : t === 'P2' ? 'P2 補洞' : 'P3 防粗心';
+}
+
+function openSprintCard(itemId) {
+  spSubTab = 'notes';
+  spNoteTier = 'all';
+  renderSprintView();
+  setTimeout(() => {
+    const el = document.getElementById('sp-card-' + itemId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 40);
+}
+
+function renderSprintView() {
+  const sec = document.getElementById('view-sprint');
+  if (!sec) return;
+  const c = getSprintCounts();
+  const totalBlind = Object.values(SPRINT_DATA.blindIndices).reduce((a, b) => a + b.length, 0);
+
+  let bodyHtml = '';
+
+  if (spSubTab === 'plan') {
+    const kpis = [
+      { k: 'P0', label: 'P0 必急救', sub: 'Ch 5 量子 / Ch 6 粒子＆融合 / Ch 2 熱力學 / 歷史', col: '#dc2626' },
+      { k: 'P1', label: 'P1 高頻盲點', sub: '熱膨脹 / 電容 RC / 地磁 / 拍頻都卜勒 / AR＆散射 / UV劑量', col: '#d97706' },
+      { k: 'P2', label: 'P2 延伸補洞', sub: 'Ch 1 廣義相對論 / G 精度 / 黑洞引力波', col: '#2563eb' },
+      { k: 'P3', label: 'P3 防粗心', sub: 'DSE 必修+E3+E4 已學區（僅掃 4 陷阱）', col: '#16a34a' }
+    ];
+    const kpiHtml = kpis.map(k => {
+      const list = SPRINT_DATA.items.filter(i => i.tier === k.k);
+      const extra = k.k === 'P0' ? 1 : 0;
+      const d = list.filter(i => spDone[i.id]).length + (k.k === 'P0' && spDone['hist'] ? 1 : 0);
+      return `<div class="sp-kpi-box" style="--kc:${k.col}">
+        <div class="sk-top"><span>${k.label}</span><span>${d}/${list.length + extra}</span></div>
+        <div class="sk-sub">${k.sub}</div>
+      </div>`;
+    }).join('');
+
+    const rowArr = SPRINT_DATA.items.map(it => {
+      const checked = !!spDone[it.id];
+      return `<tr class="${checked ? 'sp-done' : ''}">
+        <td style="text-align:center"><input type="checkbox" class="sp-chk" data-sp-chk="${it.id}" ${checked ? 'checked' : ''}></td>
+        <td><span class="sp-badge ${tierBadgeClass(it.tier)}">${tierLabel(it.tier)}</span></td>
+        <td>
+          <button type="button" class="sp-name-btn" data-sp-open="${it.id}">${it.en}</button>
+          <span class="cn">${it.cn}</span>
+        </td>
+        <td style="white-space:nowrap"><button type="button" class="sp-ch-pill" data-go="${it.ch}">Ch ${it.chNum}</button></td>
+        <td style="font-size:calc(12.5px*var(--fs));color:#475569">${it.dse}</td>
+        <td style="font-size:calc(12.5px*var(--fs));color:#1e293b">${it.summary}</td>
+        <td style="text-align:right;white-space:nowrap;color:var(--mut);font-weight:700">${it.mins}m</td>
+      </tr>`;
+    });
+
+    const histChecked = !!spDone['hist'];
+    const histRow = `<tr class="${histChecked ? 'sp-done' : ''}">
+      <td style="text-align:center"><input type="checkbox" class="sp-chk" data-sp-chk="hist" ${histChecked ? 'checked' : ''}></td>
+      <td><span class="sp-badge sp-p0">P0 必急救</span></td>
+      <td>
+        <button type="button" class="sp-name-btn" data-sp-sub="history">Complete Physics History &amp; Scientists (${SPRINT_DATA.history.length})</button>
+        <span class="cn">全部六章講義物理史與實驗人物（附遮答案默背）</span>
+      </td>
+      <td style="white-space:nowrap"><span class="sp-ch-pill" style="cursor:default">Ch 1–6</span></td>
+      <td style="font-size:calc(12.5px*var(--fs));color:#475569">❌ 之前筆記簡要帶過</td>
+      <td style="font-size:calc(12.5px*var(--fs));color:#1e293b">Galileo, Cavendish, Carnot, Young, Faraday, Maxwell, Planck, Einstein, Rutherford, Bohr, Dirac, Gell-Mann, Kao, LIGO...</td>
+      <td style="text-align:right;white-space:nowrap;color:var(--mut);font-weight:700">40m</td>
+    </tr>`;
+    rowArr.splice(7, 0, histRow);
+
+    bodyHtml = `
+      <div class="sp-kpi">${kpiHtml}</div>
+      <div class="sp-table-wrap">
+        <table class="sp-tbl">
+          <thead>
+            <tr>
+              <th style="width:48px;text-align:center">Done</th>
+              <th style="width:92px">Priority</th>
+              <th style="min-width:210px">Non-DSE Module <span class="cn-inline cn">點看精要</span></th>
+              <th style="width:68px">Chapter</th>
+              <th style="width:155px">HKDSE E3/E4 Gap</th>
+              <th>Key Formulas &amp; Facts</th>
+              <th style="width:58px;text-align:right">Time</th>
+            </tr>
+          </thead>
+          <tbody>${rowArr.join('')}</tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-sub" style="color:#dc2626">48-Hour Exam Sprint Schedule <span class="cn-inline cn">後天考試 48 小時衝刺排程</span></h3>
+      <div class="sp-plan-grid">
+        <div class="sp-plan-card" style="--pc:#dc2626">
+          <div class="sp-plan-tag">DAY 1 · TODAY (~3.5 hrs)</div>
+          <h4>Crush All P0 Blind Spots + ⭐ History <span class="cn">今天攻克全 P0 盲區與必背物理史</span></h4>
+          <ol>
+            <li><b>Hr 1–1.5 (Ch 5 Quantum)</b>: Photoelectric, Compton, Double-slit, Bohr (Z²), Stern–Gerlach 10,000→1,250. <span class="cn">吃透 Ch 5 全部（DSE E2＋自旋最大缺口）。</span></li>
+            <li><b>Hr 2–2.5 (Ch 6 &amp; Ch 2)</b>: 4 Forces/Quarks/Color/Pair Prod., D–T 14 MeV &amp; Lawson, Carnot/Entropy/COP. <span class="cn">攻克標準模型、核融合工程、卡諾與熵。</span></li>
+            <li><b>Hr 3 (History)</b>: Turn on <b>Recall Blur Mode</b> and drill all ⭐ scientists. <span class="cn">開啟遮罩默背刷完所有星號物理史。</span></li>
+            <li><b>Last 30m</b>: Drill Ch 5 &amp; Ch 6 Non-DSE MCQs. <span class="cn">刷 Ch 5 與 Ch 6 的非 DSE 真題。</span></li>
+          </ol>
+          <div class="sp-plan-actions">
+            <button type="button" data-sp-sub="notes">Open P0 Notes →</button>
+            <button type="button" data-sp-sub="history">🧠 History Recall →</button>
+            <button type="button" data-go="c5">Ch 5 Sims →</button>
+          </div>
+        </div>
+
+        <div class="sp-plan-card" style="--pc:#d97706">
+          <div class="sp-plan-tag">DAY 2 · TOMORROW (~3.5 hrs)</div>
+          <h4>Finish P1/P2 + Blind-Spot &amp; 60-Q Mock <span class="cn">明天補完 P1/P2 並刷盲點題與模考</span></h4>
+          <ol>
+            <li><b>Hr 1 (Ch 2 &amp; Ch 3)</b>: Expansion/ZrW₂O₈/T⁴, Capacitors/RC/CCD, Magnetic Materials &amp; Earth's Field. <span class="cn">補齊熱膨脹、電容 RC、磁性材料與地磁。</span></li>
+            <li><b>Hr 2 (Ch 4 &amp; Ch 1)</b>: Beats, Doppler, AR λ/4n, Rayleigh, Mirages, 3D/CMYK, UV/Dose table, GR/Black Holes. <span class="cn">補齊非 DSE 波動光學與廣義相對論。</span></li>
+            <li><b>Hr 2.5–3.5</b>: Run <b>135 Blind-Spot Drill</b> + two timed <b>60-Q Random Exams</b>; review wrong answers only. <span class="cn">刷 DSE 盲點真題＋兩回 60 題限時模考，只看錯題。</span></li>
+          </ol>
+          <div class="sp-plan-actions">
+            <button type="button" data-launch-blind="all">🔥 Drill ${totalBlind} Blind-Spot MCQs →</button>
+            <button type="button" id="spLaunchExamBtn">🏆 60-Q Mock Exam →</button>
+          </div>
+        </div>
+
+        <div class="sp-plan-card" style="--pc:#16a34a">
+          <div class="sp-plan-tag">EXAM MORNING · FINAL 60 MIN</div>
+          <h4>Zero New Topics — Red-Flag Trap Sweep <span class="cn">考前 1 小時只掃紅字陷阱與錯題</span></h4>
+          <ul>
+            <li>Carnot η &amp; COP <b>MUST use Kelvin</b> (0°C→100°C max ≈ 27%). <span class="cn">卡諾必轉 Kelvin！</span></li>
+            <li>SG spin prob = <b>α²</b>; orthogonal chain halves each step (10k→1250). <span class="cn">自旋機率是係數平方！</span></li>
+            <li>Neutron = <b>udd</b>, Proton = <b>uud</b>; pair prod ≥ <b>1.022 MeV</b>; D–T n = <b>14 MeV</b>. <span class="cn">記準夸克、1.022 MeV、14 MeV。</span></li>
+            <li>Intensity changes e⁻ count ONLY (not K_max); Latent heat unit = <b>J/kg</b>; Earth internal <b>S pole</b> is North! <span class="cn">光強不改動能、潛熱 J/kg、地磁 S 極在北！</span></li>
+          </ul>
+          <div class="sp-plan-actions">
+            <button type="button" data-sp-sub="blind">Check Blind-Spot Breakdown →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (spSubTab === 'notes') {
+    const tiers = [['all', 'All (15)'], ['P0', 'P0 必急救 (7)'], ['P1', 'P1 高頻 (6)'], ['P2', 'P2 補洞 (1)'], ['P3', 'P3 防粗心 (1)']];
+    const filtered = SPRINT_DATA.items.filter(it => spNoteTier === 'all' || it.tier === spNoteTier);
+    bodyHtml = `
+      <div class="qtabs" style="margin-top:4px">
+        ${tiers.map(([k, lb]) => `<button type="button" class="${spNoteTier === k ? 'on' : ''}" data-sp-tier="${k}">${lb}</button>`).join('')}
+      </div>
+      ${filtered.map(it => {
+        const done = !!spDone[it.id];
+        return `<article class="sp-card" id="sp-card-${it.id}" style="--sc:${tierColor(it.tier)}">
+          <div class="sp-card-head">
+            <div>
+              <span class="sp-badge ${tierBadgeClass(it.tier)}">${tierLabel(it.tier)}</span>
+              <span class="sp-ch-pill" style="margin-left:6px;cursor:default">${it.dse}</span>
+              <h4>${it.en}<span class="cn">${it.cn}</span></h4>
+            </div>
+            <div class="sp-card-btns">
+              <button type="button" class="sp-ch-pill" data-go="${it.ch}">🎮 Open Ch ${it.chNum}</button>
+              <button type="button" class="sp-done-btn ${done ? 'is-done' : ''}" data-sp-chk="${it.id}">${done ? '✓ Mastered' : 'Mark Done'}</button>
+            </div>
+          </div>
+          <div class="sp-formula-row">
+            ${it.formulas.map(([lb, eq]) => `<div class="sp-formula-chip"><b>${lb}:</b><span class="f" style="background:transparent;padding:0">${eq}</span></div>`).join('')}
+          </div>
+          <ul>
+            ${it.bullets.map(([e, c]) => `<li>${e}<span class="cn">${c}</span></li>`).join('')}
+          </ul>
+          <div class="tip">⚠️ <b>Exam Trap:</b> ${it.trap_en}<span class="cn">${it.trap_cn}</span></div>
+        </article>`;
+      }).join('')}
+    `;
+  } else if (spSubTab === 'history') {
+    const chs = ['All', 'Ch 1', 'Ch 2', 'Ch 3', 'Ch 4', 'Ch 5', 'Ch 6'];
+    const list = SPRINT_DATA.history.filter(h => (spHistCh === 'All' || h.ch === spHistCh) && (!spHistStar || h.star));
+    const starCount = SPRINT_DATA.history.filter(h => h.star).length;
+    const hDone = !!spDone['hist'];
+    bodyHtml = `
+      <div class="hist-toolbar">
+        <div class="qtabs" style="margin:0">
+          ${chs.map(c => `<button type="button" class="${spHistCh === c ? 'on' : ''}" data-hch="${c}">${c}</button>`).join('')}
+        </div>
+        <div class="hist-toggles">
+          <button type="button" id="btnHistBlur" class="${spHistBlur ? 'on-blur' : ''}">${spHistBlur ? '🧠 Recall Blur: ON (Tap Card to Peek)' : '🧠 Recall Blur Mode'}</button>
+          <button type="button" id="btnHistStar" class="${spHistStar ? 'on-star' : ''}">${spHistStar ? `⭐ High-Yield Only (${starCount})` : `⭐ High-Yield (${starCount})`}</button>
+          <button type="button" class="sp-done-btn ${hDone ? 'is-done' : ''}" data-sp-chk="hist">${hDone ? '✓ History Done' : 'Mark History Done'}</button>
+        </div>
+      </div>
+      <div class="hist-grid">
+        ${list.map((h, i) => {
+          const k = h.ch + '|' + h.name;
+          const isBlurred = spHistBlur && !spHistRev[k];
+          return `<div class="hist-card ${h.star ? 'star' : ''} ${spHistBlur ? 'blur-mode' : ''}" data-hkey="${k.replace(/"/g, '&quot;')}">
+            <div class="hist-head">
+              <div class="hist-name">${h.star ? '⭐ ' : ''}${h.name}</div>
+              <div class="hist-meta">
+                <span class="hist-yr">${h.ch}</span>
+                <span class="hist-yr">${h.era}</span>
+              </div>
+            </div>
+            <div class="hist-body ${isBlurred ? 'blurred' : ''}">
+              <div>${h.work}</div>
+              <div class="cn" style="margin-top:4px">${h.cn}</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+  } else if (spSubTab === 'blind') {
+    const chCards = CHAPTERS_DATA.chapters.map(ch => {
+      const cnt = SPRINT_DATA.blindIndices[ch.num].length;
+      const pct = Math.round(cnt / 38 * 100);
+      return `<button type="button" class="blind-card ${ch.id}" data-launch-blind="${ch.num}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <small style="color:var(--ac);font-weight:800;letter-spacing:1.2px">CHAPTER ${ch.num}</small>
+          <span class="sp-badge ${cnt >= 25 ? 'sp-p0' : cnt >= 18 ? 'sp-p1' : 'sp-p2'}">${cnt} / 38 Non-DSE (${pct}%)</span>
+        </div>
+        <h4>${ch.en}<span class="cn">${ch.cn}</span></h4>
+        <p>Tap to drill ONLY this chapter's non-DSE &amp; history questions →</p>
+      </button>`;
+    }).join('');
+    bodyHtml = `
+      <div class="quiz-banner" style="margin-top:4px;background:linear-gradient(135deg,#991b1b,#dc2626);border-color:#ef4444" data-launch-blind="all">
+        <div>
+          <h3>🔥 Drill All ${totalBlind} Non-DSE &amp; History MCQs (Skip Basic DSE!)</h3>
+          <p>Hand-filtered from your real 228-question GE1305 bank: skips standard DSE Compulsory + E3 + E4 repeats so you train 100% on exam blind spots.
+            <span class="cn" style="color:#fecaca">從原本 228 題中精準篩選出全部 ${totalBlind} 題 DSE（必修+E3+E4）沒有的真題與物理史題，不浪費時間重刷已會的基礎題！</span>
+          </p>
+        </div>
+        <button type="button" class="cta-primary" style="pointer-events:none;color:#991b1b">Start ${totalBlind}-Q Drill →</button>
+      </div>
+      <div class="blind-grid">${chCards}</div>
+    `;
+  }
+
+  sec.innerHTML = `
+    <div class="chh" style="--ac:#dc2626">
+      <div>
+        <small>48-HOUR EXAM SPRINT · HKDSE (COMPULSORY + E3 + E4) GAP GUIDE</small>
+        <h2>Non-DSE Topics &amp; Physics History <span class="cn-inline cn">考前 48 小時盲點與物理史急救</span></h2>
+        <p>Tailored 1-to-1 against all 6 chapters &amp; 228 MCQs in this app. Focus here first — you already know the rest from DSE!
+          <span class="cn">針對這份 App 六章講義與 228 題庫逐條比對 HKDSE（必修+E3+E4）：你已會約 40–60% 基礎，其餘盲點與全部物理史集中在這裡！</span>
+        </p>
+      </div>
+      <button type="button" class="ch-quiz-btn" style="color:#dc2626;border-color:#fca5a5" data-launch-blind="all">🔥 Drill ${totalBlind} Blind-Spot MCQs</button>
+    </div>
+
+    <div class="sp-hud">
+      <div class="sp-hud-top">
+        <div class="sp-hud-stats">
+          <span>Sprint Mastery: <b>${c.done} / ${c.total} (${c.pct}%)</b></span>
+          <span>Est. Time Left: <b>~${c.rem} min</b></span>
+          <span>Non-DSE Bank: <b>${totalBlind} / 228 MCQs</b></span>
+        </div>
+        <button type="button" id="spResetBtn" class="sp-ch-pill">Reset Checks</button>
+      </div>
+      <div class="sp-hud-bar"><div class="sp-hud-fill" style="width:${c.pct}%"></div></div>
+    </div>
+
+    <div class="qz-mode-bar">
+      <div class="qz-seg">
+        <button type="button" data-sp-sub="plan" class="${spSubTab === 'plan' ? 'on' : ''}">📋 Priority Table &amp; 48h Plan</button>
+        <button type="button" data-sp-sub="notes" class="${spSubTab === 'notes' ? 'on' : ''}">⚡ Non-DSE Crash Notes (15)</button>
+        <button type="button" data-sp-sub="history" class="${spSubTab === 'history' ? 'on' : ''}">📜 Physics History (${SPRINT_DATA.history.length})</button>
+        <button type="button" data-sp-sub="blind" class="${spSubTab === 'blind' ? 'blind-on' : ''}">🔥 Blind-Spot MCQs (${totalBlind})</button>
+      </div>
+    </div>
+
+    ${bodyHtml}
+
+    <div class="pager">
+      <button type="button" data-go="home">← Home Cover</button>
+      <button type="button" class="next-btn" style="background:#dc2626;border-color:#dc2626" data-launch-blind="all">Start ${totalBlind} Blind-Spot MCQs →</button>
+    </div>
+  `;
+}
+
 /* ==================== GLOBAL EVENT BINDING & BOOT ==================== */
 window.addEventListener('load', () => {
   const root=document.documentElement; let fs=1.18;
@@ -1093,8 +1541,17 @@ window.addEventListener('load', () => {
   document.getElementById('fsDn').onclick=()=>{fs=Math.max(.95,+(fs-.08).toFixed(2));applyFs();};
   addEventListener('resize',setNavH); applyFs();
   renderChapters();
+  renderSprintView();
+  updateHomeSprintBanner();
   initAllDemos();
   loadQuizDeck('practice', 1, false);
+  const h = (location.hash || '').replace('#', '');
+  if(h === 'sprint'){ showView('sprint'); }
+  else if(h === 'sprint-notes'){ spSubTab = 'notes'; renderSprintView(); showView('sprint'); }
+  else if(h === 'sprint-history'){ spSubTab = 'history'; renderSprintView(); showView('sprint'); }
+  else if(h === 'sprint-history-blur'){ spSubTab = 'history'; spHistBlur = true; renderSprintView(); showView('sprint'); }
+  else if(h === 'blind'){ showView('qz'); loadQuizDeck('blind', 'all', false); }
+  else if(/^(c[1-6]|qz)$/.test(h)){ showView(h); }
 
   // View navigation delegation
   document.addEventListener('click', e => {
@@ -1109,6 +1566,36 @@ window.addEventListener('load', () => {
 
     const colBtn = e.target.closest('[data-collapse]');
     if(colBtn){ document.querySelectorAll(`#view-${colBtn.dataset.collapse} details.tp`).forEach(d => d.open = false); return; }
+
+    const spSub = e.target.closest('[data-sp-sub]');
+    if(spSub){ spSubTab = spSub.dataset.spSub; renderSprintView(); window.scrollTo(0, 0); return; }
+
+    const spOpen = e.target.closest('[data-sp-open]');
+    if(spOpen){ openSprintCard(spOpen.dataset.spOpen); return; }
+
+    const spTier = e.target.closest('[data-sp-tier]');
+    if(spTier){ spNoteTier = spTier.dataset.spTier; renderSprintView(); return; }
+
+    const spChk = e.target.closest('[data-sp-chk]');
+    if(spChk && spChk.tagName !== 'INPUT'){ toggleSpDone(spChk.dataset.spChk); return; }
+
+    if(e.target.id === 'spResetBtn'){ spDone = {}; saveSpDone(); updateHomeSprintBanner(); renderSprintView(); return; }
+    if(e.target.id === 'spLaunchExamBtn'){ showView('qz'); loadQuizDeck('exam', null, true); return; }
+
+    const hch = e.target.closest('[data-hch]');
+    if(hch){ spHistCh = hch.dataset.hch; renderSprintView(); return; }
+    if(e.target.id === 'btnHistBlur'){ spHistBlur = !spHistBlur; spHistRev = {}; renderSprintView(); return; }
+    if(e.target.id === 'btnHistStar'){ spHistStar = !spHistStar; renderSprintView(); return; }
+    const hcard = e.target.closest('[data-hkey]');
+    if(hcard && spHistBlur){ const k = hcard.dataset.hkey; spHistRev[k] = !spHistRev[k]; renderSprintView(); return; }
+
+    const launchBlind = e.target.closest('[data-launch-blind]');
+    if(launchBlind){ showView('qz'); loadQuizDeck('blind', launchBlind.dataset.launchBlind, false); return; }
+  });
+
+  document.addEventListener('change', e => {
+    const chk = e.target.closest('input[data-sp-chk]');
+    if(chk){ toggleSpDone(chk.dataset.spChk); }
   });
 
   if(document.body.classList.contains('hide-cn')) document.getElementById('cnToggleBtn').textContent='Show 中';
@@ -1120,15 +1607,18 @@ window.addEventListener('load', () => {
   document.getElementById('homeQuizBanner').onclick = () => { showView('qz'); };
 
   document.getElementById('qzPracticeBtn').onclick = () => loadQuizDeck('practice', qzCh, false);
+  document.getElementById('qzBlindBtn').onclick = () => loadQuizDeck('blind', qzBlindCh, false);
   document.getElementById('qzExamBtn').onclick = () => loadQuizDeck('exam', null, true);
   document.getElementById('qzTimerBtn').onclick = toggleTimer;
-  document.getElementById('qzShuffleBtn').onclick = () => loadQuizDeck(qzMode, qzCh, true);
+  document.getElementById('qzShuffleBtn').onclick = () => loadQuizDeck(qzMode, qzMode === 'blind' ? qzBlindCh : qzCh, true);
   document.getElementById('qzSubmitBtn').onclick = submitExam;
   document.getElementById('qzGridBtn').onclick = () => document.getElementById('qzGrid').classList.toggle('hide');
 
   document.getElementById('qzChTabs').addEventListener('click', e => {
     const b = e.target.closest('[data-qch]');
-    if(b) loadQuizDeck('practice', +b.dataset.qch, false);
+    if(!b) return;
+    if(qzMode === 'blind') loadQuizDeck('blind', b.dataset.qch === 'all' ? 'all' : +b.dataset.qch, false);
+    else loadQuizDeck('practice', +b.dataset.qch, false);
   });
   document.getElementById('qzFilterBar').addEventListener('click', e => {
     const b = e.target.closest('[data-f]');
@@ -1145,7 +1635,7 @@ window.addEventListener('load', () => {
     const opt = e.target.closest('.qo');
     if(!opt) return;
     if(qzMode === 'exam' && examDone) return;
-    if(qzMode === 'practice' && userSel[+opt.dataset.qi] !== undefined) return;
+    if(qzMode !== 'exam' && userSel[+opt.dataset.qi] !== undefined) return;
     const qi = +opt.dataset.qi, oi = +opt.dataset.oi;
     userSel[qi] = oi;
     const item = activeQs[qi], rev = qzMode === 'practice' || examDone;
